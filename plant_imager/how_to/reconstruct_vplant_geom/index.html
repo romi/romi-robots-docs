@@ -3782,42 +3782,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
+      <a href="../select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6258,23 +6230,23 @@ No need to use <code>Masks</code> as the Virtual Plant Imager produces the 'back
 </div>
 <div class="highlight"><pre><span></span><code><span class="k">[Voxels]</span>
 <span class="c1"># Task that provides the masked images as input</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
 <span class="c1"># Query to filter files from upstream task by metadata</span>
-<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DummyTask&quot;</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">background</span><span class="se">\&quot;</span><span class="s2">}&quot;</span><span class="w">  </span><span class="c1"># use the (inverted) background masks</span>
+<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"DummyTask"</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">background</span><span class="se">\"</span><span class="s2">}"</span><span class="w">  </span><span class="c1"># use the (inverted) background masks</span>
 <span class="c1"># Metadata entry to use to access camera poses</span>
-<span class="n">camera_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;camera&quot;</span>
+<span class="n">camera_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"camera"</span>
 <span class="c1"># Size of the voxel to reconstruct, defines the resolution of the 3‑D array</span>
 <span class="n">voxel_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.06</span><span class="w">  </span><span class="c1"># ~9x smaller than real plants</span>
 <span class="c1"># Type of back‑projection algorithm to use</span>
-<span class="c1"># Options: &quot;carving&quot;, &quot;averaging&quot;</span>
-<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;carving&quot;</span>
+<span class="c1"># Options: "carving", "averaging"</span>
+<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"carving"</span>
 <span class="c1"># Whether to invert the mask values</span>
 <span class="n">invert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 
 <span class="k">[PointCloud]</span>
 <span class="c1"># Task that provides the voxel array as input</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Voxels&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Voxels"</span>
 <span class="c1"># Value of the level set on which points are sampled</span>
 <span class="n">level_set_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
 <span class="c1"># Threshold for the number of missing images allowed in the reconstructed volume</span>
@@ -6339,15 +6311,15 @@ romi_run_task<span class="w"> </span>PointCloud<span class="w"> </span><span cla
 <p>You can define evaluation tasks in the TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[PointCloudGroundTruth]</span>
 <span class="c1"># The dataset must have an OBJ file in VirtualPlant</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;VirtualPlantObj&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"VirtualPlantObj"</span>
 <span class="c1"># Number of points to sample from the ground‑truth OBJ</span>
 <span class="n">pcd_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100000</span><span class="w">  </span><span class="c1"># default 100000</span>
 
 <span class="k">[PointCloudEvaluation]</span>
 <span class="c1"># Task that provides the reconstructed point cloud</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloud"</span>
 <span class="c1"># Ground‑truth point cloud to compare against</span>
-<span class="n">ground_truth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloudGroundTruth&quot;</span>
+<span class="n">ground_truth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloudGroundTruth"</span>
 <span class="c1"># Maximum allowed distance (in mm) for a point to be considered correct</span>
 <span class="n">max_distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0</span><span class="w">  </span><span class="c1"># default to 2.0</span>
 </code></pre></div>

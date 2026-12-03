@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6531,7 +6503,7 @@ touch<span class="w"> </span>path/to/db/romidb
 </ul>
 <p>As for the <code>AnglesAndInternodes</code> measurement, in order for the <code>CylinderRadiusEstimation</code> to retrieve the ground truth radius value, it must be added manually in a <code>imageset_id/measures.json</code> file:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;radius&quot;</span><span class="p">:</span><span class="mf">7.95</span>
+<span class="w">  </span><span class="nt">"radius"</span><span class="p">:</span><span class="mf">7.95</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <h4 id="2-point-cloud-reconstruction">2. Point cloud reconstruction<a class="headerlink" href="#2-point-cloud-reconstruction" title="Permanent link">Link</a></h4>
@@ -6570,7 +6542,7 @@ If not, you can try to modify parameters in the <code>pipeline.toml</code> confi
 <p>It is now possible to extract the radius from the point cloud using the <code>CylinderRadiusEstimation</code>.
 Parameters in the <code>pipeline.toml</code> associated to the task must be defined accordingly:
 <div class="highlight"><pre><span></span><code><span class="k">[CylinderRadiusEstimation]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloud"</span>
 </code></pre></div></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -6581,9 +6553,9 @@ Parameters in the <code>pipeline.toml</code> associated to the task must be defi
 </code></pre></div></p>
 <p>The <code>CylinderRadiusEstimation.json</code> can be found in the <code>CylinderRadiusEstimation__</code> fileset with the output results:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;calculated_radius&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">8.265318865620745</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;gt_radius&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">7.95</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;err (%)&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">3.97</span>
+<span class="w">    </span><span class="nt">"calculated_radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">8.265318865620745</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gt_radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">7.95</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"err (%)"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.97</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <h3 id="evaluate-the-cylinder-radius-estimation-task">Evaluate the cylinder radius estimation task<a class="headerlink" href="#evaluate-the-cylinder-radius-estimation-task" title="Permanent link">Link</a></h3>
@@ -6592,7 +6564,7 @@ It produces a ground truth point-cloud with a cylinder shape.
 By default, random dimensions (height and radius) are assumed.</p>
 <p>To generate the cylinder point-cloud, assuming you did set a <code>ROMI_DB</code> environment variable to your local database:
 0. Set a <code>ROMI_DB</code> environment variable pointing to your local database:
-    <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span><span class="nv">$USER</span><span class="s2">&quot;/romi_db/&quot;</span>
+    <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span><span class="nv">$USER</span><span class="s2">"/romi_db/"</span>
 </code></pre></div>
 1. Create a scan folder, e.g. <code>virtual_cylinder</code>:
     <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span><span class="nv">$ROMI_DB</span>/virtual_cylinder
@@ -6607,7 +6579,7 @@ By default, random dimensions (height and radius) are assumed.</p>
 </code></pre></div></p>
 <p>To evaluate of the <code>CylinderRadiusEstimation</code> task thanks to the virtual cylinder generated by <code>CylinderRadiusGroundTruth</code>:
 0. Set a <code>ROMI_DB</code> environment variable pointing to your local database:
-    <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span><span class="nv">$USER</span><span class="s2">&quot;/romi_db/&quot;</span>
+    <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span><span class="nv">$USER</span><span class="s2">"/romi_db/"</span>
 </code></pre></div>
 1. Then, run the <code>CylinderRadiusEstimation</code> task with:
     <div class="highlight"><pre><span></span><code>romi_run_task<span class="w"> </span>CylinderRadiusEstimation<span class="w"> </span><span class="nv">$ROMI_DB</span>/virtual_cylinder/<span class="w"> </span>--config<span class="w"> </span>plant-3d-vision/configs/virtual_cylinder.toml<span class="w">  </span>--module<span class="w"> </span>plant3dvision.tasks.evaluation

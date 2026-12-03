@@ -3782,42 +3782,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6360,7 +6332,7 @@ make<span class="w"> </span>oquam
 </code></pre></div></p>
 <h3 id="configure-the-controller-to-act-as-a-hotspot">Configure the controller to act as a hotspot<a class="headerlink" href="#configure-the-controller-to-act-as-a-hotspot" title="Permanent link">Link</a></h3>
 <p>To configure the RPi4 to act as a hotspot you may use the <code>network-hotspot-setup.sh</code> CLI, as root:
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>bash<span class="w"> </span>tests-hardware/network-hotspot-setup.sh<span class="w"> </span>--wlan<span class="w"> </span>wlan0<span class="w"> </span>--ssid<span class="w"> </span><span class="s2">&quot;Plant Imager&quot;</span><span class="w"> </span>--pwd<span class="w"> </span><span class="s2">&quot;my_secret_password!&quot;</span>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>bash<span class="w"> </span>tests-hardware/network-hotspot-setup.sh<span class="w"> </span>--wlan<span class="w"> </span>wlan0<span class="w"> </span>--ssid<span class="w"> </span><span class="s2">"Plant Imager"</span><span class="w"> </span>--pwd<span class="w"> </span><span class="s2">"my_secret_password!"</span>
 </code></pre></div></p>
 <p>This will:</p>
 <ul>
@@ -6375,7 +6347,7 @@ make<span class="w"> </span>oquam
 </div>
 <h3 id="configure-rcom">Configure <code>rcom</code><a class="headerlink" href="#configure-rcom" title="Permanent link">Link</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>romi-rover-build-and-test
-git<span class="w"> </span>submodule<span class="w"> </span>init<span class="w">  </span><span class="c1"># if not done yet (empty &#39;rcom&#39; directory)</span>
+git<span class="w"> </span>submodule<span class="w"> </span>init<span class="w">  </span><span class="c1"># if not done yet (empty 'rcom' directory)</span>
 git<span class="w"> </span>submodule<span class="w"> </span>update
 <span class="nb">cd</span><span class="w"> </span>build
 cmake<span class="w"> </span>..
@@ -6420,9 +6392,9 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <p>To do so, simply copy/paste the following lines in the terminal:
 <div class="highlight"><pre><span></span><code>cat<span class="s">&lt;&lt;EOF &gt;&gt; ~/.bashrc</span>
 
-<span class="s"># set PATH so it includes user&#39;s private bin if it exists</span>
-<span class="s">if [ -d &quot;$HOME/.local/bin&quot; ] ; then</span>
-<span class="s">    PATH=&quot;$HOME/.local/bin:$PATH&quot;</span>
+<span class="s"># set PATH so it includes user's private bin if it exists</span>
+<span class="s">if [ -d "$HOME/.local/bin" ] ; then</span>
+<span class="s">    PATH="$HOME/.local/bin:$PATH"</span>
 <span class="s">fi</span>
 <span class="s">EOF</span>
 </code></pre></div></p>
@@ -6437,7 +6409,7 @@ git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w">
 </div>
 <h4 id="install-the-sources">Install the sources<a class="headerlink" href="#install-the-sources" title="Permanent link">Link</a></h4>
 <p>Then move to the cloned directory and install the <code>plant-imager</code> Python library and its submodules (<code>plantdb</code> &amp; <code>romitask</code>) with:
-<div class="highlight"><pre><span></span><code><span class="c1"># Don&#39;t forget to activate the environment!</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Don't forget to activate the environment!</span>
 <span class="nb">cd</span><span class="w"> </span>plant-imager
 <span class="c1"># Install `plantdb` requirements &amp; sources from submodules:</span>
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>./plantdb/requirements.txt
@@ -6449,9 +6421,9 @@ python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </sp
 </code></pre></div></p>
 <h4 id="test-the-installation">Test the installation<a class="headerlink" href="#test-the-installation" title="Permanent link">Link</a></h4>
 <p>To test the installation of the Python libraries you can run:
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import plantdb&quot;</span>
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import romitask&quot;</span>
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import plantimager&quot;</span>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import plantdb"</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import romitask"</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import plantimager"</span>
 </code></pre></div></p>
 <p>If no error message is returned, you are all set with this part, well done!</p>
 

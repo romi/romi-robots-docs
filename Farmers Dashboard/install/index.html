@@ -4242,42 +4242,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../plant_imager/how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -7150,7 +7122,7 @@ Then restart the <code>apache2.service</code> with <code>systemctl</code>:
 # rc.local
 #
 # This script is executed at the end of each multiuser runlevel.
-# Make sure that the script will &quot;exit 0&quot; on success or any other
+# Make sure that the script will "exit 0" on success or any other
 # value on error.
 #
 # In order to enable or disable this script just change the execution
@@ -7160,8 +7132,8 @@ Then restart the <code>apache2.service</code> with <code>systemctl</code>:
 
 # Print the IP address
 _IP=$(hostname -I) || true
-if [ &quot;$_IP&quot; ]; then
-  printf &quot;My IP address is %s\n&quot; &quot;$_IP&quot;
+if [ "$_IP" ]; then
+  printf "My IP address is %s\n" "$_IP"
 fi
 
 sudo -u romi /home/romi/romi-rover-build-and-test/build/bin/rcom-registry &amp;
@@ -7242,7 +7214,7 @@ Now try to log in from another computer with:
 <h4 id="install-autossh">Install autossh<a class="headerlink" href="#install-autossh" title="Permanent link">Link</a></h4>
 <p>Depending on your linux package manager, ej. <code>sudo pacman -S autossh</code> or <code>sudo apt install autossh</code></p>
 <h4 id="test-autossh-reverse-tunneling">Test autossh reverse tunneling<a class="headerlink" href="#test-autossh-reverse-tunneling" title="Permanent link">Link</a></h4>
-<div class="highlight"><pre><span></span><code>autossh -M 0 -f -o &quot;ServerAliveInterval 45&quot; -o &quot;ServerAliveCountMax 2&quot; -N -R port-s:localhost:22 [-p srv-ssh-port] user@server-with-public-ip
+<div class="highlight"><pre><span></span><code>autossh -M 0 -f -o "ServerAliveInterval 45" -o "ServerAliveCountMax 2" -N -R port-s:localhost:22 [-p srv-ssh-port] user@server-with-public-ip
 </code></pre></div>
 <p>Options:</p>
 <blockquote>
@@ -7272,8 +7244,8 @@ After=network.target
 
 [Service]
 User=user
-Environment=&quot;AUTOSSH_GATETIME=0&quot;
-ExecStart=/usr/bin/autossh -M 0 -o ControlMaster=no -o &quot;ServerAliveInterval 45&quot; -o &quot;ServerAliveCountMax 2&quot; -N -i ~/.ssh/id_rsa -R port-s:localhost:22 [-p srv-ssh-port] user@server-with-public-ip
+Environment="AUTOSSH_GATETIME=0"
+ExecStart=/usr/bin/autossh -M 0 -o ControlMaster=no -o "ServerAliveInterval 45" -o "ServerAliveCountMax 2" -N -i ~/.ssh/id_rsa -R port-s:localhost:22 [-p srv-ssh-port] user@server-with-public-ip
 
 [Install]
 WantedBy=multi-user.target
@@ -7302,7 +7274,7 @@ To do it system wide change <code>PasswordAuthentication yes</code> to <code>Pas
 <h4 id="restrict-client-commands">Restrict client commands<a class="headerlink" href="#restrict-client-commands" title="Permanent link">Link</a></h4>
 <p>To avoid security risks in case a key on a romi-device has been compromised, we are going to restrict the commands that the client is able to execute to the minimal.</p>
 <p>This can be achieved by editing ~/.ssh/authorized_keys, by prefixing the desired key, e.g. as follows:
-<div class="highlight"><pre><span></span><code>command=&quot;&quot; ssh-rsa …
+<div class="highlight"><pre><span></span><code>command="" ssh-rsa …
 </code></pre></div></p>
 <p>This will allow any login with this specific key only to execute the command specified between the quotes, none in this example.</p>
 <h3 id="client-side-user-computer">Client side (user computer)<a class="headerlink" href="#client-side-user-computer" title="Permanent link">Link</a></h3>

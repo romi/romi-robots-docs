@@ -4021,42 +4021,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6546,15 +6518,15 @@ A ground truth may be produced using a manual annotation tool like <a href="http
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">svm</span>
 
 <span class="n">X_train</span><span class="p">,</span> <span class="n">Y_train</span> <span class="o">=</span> <span class="o">...</span>
-<span class="n">clf</span> <span class="o">=</span> <span class="n">svm</span><span class="o">.</span><span class="n">SVC</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">)</span>
+<span class="n">clf</span> <span class="o">=</span> <span class="n">svm</span><span class="o">.</span><span class="n">SVC</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">'linear'</span><span class="p">)</span>
 <span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 </code></pre></div>
 <p>the weights can then be retrieved as <em>clf.coef_</em> and the threshold as <em>-clf.intercept_</em></p>
 <h5 id="configuration-file">Configuration file<a class="headerlink" href="#configuration-file" title="Permanent link">Link</a></h5>
 <div class="highlight"><pre><span></span><code><span class="k">[Masks]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span><span class="w"> </span><span class="c1"># other option &quot;Undistorted&quot;</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;linear&quot;</span>
-<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[0,1,0]&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span><span class="w"> </span><span class="c1"># other option "Undistorted"</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"linear"</span>
+<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[0,1,0]"</span>
 <span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
 </code></pre></div>
 <h4 id="excess-green">Excess green<a class="headerlink" href="#excess-green" title="Permanent link">Link</a></h4>
@@ -6572,8 +6544,8 @@ A ground truth may be produced using a manual annotation tool like <a href="http
 </div>
 <h5 id="configuration-file_1">Configuration file<a class="headerlink" href="#configuration-file_1" title="Permanent link">Link</a></h5>
 <div class="highlight"><pre><span></span><code><span class="k">[Masks]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span><span class="w"> </span><span class="c1"># other option &quot;Undistorted&quot;</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;excess_green&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span><span class="w"> </span><span class="c1"># other option "Undistorted"</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"excess_green"</span>
 <span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span>
 </code></pre></div>
 <h2 id="multi-class-segmentation">Multi-class segmentation<a class="headerlink" href="#multi-class-segmentation" title="Permanent link">Link</a></h2>
@@ -6594,7 +6566,7 @@ Those parameters <em>Sx</em> and <em>Sy</em> should be provided in the configura
 The images will be cropped to <span class="arithmatex"><span class="MathJax_Preview">(S_x,S_y)</span><script type="math/tex">(S_x,S_y)</script></span> before being fed to the DNN and it is then resized to the original size as an output of the task.</p>
 <h4 id="configuration-file_2">Configuration File<a class="headerlink" href="#configuration-file_2" title="Permanent link">Link</a></h4>
 <div class="highlight"><pre><span></span><code><span class="k">[Segmentation2D]</span>
-<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Resnetdataset_gl_png_896_896_epoch50&quot;</span><span class="w">  </span><span class="c1"># no default value</span>
+<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Resnetdataset_gl_png_896_896_epoch50"</span><span class="w">  </span><span class="c1"># no default value</span>
 <span class="n">Sx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">896</span><span class="w"> </span>
 <span class="n">Sy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">896</span>
 <span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span>
@@ -6622,9 +6594,9 @@ This is true when your segmentation is not perfect, dilation will fill the holes
 You have to select the <em>rgb</em> channel using the <em>query</em> parameter.</p>
 <h4 id="configuration-file_3">Configuration File<a class="headerlink" href="#configuration-file_3" title="Permanent link">Link</a></h4>
 <div class="highlight"><pre><span></span><code><span class="k">[Masks]</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;excess_green&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"excess_green"</span>
 <span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">}&quot;</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">}"</span>
 </code></pre></div>
 <div class="footnote">
 <hr />

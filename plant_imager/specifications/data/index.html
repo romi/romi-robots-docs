@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6579,8 +6551,8 @@ pip install -e .
 <p>First create the directory for the database and add the <code>romidb</code> marker to it:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">join</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">mkdtemp</span>
-<span class="n">mydb</span> <span class="o">=</span> <span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;romidb_&#39;</span><span class="p">)</span>
-<span class="nb">open</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s1">&#39;romidb&#39;</span><span class="p">),</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="n">mydb</span> <span class="o">=</span> <span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'romidb_'</span><span class="p">)</span>
+<span class="nb">open</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s1">'romidb'</span><span class="p">),</span> <span class="s1">'w'</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </code></pre></div>
 <p>Now you can initialize a ROMI <code>FSDB</code> database object:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">plantdb.fsdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">FSDB</span>
@@ -6589,10 +6561,10 @@ pip install -e .
 </code></pre></div>
 <h4 id="2-create-a-new-dataset">2 - Create a new dataset<a class="headerlink" href="#2-create-a-new-dataset" title="Permanent link">Link</a></h4>
 <p>To create a new dataset, here named <code>myscan_001</code>, do:</p>
-<div class="highlight"><pre><span></span><code><span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">create_scan</span><span class="p">(</span><span class="s2">&quot;myscan_001&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">create_scan</span><span class="p">(</span><span class="s2">"myscan_001"</span><span class="p">)</span>
 </code></pre></div>
 <p>To add <em>scan metadata</em> (<em>eg.</em> camera settings, biological metadata, hardware metadata...), do:</p>
-<div class="highlight"><pre><span></span><code><span class="n">scan</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">({</span><span class="s2">&quot;scanner&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;harware&quot;</span><span class="p">:</span> <span class="s1">&#39;test&#39;</span><span class="p">}})</span>
+<div class="highlight"><pre><span></span><code><span class="n">scan</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">({</span><span class="s2">"scanner"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"harware"</span><span class="p">:</span> <span class="s1">'test'</span><span class="p">}})</span>
 </code></pre></div>
 <p>This will results in several changes in the local database:</p>
 <ol>
@@ -6615,23 +6587,23 @@ pip install -e .
 </li>
 <li>
 <p>Create a new <code>fileset</code>:
-    <div class="highlight"><pre><span></span><code><span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">create_fileset</span><span class="p">(</span><span class="s2">&quot;images&quot;</span><span class="p">)</span>
+    <div class="highlight"><pre><span></span><code><span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">create_fileset</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)</span>
 </code></pre></div></p>
 </li>
 <li>
 <p>Add the images to the fileset:
    Load the file list (or skip if you generated random images):
     <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">listdir</span>
-<span class="n">imgs</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s2">&quot;&lt;/path/to/my/scan/images&gt;&quot;</span><span class="p">)</span>
+<span class="n">imgs</span> <span class="o">=</span> <span class="n">listdir</span><span class="p">(</span><span class="s2">"&lt;/path/to/my/scan/images&gt;"</span><span class="p">)</span>
 </code></pre></div></p>
 </li>
 <li>
 <p>Then loop the images list and add them to the <code>fileset</code>, optionally attach some metadata to each image:
     <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">plantdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">io</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">img</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">imgs</span><span class="p">):</span>
-    <span class="n">file</span> <span class="o">=</span> <span class="n">fileset</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%i</span><span class="s2">&quot;</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">file</span> <span class="o">=</span> <span class="n">fileset</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="s2">"</span><span class="si">%i</span><span class="s2">"</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
     <span class="n">io</span><span class="o">.</span><span class="n">write_image</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span>
-    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="si">%i</span><span class="s2">&quot;</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%i</span><span class="s2">"</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
 </code></pre></div></p>
 </li>
 </ol>
@@ -6647,11 +6619,11 @@ pip install -e .
 <span class="n">db</span> <span class="o">=</span> <span class="n">FSDB</span><span class="p">(</span><span class="n">mydb</span><span class="p">)</span>
 <span class="n">db</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="c1"># Locks the database and allows access</span>
 
-<span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get_scan</span><span class="p">(</span><span class="s2">&quot;myscan&quot;</span><span class="p">)</span>
-<span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">get_fileset</span><span class="p">(</span><span class="s2">&quot;images&quot;</span><span class="p">)</span>
+<span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get_scan</span><span class="p">(</span><span class="s2">"myscan"</span><span class="p">)</span>
+<span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">get_fileset</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fileset</span><span class="o">.</span><span class="n">get_files</span><span class="p">():</span>
     <span class="n">im</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">read_image</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1"># reads image data</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">get_metadata</span><span class="p">(</span><span class="s2">&quot;key&quot;</span><span class="p">))</span> <span class="c1"># i</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">get_metadata</span><span class="p">(</span><span class="s2">"key"</span><span class="p">))</span> <span class="c1"># i</span>
 
 
 <span class="n">db</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
@@ -6673,9 +6645,9 @@ pip install -e .
 <span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">join</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">mkdtemp</span>
 <span class="c1"># Create a temporary DB directory:</span>
-<span class="n">mydb</span> <span class="o">=</span> <span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">&#39;romidb_&#39;</span><span class="p">)</span>
+<span class="n">mydb</span> <span class="o">=</span> <span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'romidb_'</span><span class="p">)</span>
 <span class="c1"># Create the `romidb` file in previously created temporary DB directory:</span>
-<span class="nb">open</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s1">&#39;romidb&#39;</span><span class="p">),</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nb">open</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s1">'romidb'</span><span class="p">),</span> <span class="s1">'w'</span><span class="p">)</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 <span class="n">listdir</span><span class="p">(</span><span class="n">mydb</span><span class="p">)</span>
 
 <span class="c1"># Connect to the DB:</span>
@@ -6683,27 +6655,27 @@ pip install -e .
 <span class="n">db</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="c1"># Locks the database and allows access</span>
 
 <span class="c1"># Add a scan datasets to the DB:</span>
-<span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">create_scan</span><span class="p">(</span><span class="s2">&quot;myscan_001&quot;</span><span class="p">)</span>
+<span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">create_scan</span><span class="p">(</span><span class="s2">"myscan_001"</span><span class="p">)</span>
 <span class="n">listdir</span><span class="p">(</span><span class="n">mydb</span><span class="p">)</span>
 <span class="c1"># Add metadata to a scan datasets:</span>
-<span class="n">scan</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">({</span><span class="s2">&quot;scanner&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;hardware&quot;</span><span class="p">:</span> <span class="s1">&#39;test&#39;</span><span class="p">}})</span>
-<span class="n">listdir</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s2">&quot;myscan_001&quot;</span><span class="p">))</span>
-<span class="n">listdir</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s2">&quot;myscan_001&quot;</span><span class="p">,</span> <span class="s2">&quot;metadata&quot;</span><span class="p">))</span>
+<span class="n">scan</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">({</span><span class="s2">"scanner"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"hardware"</span><span class="p">:</span> <span class="s1">'test'</span><span class="p">}})</span>
+<span class="n">listdir</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s2">"myscan_001"</span><span class="p">))</span>
+<span class="n">listdir</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s2">"myscan_001"</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">))</span>
 
-<span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">create_fileset</span><span class="p">(</span><span class="s2">&quot;images&quot;</span><span class="p">)</span>
-<span class="n">listdir</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s2">&quot;myscan_001&quot;</span><span class="p">))</span>
+<span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">create_fileset</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)</span>
+<span class="n">listdir</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">mydb</span><span class="p">,</span> <span class="s2">"myscan_001"</span><span class="p">))</span>
 
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">img</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">imgs</span><span class="p">):</span>
-    <span class="n">file</span> <span class="o">=</span> <span class="n">fileset</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%i</span><span class="s2">&quot;</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">file</span> <span class="o">=</span> <span class="n">fileset</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="s2">"</span><span class="si">%i</span><span class="s2">"</span><span class="o">%</span><span class="n">i</span><span class="p">)</span>
     <span class="n">io</span><span class="o">.</span><span class="n">write_image</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span>
-    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="si">%i</span><span class="s2">&quot;</span><span class="o">%</span><span class="n">i</span><span class="p">)</span> <span class="c1"># Add some metadata</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="s2">"</span><span class="si">%i</span><span class="s2">"</span><span class="o">%</span><span class="n">i</span><span class="p">)</span> <span class="c1"># Add some metadata</span>
 
 <span class="c1"># read files in the fileset:</span>
-<span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get_scan</span><span class="p">(</span><span class="s2">&quot;myscan&quot;</span><span class="p">)</span>
-<span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">get_fileset</span><span class="p">(</span><span class="s2">&quot;images&quot;</span><span class="p">)</span>
+<span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">get_scan</span><span class="p">(</span><span class="s2">"myscan"</span><span class="p">)</span>
+<span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">get_fileset</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fileset</span><span class="o">.</span><span class="n">get_files</span><span class="p">():</span>
     <span class="n">im</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">read_image</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="c1"># reads image data</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">get_metadata</span><span class="p">(</span><span class="s2">&quot;key&quot;</span><span class="p">))</span> <span class="c1"># i</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">get_metadata</span><span class="p">(</span><span class="s2">"key"</span><span class="p">))</span> <span class="c1"># i</span>
 
 <span class="n">db</span><span class="o">.</span><span class="n">disconnect</span><span class="p">()</span>
 </code></pre></div>
@@ -6745,7 +6717,7 @@ touch<span class="w"> </span>mydb/romidb
 </code></pre></div>
 <p>Once you have created this root directory and the <code>romidb</code> marker file, you can initialize a ROMI <code>FSDB</code> database object in Python:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">plantdb.fsdb</span><span class="w"> </span><span class="kn">import</span> <span class="n">FSDB</span>
-<span class="n">db</span> <span class="o">=</span> <span class="n">FSDB</span><span class="p">(</span><span class="s2">&quot;mydb&quot;</span><span class="p">)</span>
+<span class="n">db</span> <span class="o">=</span> <span class="n">FSDB</span><span class="p">(</span><span class="s2">"mydb"</span><span class="p">)</span>
 <span class="n">db</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 </code></pre></div>
 <p>The method <code>FSDB.connect()</code> locks the database with a <code>lock</code> file at root directory and allows access.
@@ -6758,10 +6730,10 @@ Check that no one else is using the database!</p>
 <h3 id="datasets-directories">Datasets directories<a class="headerlink" href="#datasets-directories" title="Permanent link">Link</a></h3>
 <p>At the next level, we find the <em>datasets</em> directory(s), <em>eg.</em> named <code>myscan_001</code>.
 Their names must be uniques, and you create them as follows:
-<div class="highlight"><pre><span></span><code><span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">create_scan</span><span class="p">(</span><span class="s2">&quot;myscan_001&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">scan</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">create_scan</span><span class="p">(</span><span class="s2">"myscan_001"</span><span class="p">)</span>
 </code></pre></div></p>
 <p>If you add <em>scan metadata</em> (<em>eg.</em> camera settings, biological metadata, hardware metadata...) with <code>scan.set_metadata()</code>, you get another directory <code>metadata</code> with a <code>metadata.json</code> file.</p>
-<div class="highlight"><pre><span></span><code><span class="n">scan</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">({</span><span class="s2">&quot;scanner&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;hardware&quot;</span><span class="p">:</span> <span class="s1">&#39;test&#39;</span><span class="p">}})</span>
+<div class="highlight"><pre><span></span><code><span class="n">scan</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">({</span><span class="s2">"scanner"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"hardware"</span><span class="p">:</span> <span class="s1">'test'</span><span class="p">}})</span>
 </code></pre></div>
 <p>We now have the following tree structure:</p>
 <div class="highlight"><pre><span></span><code>mydb/
@@ -6772,8 +6744,8 @@ Their names must be uniques, and you create them as follows:
 </code></pre></div>
 <p>And the file <code>metadata.json</code> should look like this:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;scanner&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;hardware&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test&quot;</span>
+<span class="w">    </span><span class="nt">"scanner"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"hardware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"test"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6781,7 +6753,7 @@ Their names must be uniques, and you create them as follows:
 <p>Inside <code>myscan_001/</code>, we find the datasets or <em>fileset</em> in <code>plantdb</code> terminology.
 In the case of the "plant scanner", this is a list of RGB image files acquired by a camera moving around the plant.
 To store the datasets, we thus name the created <em>fileset</em> "images":</p>
-<div class="highlight"><pre><span></span><code><span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">create_fileset</span><span class="p">(</span><span class="s2">&quot;images&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">fileset</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">create_fileset</span><span class="p">(</span><span class="s2">"images"</span><span class="p">)</span>
 </code></pre></div>
 <p>This creates an <code>images</code> directory and a <code>files.json</code> at the dataset root directory.
 We now have the following tree structure:</p>
@@ -6795,10 +6767,10 @@ We now have the following tree structure:</p>
 </code></pre></div>
 <p>The JSON should look like this:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;filesets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"filesets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">            </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;images&quot;</span>
+<span class="w">            </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"images"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
@@ -6816,11 +6788,11 @@ We now have the following tree structure:</p>
 </code></pre></div>
 <p>And we add them with their metadata to the database:</p>
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">img</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">imgs</span><span class="p">):</span>
-    <span class="n">fname</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;img_</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">.png&quot;</span>
+    <span class="n">fname</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"img_</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">.png"</span>
     <span class="n">file</span> <span class="o">=</span> <span class="n">fileset</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
     <span class="n">io</span><span class="o">.</span><span class="n">write_image</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span>
-    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="n">fname</span><span class="p">)</span>
-    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="n">fname</span><span class="p">)</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
 </code></pre></div>
 <p>Inside this <code>images/</code> directory will reside the images added to the database.
 At the same time you added images with <strong>REF_TO_TUTO</strong>, you created an entry in a JSON file referencing the files.

@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6429,7 +6401,7 @@ pre-built <code>roboticsmicrofarms/plantimager</code> docker image with one of t
 <p>From any directory, use the <code>docker run</code> command as follows:
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span>/data/ROMI/DB
 docker<span class="w"> </span>run<span class="w"> </span>--runtime<span class="o">=</span>nvidia<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
---env<span class="w"> </span><span class="nv">PYOPENCL_CTX</span><span class="o">=</span><span class="s1">&#39;0&#39;</span><span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">PYOPENCL_CTX</span><span class="o">=</span><span class="s1">'0'</span><span class="w"> </span><span class="se">\</span>
 -v<span class="w"> </span><span class="nv">$ROMI_DB</span>:/myapp/db<span class="w"> </span><span class="se">\</span>
 -it<span class="w"> </span>roboticsmicrofarms/plantimager:latest
 </code></pre></div></p>
@@ -6460,7 +6432,7 @@ You can choose to use this script OR to "manually" call the <code>docker build</
 </div>
 <div class="tabbed-block">
 <p>From the root directory of the repository, use the <code>docker build</code> command as follows:
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">&quot;latest&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">"latest"</span>
 docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>roboticsmicrofarms/plantimager:<span class="nv">$VTAG</span><span class="w"> </span>.
 </code></pre></div></p>
 </div>
@@ -6478,7 +6450,7 @@ docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </
 </code></pre></div></p>
 <h2 id="publish-docker-image">Publish docker image<a class="headerlink" href="#publish-docker-image" title="Permanent link">Link</a></h2>
 <p>To push a newly built image on docker hub:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">&quot;latest&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">"latest"</span>
 docker<span class="w"> </span>push<span class="w"> </span>roboticsmicrofarms/plantdb:<span class="nv">$VTAG</span>
 </code></pre></div>
 <p>This requires a valid account &amp; token on dockerhub!</p>
@@ -6507,7 +6479,7 @@ It is accessible in the repository under <code>plant-imager/database_example/vsc
 <h4 id="virtualplant">VirtualPlant<a class="headerlink" href="#virtualplant" title="Permanent link">Link</a></h4>
 <p>To generate a virtual plant using LPY, the default configuration is as follows:
 <div class="highlight"><pre><span></span><code><span class="k">[VirtualPlant]</span>
-<span class="n">lpy_file_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;arabidopsis_notex&quot;</span>
+<span class="n">lpy_file_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"arabidopsis_notex"</span>
 
 <span class="k">[VirtualPlant.lpy_globals]</span>
 <span class="n">BRANCHON</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
@@ -6520,13 +6492,13 @@ It is accessible in the repository under <code>plant-imager/database_example/vsc
 <h4 id="virtualscan">VirtualScan<a class="headerlink" href="#virtualscan" title="Permanent link">Link</a></h4>
 <p>To perform a scan of a virtual plant, the default configuration is as follows:
 <div class="highlight"><pre><span></span><code><span class="k">[PaletteFileset]</span>
-<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;vscan_data&quot;</span>
+<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vscan_data"</span>
 
 <span class="k">[HdriFileset]</span>
-<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;vscan_data&quot;</span>
+<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vscan_data"</span>
 
 <span class="k">[LpyFileset]</span>
-<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;vscan_data&quot;</span>
+<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vscan_data"</span>
 
 <span class="k">[ScanPath.kwargs]</span>
 <span class="n">center_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
@@ -6537,17 +6509,17 @@ It is accessible in the repository under <code>plant-imager/database_example/vsc
 <span class="n">n_points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">36</span>
 
 <span class="k">[ScanPath]</span>
-<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Circle&quot;</span>
+<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Circle"</span>
 
 <span class="k">[VirtualScan]</span>
 <span class="n">load_scene</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<span class="n">scene_file_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<span class="n">scene_file_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
 <span class="n">use_palette</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">use_hdri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">obj_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;VirtualPlant&quot;</span>
-<span class="n">hdri_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;HdriFileset&quot;</span>
-<span class="n">scene_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SceneFileset&quot;</span>
-<span class="n">palette_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PaletteFileset&quot;</span>
+<span class="n">obj_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"VirtualPlant"</span>
+<span class="n">hdri_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"HdriFileset"</span>
+<span class="n">scene_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SceneFileset"</span>
+<span class="n">palette_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PaletteFileset"</span>
 <span class="n">render_ground_truth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">colorize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 

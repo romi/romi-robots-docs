@@ -3925,42 +3925,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6394,7 +6366,7 @@ Colmap<span class="w"> </span><span class="se">\ </span><span class="c1">#the ta
 <p>Now, the calibrated poses can be used to properly scale 3d reconstruction each time an analysis is performed (full process detailed <a href="../reconstruct_scan/">here</a>) on other image dataset.</p>
 <p>To do so, just add in the <em>Colmap</em> section of the configuration <em>.toml</em> file for reconstruction:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Colmap]</span>
-<span class="n">calibration_scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;calibration_scan_id&quot;</span><span class="w"> </span><span class="c1">#name of the folder containing calibration data</span>
+<span class="n">calibration_scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"calibration_scan_id"</span><span class="w"> </span><span class="c1">#name of the folder containing calibration data</span>
 </code></pre></div>
 <p><strong>Important</strong>: </p>
 <div class="codehilite"><pre><span></span><code><span class="o">*</span><span class="w">   </span><span class="n">Calibration_scan_id</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">other</span><span class="w"> </span><span class="n">dataset</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">analyzed</span><span class="w"> </span><span class="n">must</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="n">romi</span><span class="w"> </span><span class="n">database</span><span class="o">.</span>

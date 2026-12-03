@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6518,7 +6490,7 @@ With the above data_example, we provide the file <code>arabidopsis_notex.lpy</co
 <p>You can replace this file with any other LPy model file.
 The correct name of the file must then be specified in the configuration .toml file (see below)</p>
 <div class="highlight"><pre><span></span><code><span class="k">[VirtualPlant]</span>
-<span class="n">lpy_file_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;arabidopsis_notex&quot;</span><span class="w"> </span><span class="c1">#base name of the .lpy to be used by Lpy</span>
+<span class="n">lpy_file_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"arabidopsis_notex"</span><span class="w"> </span><span class="c1">#base name of the .lpy to be used by Lpy</span>
 </code></pre></div>
 <p>If you do not want to use Lpy to generate your virtual plant, you can also directly import your custom 3D plant (generated elsewhere), which must be at the <code>.obj</code> format.
 In this case, lpy subfolder is dispensable, store data in the <code>obj</code> subfolder (see next)</p>
@@ -6531,18 +6503,18 @@ Each of these meshes must have a single material whose name is the name of the l
 <h5 id="metadata">metadata<a class="headerlink" href="#metadata" title="Permanent link">Link</a></h5>
 <p>lpy.json
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;vscan_data&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vscan_data"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 other files (hdri/palette/scenes.json):
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;vscan_data&quot;</span>
+<span class="w">    </span><span class="nt">"task_parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vscan_data"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div></p>
@@ -6552,31 +6524,31 @@ other files (hdri/palette/scenes.json):
 <h5 id="filesjson">files.json<a class="headerlink" href="#filesjson" title="Permanent link">Link</a></h5>
 <p>fileset descriptor with "id" definitions.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;filesets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"filesets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                </span><span class="p">{</span>
-<span class="w">                    </span><span class="nt">&quot;file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;felsenlabyrinth_2k.hdr&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;felsenlabyrinth_2k&quot;</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"felsenlabyrinth_2k.hdr"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"felsenlabyrinth_2k"</span>
 <span class="w">                </span><span class="p">},</span>
 <span class="w">                </span><span class="p">{</span>
-<span class="w">                    </span><span class="nt">&quot;file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;forest_slope_2k.hdr&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;forest_slope_2k&quot;</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"forest_slope_2k.hdr"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"forest_slope_2k"</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">],</span>
-<span class="w">            </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;hdri&quot;</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hdri"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                </span><span class="p">{</span>
-<span class="w">                    </span><span class="nt">&quot;file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arabidopsis_notex.lpy&quot;</span><span class="p">,</span>
-<span class="w">                    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;arabidopsis_notex&quot;</span>
+<span class="w">                    </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arabidopsis_notex.lpy"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arabidopsis_notex"</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">],</span>
-<span class="w">            </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lpy&quot;</span>
+<span class="w">            </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lpy"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="s2">&quot;etc...&quot;</span>
+<span class="w">            </span><span class="s2">"etc..."</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">]</span><span class="w">    </span>
 <span class="p">}</span>

@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6400,7 +6372,7 @@ For the camera, several configurations exists. It is possible to retrieve the ph
 <p>To gather configuration information on the hardware during an acquisition with the plant imager we use <code>toml</code> files.</p>
 <p>For example, saving the following lines in a <code>config.toml</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[ScanPath]</span>
-<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Circle&quot;</span><span class="w"> </span><span class="c1"># Circle, Line, Cylinder</span>
+<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Circle"</span><span class="w"> </span><span class="c1"># Circle, Line, Cylinder</span>
 
 <span class="k">[ScanPath.kwargs]</span>
 <span class="n">center_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">375</span>
@@ -6411,51 +6383,51 @@ For the camera, several configurations exists. It is possible to retrieve the ph
 <span class="n">n_points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
 
 <span class="k">[Scan.scanner.cnc]</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.grbl&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.grbl"</span>
 
 <span class="k">[Scan.scanner.cnc.kwargs]</span>
 <span class="n">homing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyACM0"</span>
 
 <span class="k">[Scan.scanner.gimbal]</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.blgimbal&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.blgimbal"</span>
 
 <span class="k">[Scan.scanner.gimbal.kwargs]</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM1&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyACM1"</span>
 <span class="n">has_tilt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">zero_pan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 <span class="n">invert_rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 
 <span class="k">[Scan.scanner.camera]</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.sony&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.sony"</span>
 
 <span class="k">[Scan.scanner.camera.kwargs]</span>
-<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;192.168.122.1&quot;</span>
-<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10000&quot;</span>
+<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"192.168.122.1"</span>
+<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"10000"</span>
 <span class="n">postview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">use_flashair</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">270</span>
 
 <span class="k">[Scan.metadata.object]</span>
-<span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;chenopodium album&quot;</span>
-<span class="n">seed_stock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Col-0&quot;</span>
-<span class="n">plant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3dt_chenoA&quot;</span>
-<span class="n">growth_environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Lyon-indoor&quot;</span>
-<span class="n">growth_conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SD+LD&quot;</span>
-<span class="n">treatment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span>
+<span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"chenopodium album"</span>
+<span class="n">seed_stock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Col-0"</span>
+<span class="n">plant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3dt_chenoA"</span>
+<span class="n">growth_environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Lyon-indoor"</span>
+<span class="n">growth_conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SD+LD"</span>
+<span class="n">treatment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"None"</span>
 <span class="n">DAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span>
-<span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;main_stem&quot;</span>
-<span class="n">experiment_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3dt_2021-01&quot;</span>
-<span class="n">dataset_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3dt&quot;</span>
+<span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"main_stem"</span>
+<span class="n">experiment_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3dt_2021-01"</span>
+<span class="n">dataset_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3dt"</span>
 
 <span class="k">[Scan.metadata.hardware]</span>
-<span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;30profile v1&quot;</span>
-<span class="n">X_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">Y_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">Z_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">pan_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;iPower Motor GM4108H-120T Brushless Gimbal Motor&quot;</span>
-<span class="n">tilt_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span>
-<span class="n">sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;RX0&quot;</span>
+<span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"30profile v1"</span>
+<span class="n">X_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">Y_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">Z_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">pan_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"iPower Motor GM4108H-120T Brushless Gimbal Motor"</span>
+<span class="n">tilt_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"None"</span>
+<span class="n">sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"RX0"</span>
 
 <span class="k">[Scan.metadata.workspace]</span>
 <span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
@@ -6468,7 +6440,7 @@ For the camera, several configurations exists. It is possible to retrieve the ph
 <li>The acquisition path:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="k">[ScanPath]</span><span class="w"> </span><span class="c1"># mandatory</span>
-<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Circle&quot;</span>
+<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Circle"</span>
 </code></pre></div>
 <p><code>class_name</code> defines the type of path the robotic arm will follow.
 In this case it will be a circle, the other possibilities are commented next to the variable in the example above.</p>
@@ -6489,13 +6461,13 @@ To have an idea of valid values for those it's possible to get the limits of the
 <li>Needed parameters for connection between hardware components (CNC, Gimbal and camera) and software:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="k">[Scan.scanner.cnc]</span><span class="w"> </span><span class="c1"># mandatory</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.grbl&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.grbl"</span>
 </code></pre></div>
 <p>Here for example for the CNC you will have to inform about the python <code>module</code> required to connect to the hardware.
 It will depend on the type of the device.</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Scan.scanner.cnc.kwargs]</span>
 <span class="n">homing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyUSB0&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyUSB0"</span>
 <span class="n">baud_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">115200</span>
 <span class="n">x_lims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">None</span>
 <span class="n">y_lims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">None</span>
@@ -6507,10 +6479,10 @@ It will depend on the type of the device.</p>
 </code></pre></div>
 <p>The arguments all have default values here, but you might need to change the <code>port</code> (check with <code>dmesg -w</code>).</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Scan.scanner.gimbal]</span><span class="w"> </span><span class="c1"># mandatory</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.blgimbal&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.blgimbal"</span>
 
 <span class="k">[Scan.scanner.gimbal.kwargs]</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyUSB0&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyUSB0"</span>
 <span class="n">has_tilt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">True</span>
 <span class="n">steps_per_turn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">360</span>
 <span class="n">zero_pan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
@@ -6519,11 +6491,11 @@ It will depend on the type of the device.</p>
 </code></pre></div>
 <p>Similarly, for the Gimbal, again with default arguments that could be changed depending on your setup</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Scan.scanner.camera]</span><span class="w"> </span><span class="c1"># mandatory</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.sony&quot;</span><span class="w"> </span><span class="c1"># or plantimager.gp2</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.sony"</span><span class="w"> </span><span class="c1"># or plantimager.gp2</span>
 
 <span class="k">[Scan.scanner.camera.kwargs]</span>
-<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;192.168.122.1&quot;</span><span class="w"> </span><span class="c1"># mandatory</span>
-<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10000&quot;</span><span class="w"> </span><span class="c1"># mandatory</span>
+<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"192.168.122.1"</span><span class="w"> </span><span class="c1"># mandatory</span>
+<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"10000"</span><span class="w"> </span><span class="c1"># mandatory</span>
 <span class="n">timeout</span><span class="err">:</span><span class="w"> </span><span class="n">time_s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
 <span class="n">postview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">use_adb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
@@ -6554,11 +6526,11 @@ A more precise documentation on several cameras and their associated parameters 
 As for the path, appropriate coordinates can be collected from information contained in the <a href="../../build_v2/cnc_calibration/">cnc calibration</a>.</p>
 <p>To load the config file in python:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;</span> <span class="o">&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">toml</span>
-<span class="o">&gt;&gt;</span> <span class="o">&gt;</span> <span class="n">conf</span> <span class="o">=</span> <span class="n">toml</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s1">&#39;config.toml&#39;</span><span class="p">))</span>
+<span class="o">&gt;&gt;</span> <span class="o">&gt;</span> <span class="n">conf</span> <span class="o">=</span> <span class="n">toml</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s1">'config.toml'</span><span class="p">))</span>
 <span class="o">&gt;&gt;</span> <span class="o">&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">conf</span><span class="p">)</span>
-<span class="p">{</span><span class="s1">&#39;Scan&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;scanner&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;camera_firmware&#39;</span><span class="p">:</span> <span class="s1">&#39;sony_wifi&#39;</span><span class="p">,</span> <span class="s1">&#39;cnc_firmware&#39;</span><span class="p">:</span> <span class="s1">&#39;grbl-v1.1&#39;</span><span class="p">,</span> <span class="s1">&#39;gimbal_firmware&#39;</span><span class="p">:</span> <span class="s1">&#39;blgimbal&#39;</span><span class="p">}}}</span>
-<span class="o">&gt;&gt;</span> <span class="o">&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">conf</span><span class="p">[</span><span class="s2">&quot;Scan&quot;</span><span class="p">][</span><span class="s2">&quot;scanner&quot;</span><span class="p">][</span><span class="s2">&quot;camera_firmware&quot;</span><span class="p">])</span>
-<span class="s2">&quot;sony_wifi&quot;</span>
+<span class="p">{</span><span class="s1">'Scan'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'scanner'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'camera_firmware'</span><span class="p">:</span> <span class="s1">'sony_wifi'</span><span class="p">,</span> <span class="s1">'cnc_firmware'</span><span class="p">:</span> <span class="s1">'grbl-v1.1'</span><span class="p">,</span> <span class="s1">'gimbal_firmware'</span><span class="p">:</span> <span class="s1">'blgimbal'</span><span class="p">}}}</span>
+<span class="o">&gt;&gt;</span> <span class="o">&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">conf</span><span class="p">[</span><span class="s2">"Scan"</span><span class="p">][</span><span class="s2">"scanner"</span><span class="p">][</span><span class="s2">"camera_firmware"</span><span class="p">])</span>
+<span class="s2">"sony_wifi"</span>
 </code></pre></div>
 <h2 id="pizero-camera-rovercam">PiZero camera <code>rovercam</code><a class="headerlink" href="#pizero-camera-rovercam" title="Permanent link">Link</a></h2>
 <p><strong>WORK IN PROGRESS!!!!!</strong></p>
@@ -6588,14 +6560,14 @@ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 
 network={
-    ssid=&quot;RPiNet&quot;
+    ssid="RPiNet"
     mode=2
     frequency=2437
     #key_mgmt=NONE   # uncomment this for an open hotspot
     # delete next 3 lines if key_mgmt=NONE
     key_mgmt=WPA-PSK
     proto=RSN WPA
-    psk=&quot;password&quot;
+    psk="password"
 }
 EOF
 </code></pre></div>

@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6276,38 +6248,38 @@
 </ul>
 <h2 id="json-example">JSON example<a class="headerlink" href="#json-example" title="Permanent link">Link</a></h2>
 <p>Example of a <code>metadata/metadata.json</code> file for hardware metadata:</p>
-<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">&quot;scanner&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;camera_args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;api_url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://192.168.122.1:8080&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="nt">"scanner"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"camera_args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"api_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://192.168.122.1:8080"</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;camera_firmware&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sony_wifi&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;camera_hardware&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sony Alpha 5100&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;camera_lens&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;16-35 stock&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;cnc_args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;homing&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyUSB1&quot;</span>
+<span class="w">        </span><span class="nt">"camera_firmware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sony_wifi"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"camera_hardware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sony Alpha 5100"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"camera_lens"</span><span class="p">:</span><span class="w"> </span><span class="s2">"16-35 stock"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"cnc_args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"homing"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"port"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/dev/ttyUSB1"</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;cnc_firmware&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;grbl-v1.1&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;cnc_hardware&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xcarve-v2&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;frame&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;alu 40mm&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;gimbal_args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;baud_rate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">57600</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;dev&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/dev/ttyUSB0&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;tilt0&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3072</span>
+<span class="w">        </span><span class="nt">"cnc_firmware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"grbl-v1.1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"cnc_hardware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xcarve-v2"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alu 40mm"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"gimbal_args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"baud_rate"</span><span class="p">:</span><span class="w"> </span><span class="mi">57600</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"dev"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/dev/ttyUSB0"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"tilt0"</span><span class="p">:</span><span class="w"> </span><span class="mi">3072</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;gimbal_firmware&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dynamixel-usb2dynamixel&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;gimbal_hardware&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dynamixel&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;lyon_1&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;workspace&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;x&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="nt">"gimbal_firmware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dynamixel-usb2dynamixel"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"gimbal_hardware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dynamixel"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lyon_1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"workspace"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                </span><span class="mi">200</span><span class="p">,</span>
 <span class="w">                </span><span class="mi">600</span>
 <span class="w">            </span><span class="p">],</span>
-<span class="w">            </span><span class="nt">&quot;y&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                </span><span class="mi">200</span><span class="p">,</span>
 <span class="w">                </span><span class="mi">600</span>
 <span class="w">            </span><span class="p">],</span>
-<span class="w">            </span><span class="nt">&quot;z&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                </span><span class="mi">-180</span><span class="p">,</span>
 <span class="w">                </span><span class="mi">260</span>
 <span class="w">            </span><span class="p">]</span>

@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6373,7 +6345,7 @@ pre-built <code>roboticsmicrofarms/plant-3d-vision</code> docker image with one 
 <p>From any directory, use the <code>docker run</code> command as follows:
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span>/data/ROMI/DB
 docker<span class="w"> </span>run<span class="w"> </span>--runtime<span class="o">=</span>nvidia<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
---env<span class="w"> </span><span class="nv">PYOPENCL_CTX</span><span class="o">=</span><span class="s1">&#39;0&#39;</span><span class="w"> </span><span class="se">\</span>
+--env<span class="w"> </span><span class="nv">PYOPENCL_CTX</span><span class="o">=</span><span class="s1">'0'</span><span class="w"> </span><span class="se">\</span>
 -v<span class="w"> </span><span class="nv">$ROMI_DB</span>:/myapp/db<span class="w"> </span><span class="se">\</span>
 -it<span class="w"> </span>roboticsmicrofarms/plant-3d-vision:latest
 </code></pre></div></p>
@@ -6404,7 +6376,7 @@ You can choose to use this script OR to "manually" call the <code>docker build</
 </div>
 <div class="tabbed-block">
 <p>From the root directory of the repository, use the <code>docker build</code> command as follows:
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">&quot;latest&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">"latest"</span>
 docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>roboticsmicrofarms/plant-3d-vision:<span class="nv">$VTAG</span><span class="w"> </span>.
 </code></pre></div></p>
 </div>
@@ -6422,7 +6394,7 @@ docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </
 </code></pre></div></p>
 <h2 id="publish-docker-image">Publish docker image<a class="headerlink" href="#publish-docker-image" title="Permanent link">Link</a></h2>
 <p>To push a newly built image on docker hub:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">&quot;latest&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">"latest"</span>
 docker<span class="w"> </span>push<span class="w"> </span>roboticsmicrofarms/plantdb:<span class="nv">$VTAG</span>
 </code></pre></div>
 <p>This requires a valid account &amp; token on dockerhub!</p>

@@ -3914,42 +3914,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6352,20 +6324,20 @@ This will create a file named <code>charuco_board.png</code> in the current work
 Also, you will later need it for the estimation of the intrinsic camera parameters.</p>
 <p>An example of <code>intrinsic_calibration.toml</code> configuration file is:
 <div class="highlight"><pre><span></span><code><span class="k">[CreateCharucoBoard]</span>
-<span class="n">n_squares_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;14&quot;</span><span class="w">  </span><span class="c1"># Number of chessboard squares in X direction.</span>
-<span class="n">n_squares_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10&quot;</span><span class="w">  </span><span class="c1"># Number of chessboard squares in Y direction.</span>
-<span class="n">square_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2.&quot;</span><span class="w">  </span><span class="c1"># Length of square side, in cm</span>
-<span class="n">marker_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.5&quot;</span><span class="w">  </span><span class="c1"># Length of marker side, in cm</span>
-<span class="n">aruco_pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DICT_4X4_1000&quot;</span><span class="w">  </span><span class="c1"># &#39;DICT_4X4_50&#39;, &#39;DICT_4X4_100&#39;, &#39;DICT_4X4_250&#39;, &#39;DICT_4X4_1000&#39;</span>
+<span class="n">n_squares_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"14"</span><span class="w">  </span><span class="c1"># Number of chessboard squares in X direction.</span>
+<span class="n">n_squares_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"10"</span><span class="w">  </span><span class="c1"># Number of chessboard squares in Y direction.</span>
+<span class="n">square_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2."</span><span class="w">  </span><span class="c1"># Length of square side, in cm</span>
+<span class="n">marker_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.5"</span><span class="w">  </span><span class="c1"># Length of marker side, in cm</span>
+<span class="n">aruco_pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"DICT_4X4_1000"</span><span class="w">  </span><span class="c1"># 'DICT_4X4_50', 'DICT_4X4_100', 'DICT_4X4_250', 'DICT_4X4_1000'</span>
 
 <span class="k">[DetectCharuco]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
-<span class="n">board_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CreateCharucoBoard&quot;</span>
-<span class="n">min_n_corners</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;20&quot;</span><span class="w">  </span><span class="c1"># Minimum number of detected corners to export them</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
+<span class="n">board_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CreateCharucoBoard"</span>
+<span class="n">min_n_corners</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"20"</span><span class="w">  </span><span class="c1"># Minimum number of detected corners to export them</span>
 
 <span class="k">[IntrinsicCalibration]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DetectCharuco&quot;</span>
-<span class="n">board_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CreateCharucoBoard&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"DetectCharuco"</span>
+<span class="n">board_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CreateCharucoBoard"</span>
 </code></pre></div></p>
 <p>You may now <strong>print the ChArUco board image</strong>.
 Pay attention to use a software (like GIMP) that allows you to set the actual size of the image you want to print.
@@ -6428,7 +6400,7 @@ Try to take pictures of the board in different positions.</p>
 <span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
 
 <span class="k">[ScanPath]</span>
-<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Circle&quot;</span>
+<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Circle"</span>
 
 <span class="k">[ScanPath.kwargs]</span>
 <span class="n">center_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">375</span>
@@ -6439,34 +6411,34 @@ Try to take pictures of the board in different positions.</p>
 <span class="n">n_points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">36</span>
 
 <span class="k">[Scan.scanner.camera]</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.sony&quot;</span><span class="w">  </span><span class="c1"># RX-0 camera</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.sony"</span><span class="w">  </span><span class="c1"># RX-0 camera</span>
 
 <span class="k">[Scan.scanner.gimbal]</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.blgimbal&quot;</span><span class="w">  </span><span class="c1"># plant imager hardware v2</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.blgimbal"</span><span class="w">  </span><span class="c1"># plant imager hardware v2</span>
 
 <span class="k">[Scan.scanner.cnc]</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.grbl&quot;</span><span class="w">  </span><span class="c1"># plant imager hardware v2</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.grbl"</span><span class="w">  </span><span class="c1"># plant imager hardware v2</span>
 
 <span class="k">[Scan.metadata.object]</span>
-<span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;none&quot;</span>
-<span class="n">seed_stock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;none&quot;</span>
-<span class="n">plant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;test&quot;</span>
-<span class="n">growth_environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;none&quot;</span>
-<span class="n">growth_conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span>
-<span class="n">treatment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;none&quot;</span>
+<span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"none"</span>
+<span class="n">seed_stock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"none"</span>
+<span class="n">plant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"test"</span>
+<span class="n">growth_environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"none"</span>
+<span class="n">growth_conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"None"</span>
+<span class="n">treatment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"none"</span>
 <span class="n">DAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-<span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;test_sample&quot;</span>
-<span class="n">experiment_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span>
-<span class="n">dataset_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;test&quot;</span>
+<span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"test_sample"</span>
+<span class="n">experiment_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"None"</span>
+<span class="n">dataset_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"test"</span>
 
 <span class="k">[Scan.metadata.hardware]</span>
-<span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;30profile v2&quot;</span>
-<span class="n">X_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">Y_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">Z_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">pan_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;iPower Motor GM4108H-120T Brushless Gimbal Motor&quot;</span>
-<span class="n">tilt_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span>
-<span class="n">sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Sony RX-0&quot;</span>
+<span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"30profile v2"</span>
+<span class="n">X_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">Y_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">Z_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">pan_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"iPower Motor GM4108H-120T Brushless Gimbal Motor"</span>
+<span class="n">tilt_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"None"</span>
+<span class="n">sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Sony RX-0"</span>
 
 <span class="k">[Scan.metadata.workspace]</span>
 <span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,]</span>
@@ -6474,20 +6446,20 @@ Try to take pictures of the board in different positions.</p>
 <span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mi">-300</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,]</span>
 
 <span class="k">[Scan.scanner.camera.kwargs]</span>
-<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;192.168.122.1&quot;</span>
-<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10000&quot;</span>
+<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"192.168.122.1"</span>
+<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"10000"</span>
 <span class="n">postview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">use_flashair</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">270</span>
 
 <span class="k">[Scan.scanner.gimbal.kwargs]</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM1&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyACM1"</span>
 <span class="n">has_tilt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">zero_pan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 <span class="n">invert_rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 
 <span class="k">[Scan.scanner.cnc.kwargs]</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyACM0"</span>
 <span class="n">baud_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">115200</span>
 <span class="n">homing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </code></pre></div></p>
@@ -6498,9 +6470,9 @@ Try to take pictures of the board in different positions.</p>
 This should generate a <code>camera_model.json</code> inside the <code>$ROMI_DB/intrinsic_calib_1/camera_model</code> folder.</p>
 <p>An example of a <code>camera_model.json</code> file is:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;OPENCV&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;RMS_error&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3484289537533634</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;camera_matrix&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OPENCV"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"RMS_error"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3484289537533634</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"camera_matrix"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
 <span class="w">            </span><span class="mf">1201.7588127324675</span><span class="p">,</span>
 <span class="w">            </span><span class="mf">0.0</span><span class="p">,</span>
@@ -6517,15 +6489,15 @@ This should generate a <code>camera_model.json</code> inside the <code>$ROMI_DB/
 <span class="w">            </span><span class="mf">1.0</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;distortion&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"distortion"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="mf">0.021462456820485233</span><span class="p">,</span>
 <span class="w">        </span><span class="mf">-0.04707700665017203</span><span class="p">,</span>
 <span class="w">        </span><span class="mf">-0.00014475851274869323</span><span class="p">,</span>
 <span class="w">        </span><span class="mf">-0.0011459776173976073</span><span class="p">,</span>
 <span class="w">        </span><span class="mf">0.0</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;height&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1440</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span>
+<span class="w">    </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1440</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span>
 <span class="p">}</span>
 </code></pre></div></p>
 <div class="admonition important">

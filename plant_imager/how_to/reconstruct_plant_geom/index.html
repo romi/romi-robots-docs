@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://docs.romi-project.eu/plant_imager/how_to/reconstruct_plant_geom/">
       
       
-        <link rel="prev" href="../select_linear_params/">
+        <link rel="prev" href="../select_mask_params/">
       
       
         <link rel="next" href="../reconstruct_plant_ml/">
@@ -3797,42 +3797,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
+      <a href="../select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6360,12 +6332,12 @@ Open it and verify that the sections below match the characteristics of your dat
 </ol>
 <div class="highlight"><pre><span></span><code><span class="k">[Colmap]</span>
 <span class="c1"># Upstream task that provides the input files</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;ImagesFilesetExists&quot;</span>
-<span class="c1"># Colmap &quot;executable&quot; to use</span>
-<span class="n">colmap_exe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;roboticsmicrofarms/colmap:3.8&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span><span class="w">  </span><span class="c1"># Default: "ImagesFilesetExists"</span>
+<span class="c1"># Colmap "executable" to use</span>
+<span class="n">colmap_exe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"roboticsmicrofarms/colmap:3.8"</span>
 <span class="c1"># Type of matcher to use with COLMAP</span>
-<span class="c1"># Options: &quot;exhaustive&quot; (matches every image against every other) or &quot;sequential&quot; (matches successive images)</span>
-<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;exhaustive&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;exhaustive&quot;</span>
+<span class="c1"># Options: "exhaustive" (matches every image against every other) or "sequential" (matches successive images)</span>
+<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"exhaustive"</span><span class="w">  </span><span class="c1"># Default: "exhaustive"</span>
 <span class="c1"># Use GPU for feature extraction and matching when available</span>
 <span class="n">use_gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">  </span><span class="c1"># Default: true</span>
 <span class="c1"># Whether images were taken with a single camera (shared intrinsics)</span>
@@ -6377,7 +6349,7 @@ Open it and verify that the sections below match the characteristics of your dat
 <span class="c1"># Median absolute deviation factor to detect outlier camera pose</span>
 <span class="n">mad_factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.0</span><span class="w">  </span><span class="c1"># Default: 3.</span>
 <span class="c1"># List of metrics to use to detect the outliers using the MAD method.</span>
-<span class="n">metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;[&quot;xy&quot;, &quot;z&quot;, &quot;pan&quot;, &quot;roll&quot;]&#39;</span>
+<span class="n">metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'["xy", "z", "pan", "roll"]'</span>
 <span class="c1"># Maximum distance to CNC pose to validate COLMAP pose estimation</span>
 <span class="n">distance_threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.0</span><span class="w">  </span><span class="c1"># Default: 3.0mm</span>
 <span class="c1"># Maximum distance to fixed CNC pose to validate COLMAP pose estimation</span>
@@ -6393,25 +6365,25 @@ Open it and verify that the sections below match the characteristics of your dat
 
 <span class="k">[Undistort]</span>
 <span class="c1"># Upstream task that provides the input files</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;ImagesFilesetExists&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span><span class="w">  </span><span class="c1"># Default: "ImagesFilesetExists"</span>
 <span class="c1"># Query to filter files from upstream task by metadata</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">, </span><span class="se">\&quot;</span><span class="s2">pose_estimation</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">correct</span><span class="se">\&quot;</span><span class="s2">}&quot;</span><span class="w">  </span><span class="c1"># RGB images with a valid COLMAP pose</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">, </span><span class="se">\"</span><span class="s2">pose_estimation</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">correct</span><span class="se">\"</span><span class="s2">}"</span><span class="w">  </span><span class="c1"># RGB images with a valid COLMAP pose</span>
 
 <span class="k">[Masks]</span>
 <span class="c1"># Upstream task that provides input images</span>
-<span class="c1"># Options: &quot;Undistort&quot;, &quot;ImagesFilesetExists&quot;</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Undistort&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;Undistort&quot;</span>
+<span class="c1"># Options: "Undistort", "ImagesFilesetExists"</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Undistort"</span><span class="w">  </span><span class="c1"># Default: "Undistort"</span>
 <span class="c1"># Query to filter files from upstream task by metadata</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">}&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;{\&quot;channel\&quot;:\&quot;rgb\&quot;}&quot;  (only RGB images)</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">}"</span><span class="w">  </span><span class="c1"># Default: "{\"channel\":\"rgb\"}"  (only RGB images)</span>
 <span class="c1"># Type of image transformation algorithm to use prior to masking</span>
-<span class="c1"># Options: &quot;linear&quot; (linear combination of the channels (RGB, HSV, YCbCr), &quot;excess_green&quot; (excess green index)</span>
-<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;linear&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;linear&quot;</span>
+<span class="c1"># Options: "linear" (linear combination of the channels (RGB, HSV, YCbCr), "excess_green" (excess green index)</span>
+<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"linear"</span><span class="w">  </span><span class="c1"># Default: "linear"</span>
 <span class="c1"># Colorspace to use for the filtering</span>
-<span class="c1"># Options: &quot;RGB&quot;, &quot;HSV&quot;, &quot;YCbCr&quot;</span>
-<span class="n">colorspace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;RGB&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;RGB&quot;</span>
+<span class="c1"># Options: "RGB", "HSV", "YCbCr"</span>
+<span class="n">colorspace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"RGB"</span><span class="w">  </span><span class="c1"># Default: "RGB"</span>
 <span class="c1"># Linear coefficients to apply to each channel of the original image in the selected colorspace</span>
-<span class="c1"># Used only when type=&quot;linear&quot;</span>
-<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[0.2, 1, 0.1]&quot;</span><span class="w">  </span><span class="c1"># Default: [0, 1, 0] (using only the green channel in RGB)</span>
+<span class="c1"># Used only when type="linear"</span>
+<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[0.2, 1, 0.1]"</span><span class="w">  </span><span class="c1"># Default: [0, 1, 0] (using only the green channel in RGB)</span>
 <span class="c1"># Binarization threshold applied after transforming the image</span>
 <span class="n">min_threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="c1"># Default: 0.0</span>
 <span class="n">max_threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="c1"># Default: 0.4</span>
@@ -6420,14 +6392,14 @@ Open it and verify that the sections below match the characteristics of your dat
 
 <span class="k">[Voxels]</span>
 <span class="c1"># Task that provides the masked images as input</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Masks&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;Masks&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Masks"</span><span class="w">  </span><span class="c1"># Default: "Masks"</span>
 <span class="c1"># Metadata entry to use to access camera poses</span>
-<span class="n">camera_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;colmap_camera&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;colmap_camera&quot;</span>
+<span class="n">camera_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"colmap_camera"</span><span class="w">  </span><span class="c1"># Default: "colmap_camera"</span>
 <span class="c1"># Size of the voxel to reconstruct, defines the resolution of the 3D array</span>
 <span class="n">voxel_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.6</span><span class="w">  </span><span class="c1"># Default: 1.0</span>
 <span class="c1"># Type of backprojection algorithm to use</span>
-<span class="c1"># Options: &quot;carving&quot;, &quot;averaging&quot;</span>
-<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;averaging&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;averaging&quot;</span>
+<span class="c1"># Options: "carving", "averaging"</span>
+<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"averaging"</span><span class="w">  </span><span class="c1"># Default: "averaging"</span>
 <span class="k">[Voxels.bounding_box]</span>
 <span class="c1"># 3D bounding box defining the region of interest for reconstruction</span>
 <span class="c1"># Default: None (uses the entire volume)</span>
@@ -6437,9 +6409,9 @@ Open it and verify that the sections below match the characteristics of your dat
 
 <span class="k">[PointCloud]</span>
 <span class="c1"># Task that provides the voxel array as input</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Voxels&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;Voxels&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Voxels"</span><span class="w">  </span><span class="c1"># Default: "Voxels"</span>
 <span class="c1"># Algorithm to use to compute the pointcloud</span>
-<span class="n">algorithm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;marching-cubes&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;marching-cubes&quot;</span>
+<span class="n">algorithm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"marching-cubes"</span><span class="w">  </span><span class="c1"># Default: "marching-cubes"</span>
 <span class="c1"># Distance of the level set on which the points are sampled</span>
 <span class="n">level_set_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w">  </span><span class="c1"># Default: 1.0</span>
 <span class="c1"># Threshold for the number of missing images allowed in the reconstructed volume</span>
@@ -6489,7 +6461,7 @@ Open it and verify that the sections below match the characteristics of your dat
 <li>the <code>bounding_box</code> in <code>[Voxels]</code>, increase the box height (z-axis) if the whole plant is not reconstructed</li>
 <li>the <code>bounding_box</code> in <code>[Voxels]</code>, decrease the box height (z-axis) if extra stuff is present (above or below)</li>
 <li>the <code>parameters</code> and <code>min_threshold</code> in <code>[Mask]</code>, if there are gaps in the plant, maybe the binary masks are not optimals.
-   See <a href="../select_linear_params/">How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation</a>, to fine-tune these values.</li>
+   See <a href="../select_mask_params/">How to Choose Filter and Threshold Parameters for Plant‑Mask Generation</a>, to fine-tune these values.</li>
 <li>set the <code>mad_factor</code> to <code>2.5</code> in <code>[Colmap]</code> for a strictier <em>quality check</em> of the estimated pose, if there are gaps in the main stem. 
    Note that this only works if a low number of images is already detected as incorrectly estimated (less than 10%).</li>
 </ol>

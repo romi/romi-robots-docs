@@ -3903,42 +3903,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6305,7 +6277,7 @@ Download <code>.hdr</code> files and put them in the <code>hdri</code> folder.</
 <h3 id="2-generating-a-large-dataset-for-machine-learning-purposes">2. Generating a large dataset for machine learning purposes<a class="headerlink" href="#2-generating-a-large-dataset-for-machine-learning-purposes" title="Permanent link">Link</a></h3>
 <p>After preparing your working database directory. You have to run the docker container with the database mounted.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>plant-imager/docker
-./run.sh<span class="w"> </span>-db<span class="w"> </span>/home/host/path/database_example<span class="w">  </span><span class="c1"># This will map to `db` directory located in the the docker&#39;s user home</span>
+./run.sh<span class="w"> </span>-db<span class="w"> </span>/home/host/path/database_example<span class="w">  </span><span class="c1"># This will map to `db` directory located in the the docker's user home</span>
 </code></pre></div>
 <p>To generate a large dataset, you have to run the script <code>generate_dataset.py</code> by passing the config file and the output folder.</p>
 <div class="highlight"><pre><span></span><code><span class="o">(</span>lpyEnv<span class="o">)</span><span class="w"> </span>user@5c9e389f223d<span class="w">  </span>python<span class="w"> </span>generate_dataset.py<span class="w"> </span>plant-imager/configs/vscan_lpy_blender.toml<span class="w"> </span>db/learning_set

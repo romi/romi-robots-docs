@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6400,9 +6372,9 @@ It provides classes and methods that simplifies and normalize the creation and u
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Briefly describe your module here.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">luigi</span>
 
@@ -6416,7 +6388,7 @@ It provides classes and methods that simplifies and normalize the creation and u
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">MyTask</span><span class="p">(</span><span class="n">RomiTask</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;My algorithm is the best!</span>
+<span class="w">    </span><span class="sd">"""My algorithm is the best!</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -6431,7 +6403,7 @@ It provides classes and methods that simplifies and normalize the creation and u
 <span class="sd">    log : luigi.BoolParameter</span>
 <span class="sd">        An example boolean parameter.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># No need to write an `__init__` section, declare your class attributes as task parameters:</span>
     <span class="n">upstream_task</span> <span class="o">=</span> <span class="n">luigi</span><span class="o">.</span><span class="n">TaskParameter</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="n">SegmentedPointCloud</span><span class="p">)</span>
     <span class="n">param1</span> <span class="o">=</span> <span class="n">luigi</span><span class="o">.</span><span class="n">FloatParameter</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
@@ -6439,15 +6411,15 @@ It provides classes and methods that simplifies and normalize the creation and u
     <span class="n">log</span> <span class="o">=</span> <span class="n">luigi</span><span class="o">.</span><span class="n">BoolParameter</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">requires</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Used by luigi to check you task dependencies.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Used by luigi to check you task dependencies."""</span>
         <span class="c1"># By default a RomiTask requires a luigi.TaskParameter called `upstream_task`.</span>
-        <span class="c1"># So no need to declare this method if you don&#39;t requires more than one upstream task!</span>
+        <span class="c1"># So no need to declare this method if you don't requires more than one upstream task!</span>
         <span class="c1"># Else you can override with something like (should be of type `luigi.TaskParameter`!):</span>
         <span class="c1">#return [self.upstream_task1(), self.upstream_task1()]</span>
         <span class="k">pass</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Called by luigi, it will run your algorithm.</span>
+<span class="w">        </span><span class="sd">"""Called by luigi, it will run your algorithm.</span>
 
 <span class="sd">        Usually consist of 3 steps:</span>
 <span class="sd">        1. Get the input(s) data from the previous task, eg. images or point clouds</span>
@@ -6457,7 +6429,7 @@ It provides classes and methods that simplifies and normalize the creation and u
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
 <span class="sd">        The parameters for your algorithms have been declared at class instantiation!</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># -1- Get the input(s) data from the previous task</span>
         <span class="c1"># To access the single file output of the upstream task use:</span>
         <span class="n">uptask_input_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_file</span><span class="p">()</span>
@@ -6466,21 +6438,21 @@ It provides classes and methods that simplifies and normalize the creation and u
 
         <span class="c1"># -2- Run you algorithm on input data</span>
         <span class="n">out_data</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">my_algo</span><span class="p">(</span><span class="n">in_data</span><span class="p">)</span>
-        <span class="c1"># Use example for boolean parameter &amp; logger with &#39;info&#39; level</span>
+        <span class="c1"># Use example for boolean parameter &amp; logger with 'info' level</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;My task ran perfectly!&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"My task ran perfectly!"</span><span class="p">)</span>
 
         <span class="c1"># -3- Write a single output (eg. a JSON file)...</span>
         <span class="c1"># Create the output `File` object</span>
         <span class="n">task_output_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_file</span><span class="p">()</span>
         <span class="c1"># Write a JSON file with your method results</span>
         <span class="n">io</span><span class="o">.</span><span class="n">write_json</span><span class="p">(</span><span class="n">task_output_file</span><span class="p">,</span> <span class="n">out_data</span><span class="p">)</span>
-        <span class="c1"># Add metadata to your file, eg. some error measure you don&#39;t want to include in the main output file:</span>
-        <span class="n">task_output_file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;my_error&quot;</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+        <span class="c1"># Add metadata to your file, eg. some error measure you don't want to include in the main output file:</span>
+        <span class="n">task_output_file</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">"my_error"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
 </code></pre></div>
 <p>The corresponding TOML configuration file (<code>my_pipeline.toml</code>) controlling your task behaviour would look like this:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[MyTask]</span>
-<span class="n">upstream_task</span><span class="o">=</span><span class="s1">&#39;SegmentedPointCloud&#39;</span>
+<span class="n">upstream_task</span><span class="o">=</span><span class="s1">'SegmentedPointCloud'</span>
 <span class="n">param1</span><span class="o">=</span><span class="mf">6.0</span>
 <span class="n">param2</span><span class="o">=</span><span class="mi">3</span>
 <span class="n">log</span><span class="o">=</span><span class="kc">true</span>
@@ -6495,10 +6467,10 @@ It provides classes and methods that simplifies and normalize the creation and u
 <div class="highlight"><pre><span></span><code><span class="n">list_of_jsonifyable</span> <span class="o">=</span> <span class="p">[</span><span class="o">...</span><span class="p">]</span>
 <span class="n">task_output_fs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">json_data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">list_of_jsonifyable</span><span class="p">):</span>
-    <span class="n">f</span> <span class="o">=</span> <span class="n">task_output_fs</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;my_json_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># no extension!</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">task_output_fs</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="sa">f</span><span class="s2">"my_json_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># no extension!</span>
     <span class="n">io</span><span class="o">.</span><span class="n">write_json</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">json_data</span><span class="p">)</span>
     <span class="c1"># Add some metadata to this `File` object</span>
-    <span class="n">f</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">&quot;foo&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;bar</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">set_metadata</span><span class="p">(</span><span class="s2">"foo"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"bar</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="test-your-task">Test your task<a class="headerlink" href="#test-your-task" title="Permanent link">Link</a></h2>
 <p>You should now be able to test your newly created task <code>MyTask</code> with <code>romi_run_task</code>:</p>
@@ -6509,7 +6481,7 @@ It provides classes and methods that simplifies and normalize the creation and u
 <p>Once you are satisfied, you can add it to <code>romitask/modules.py</code> by referring to the task class name &amp; its python module location:</p>
 <div class="highlight"><pre><span></span><code><span class="n">MODULES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># ...</span>
-    <span class="s2">&quot;MyTask&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.my_algo&quot;</span><span class="p">,</span>
+    <span class="s2">"MyTask"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.my_algo"</span><span class="p">,</span>
     <span class="c1"># ...</span>
 <span class="p">}</span>
 </code></pre></div>

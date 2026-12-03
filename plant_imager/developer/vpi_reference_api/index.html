@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6596,7 +6568,7 @@ Or replace it with the path to use.</p>
 <div class="highlight"><pre><span></span><code>romi_bpy<span class="w"> </span>plant-imager/bin/romi_virtualplantimager<span class="w"> </span>--<span class="w"> </span>--port<span class="w"> </span><span class="m">9001</span>
 </code></pre></div></p>
 <p>When the server is up and running you should get something like:
-<div class="highlight"><pre><span></span><code> * Serving Flask app &#39;romi_virtualplantimager&#39;
+<div class="highlight"><pre><span></span><code> * Serving Flask app 'romi_virtualplantimager'
  * Running on all addresses (0.0.0.0)
  * Running on http://127.0.0.1:9001
  * Running on http://172.17.0.2:9001
@@ -6621,19 +6593,19 @@ The second HTTP address is accessible from the host running the container.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>CONTAINER_ID<span class="w"> </span>bash
 </code></pre></div></li>
 <li>Then use Python to send a GET request:
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import requests</span>
-<span class="s2">res = requests.get(&#39;http://127.0.0.1:9001/hello_world&#39;)</span>
-<span class="s2">print(res.content.decode())&quot;</span>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import requests</span>
+<span class="s2">res = requests.get('http://127.0.0.1:9001/hello_world')</span>
+<span class="s2">print(res.content.decode())"</span>
 </code></pre></div></li>
 </ol>
 </div>
 </div>
 </div>
 <p>You should get a JSON response similar to this:
-<div class="highlight"><pre><span></span><code>&quot;Hello World!&quot;
-&quot;I am a Flask server named &#39;romi_virtualplantimager&#39;.&quot;
-&quot;I run Blender 2.93.16 built on 2023-03-21.&quot;
-&quot;I run Python 3.9.16.&quot;
+<div class="highlight"><pre><span></span><code>"Hello World!"
+"I am a Flask server named 'romi_virtualplantimager'."
+"I run Blender 2.93.16 built on 2023-03-21."
+"I run Python 3.9.16."
 </code></pre></div></p>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">Link</a></h2>
 <h3 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">Link</a></h3>
@@ -6669,26 +6641,26 @@ The second HTTP address is accessible from the host running the container.</p>
 Instead, you may use <a href="https://httpie.org/">httpie</a> to send HTTP commands from a terminal.</p>
 <p>To easily adapt to other configurations, we define the <code>$VPI_HOST</code> &amp; <code>$VPI_PORT</code> variables.
 For example, matching the example given above, we define:
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VPI_HOST</span><span class="o">=</span><span class="s1">&#39;172.17.0.2&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VPI_PORT</span><span class="o">=</span><span class="s1">&#39;9001&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VPI_HOST</span><span class="o">=</span><span class="s1">'172.17.0.2'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VPI_PORT</span><span class="o">=</span><span class="s1">'9001'</span>
 </code></pre></div></p>
 <h3 id="setup-camera">Setup camera<a class="headerlink" href="#setup-camera" title="Permanent link">Link</a></h3>
-<div class="highlight"><pre><span></span><code>http<span class="w"> </span>-f<span class="w"> </span>post<span class="w"> </span><span class="s2">&quot;http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/camera_intrinsics width=1920 height=1080 focal=35&quot;</span>
+<div class="highlight"><pre><span></span><code>http<span class="w"> </span>-f<span class="w"> </span>post<span class="w"> </span><span class="s2">"http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/camera_intrinsics width=1920 height=1080 focal=35"</span>
 </code></pre></div>
 <h3 id="load-arabidopsis_0-obj">Load <code>arabidopsis_0</code> OBJ<a class="headerlink" href="#load-arabidopsis_0-obj" title="Permanent link">Link</a></h3>
-<div class="highlight"><pre><span></span><code>http<span class="w"> </span>get<span class="w"> </span><span class="s2">&quot;http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/load_object/arabidopsis_0.obj?dx=10&amp;dy=20&amp;dz=1&quot;</span>
+<div class="highlight"><pre><span></span><code>http<span class="w"> </span>get<span class="w"> </span><span class="s2">"http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/load_object/arabidopsis_0.obj?dx=10&amp;dy=20&amp;dz=1"</span>
 </code></pre></div>
 <h3 id="load-old-tree-in-the-park-background">Load "old tree in the park" background<a class="headerlink" href="#load-old-tree-in-the-park-background" title="Permanent link">Link</a></h3>
-<div class="highlight"><pre><span></span><code>http<span class="w"> </span>get<span class="w"> </span><span class="s2">&quot;http://127.0.0.1:</span><span class="nv">$VPI_PORT</span><span class="s2">/load_background/old_tree_in_city_park_8k.hdr&quot;</span>
+<div class="highlight"><pre><span></span><code>http<span class="w"> </span>get<span class="w"> </span><span class="s2">"http://127.0.0.1:</span><span class="nv">$VPI_PORT</span><span class="s2">/load_background/old_tree_in_city_park_8k.hdr"</span>
 </code></pre></div>
 <h3 id="move-camera">Move camera<a class="headerlink" href="#move-camera" title="Permanent link">Link</a></h3>
-<div class="highlight"><pre><span></span><code>http<span class="w"> </span>-f<span class="w"> </span>post<span class="w"> </span><span class="s2">&quot;http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/camera_pose tx=-60 ty=0 tz=50 rx=60 ry=0 rz=-90&quot;</span>
+<div class="highlight"><pre><span></span><code>http<span class="w"> </span>-f<span class="w"> </span>post<span class="w"> </span><span class="s2">"http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/camera_pose tx=-60 ty=0 tz=50 rx=60 ry=0 rz=-90"</span>
 </code></pre></div>
 <h3 id="render-scene-and-download-image">Render scene and download image<a class="headerlink" href="#render-scene-and-download-image" title="Permanent link">Link</a></h3>
-<div class="highlight"><pre><span></span><code>http<span class="w"> </span>--download<span class="w"> </span>get<span class="w"> </span><span class="s2">&quot;http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/render&quot;</span>
+<div class="highlight"><pre><span></span><code>http<span class="w"> </span>--download<span class="w"> </span>get<span class="w"> </span><span class="s2">"http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/render"</span>
 </code></pre></div>
 <h3 id="render-only-leaves">Render only leaves<a class="headerlink" href="#render-only-leaves" title="Permanent link">Link</a></h3>
-<div class="highlight"><pre><span></span><code>http<span class="w"> </span>--download<span class="w"> </span>get<span class="w"> </span><span class="s2">&quot;http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/render_class/Color_7&quot;</span>
+<div class="highlight"><pre><span></span><code>http<span class="w"> </span>--download<span class="w"> </span>get<span class="w"> </span><span class="s2">"http://</span><span class="nv">$VPI_HOST</span><span class="s2">:</span><span class="nv">$VPI_PORT</span><span class="s2">/render_class/Color_7"</span>
 </code></pre></div>
 
 

@@ -3795,42 +3795,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
+      <a href="../select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6393,7 +6365,7 @@ This file can be imported into downstream statistical or visualization tools.</p
 <h2 id="cli-options">CLI Options<a class="headerlink" href="#cli-options" title="Permanent link">Link</a></h2>
 <h3 id="extract-only-a-subset-of-scans-eg-all-col0-plants">Extract only a subset of scans (<em>e.g.</em>, all <em>Col‑0</em> plants)<a class="headerlink" href="#extract-only-a-subset-of-scans-eg-all-col0-plants" title="Permanent link">Link</a></h3>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>plant3dvision/cli/collect_angles_and_internodes.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>/path/to/your/database<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;Col-0*&quot;</span>
+<span class="w">    </span>/path/to/your/database<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">"Col-0*"</span>
 </code></pre></div>
 <p><strong>How the filter works</strong>:</p>
 <ul>
@@ -6413,7 +6385,7 @@ This file can be imported into downstream statistical or visualization tools.</p
 <h3 id="choose-a-custom-output-filename-andor-destination-folder">Choose a custom output filename and/or destination folder<a class="headerlink" href="#choose-a-custom-output-filename-andor-destination-folder" title="Permanent link">Link</a></h3>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>plant3dvision/cli/collect_angles_and_internodes.py<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>/path/to/your/database<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;Col-0*&quot;</span><span class="w"> </span>-o<span class="w"> </span>col0_measures.tsv<span class="w"> </span>-p<span class="w"> </span>/path/to/results/
+<span class="w">    </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">"Col-0*"</span><span class="w"> </span>-o<span class="w"> </span>col0_measures.tsv<span class="w"> </span>-p<span class="w"> </span>/path/to/results/
 </code></pre></div>
 <table>
 <thead>
@@ -6514,14 +6486,14 @@ Open it with LibreOffice Calc, R, Python <code>pandas.read_csv(..., sep="\t")</c
 python<span class="w"> </span>plant3dvision/cli/collect_angles_and_internodes.py<span class="w"> </span>/path/to/db
 
 <span class="c1"># Degrees + filter to Col‑0 only</span>
-python<span class="w"> </span>plant3dvision/cli/collect_angles_and_internodes.py<span class="w"> </span>/path/to/db<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;Col-0*&quot;</span>
+python<span class="w"> </span>plant3dvision/cli/collect_angles_and_internodes.py<span class="w"> </span>/path/to/db<span class="w"> </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">"Col-0*"</span>
 
 <span class="c1"># Dry‑run – list what would be processed</span>
 python<span class="w"> </span>plant3dvision/cli/collect_angles_and_internodes.py<span class="w"> </span>/path/to/db<span class="w"> </span>-c
 
 <span class="c1"># Custom output location</span>
 python<span class="w"> </span>plant3dvision/cli/collect_angles_and_internodes.py<span class="w"> </span>/path/to/db<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;Col-0*&quot;</span><span class="w"> </span>-o<span class="w"> </span>col0_measures.tsv<span class="w"> </span>-p<span class="w"> </span>/my/results/
+<span class="w">    </span>-r<span class="w"> </span>-f<span class="w"> </span><span class="s2">"Col-0*"</span><span class="w"> </span>-o<span class="w"> </span>col0_measures.tsv<span class="w"> </span>-p<span class="w"> </span>/my/results/
 </code></pre></div>
 
 

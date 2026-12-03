@@ -3886,42 +3886,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6274,12 +6246,12 @@ For example:</p>
 touch<span class="w"> </span>/data/romi_db/plantdb
 </code></pre></div>
 <p>Then define its location in an environment variable <code>ROMI_DB</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span><span class="s1">&#39;/data/ROMI/DB&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ROMI_DB</span><span class="o">=</span><span class="s1">'/data/ROMI/DB'</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>To permanently set this directory as the location of the DB, add it to your <code>~/.bashrc</code> file.
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export ROMI_DB=/data/ROMI/DB&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">'export ROMI_DB=/data/ROMI/DB'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
 </code></pre></div></p>
 </div>
 <h2 id="set-database-permissions">Set database permissions<a class="headerlink" href="#set-database-permissions" title="Permanent link">Link</a></h2>
@@ -6302,7 +6274,7 @@ sudo<span class="w"> </span>chmod<span class="w"> </span>g+s<span class="w"> </s
 </code></pre></div>
 <p>You should see something like:</p>
 <div class="highlight"><pre><span></span><code>n scans = 2
- * Serving Flask app &quot;romi_scanner_rest_api&quot; (lazy loading)
+ * Serving Flask app "romi_scanner_rest_api" (lazy loading)
  * Environment: production
    WARNING: This is a development server. Do not use it in a production deployment.
    Use a production WSGI server instead.
@@ -6318,12 +6290,12 @@ sudo<span class="w"> </span>chmod<span class="w"> </span>g+s<span class="w"> </s
 <p><strong>Troubleshooting</strong>:
 When starting the REST API with <code>romi_scanner_rest_api</code>, if you get an error message about this executable not being found, it may be missing from the <code>$PATH</code> environment variable.
 Add it with:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:<span class="s2">&quot;/home/</span><span class="nv">$USER</span><span class="s2">/.local/bin&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$PATH</span>:<span class="s2">"/home/</span><span class="nv">$USER</span><span class="s2">/.local/bin"</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>To permanently set this in your bash terminal, add it to your <code>~/.bashrc</code> file.
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;export PATH=$PATH:/home/$USER/.local/bin&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">'export PATH=$PATH:/home/$USER/.local/bin'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
 </code></pre></div></p>
 </div>
 

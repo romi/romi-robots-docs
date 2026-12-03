@@ -18,7 +18,7 @@
         <link rel="prev" href="../fix_reconstruction_pipeline/">
       
       
-        <link rel="next" href="../select_linear_params/">
+        <link rel="next" href="../select_mask_params/">
       
       
         
@@ -3877,42 +3877,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
+      <a href="../select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6248,7 +6220,7 @@
 </div>
 <div class="tabbed-block">
 <p>To apply the fix only on a subset of scans, <em>e.g</em> only March 2023 scans:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>fix_world_frame.py<span class="w"> </span>/data/ROMI/<span class="w"> </span>--scan<span class="w"> </span><span class="s2">&quot;2023-03-*&quot;</span><span class="w"> </span>--no-auth
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>fix_world_frame.py<span class="w"> </span>/data/ROMI/<span class="w"> </span>--scan<span class="w"> </span><span class="s2">"2023-03-*"</span><span class="w"> </span>--no-auth
 </code></pre></div>
 <p>The <code>--scan</code> option accepts glob patterns; multiple patterns can be supplied and are OR‑combined.</p>
 </div>

@@ -12,10 +12,10 @@
         <meta name="author" content="ROMI Team">
       
       
-        <link rel="canonical" href="https://docs.romi-project.eu/plant_imager/how_to/select_linear_params/">
+        <link rel="canonical" href="https://docs.romi-project.eu/plant_imager/how_to/select_mask_params/">
       
       
-        <link rel="prev" href="./">
+        <link rel="prev" href="../fix_world_frame/">
       
       
         <link rel="next" href="../reconstruct_plant_geom/">
@@ -29,7 +29,7 @@
     
     
       
-        <title>How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation - ROMI Documentation</title>
+        <title>How to Choose Filter and Threshold Parameters for Plant‑Mask Generation - ROMI Documentation</title>
       
     
     
@@ -72,7 +72,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#how-to-choose-linear-coefficients-and-threshold-parameters-for-plantmask-generation" class="md-skip">
+        <a href="#how-to-choose-filter-and-threshold-parameters-for-plantmask-generation" class="md-skip">
           Skip to content
         </a>
       
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+              How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
             
           </span>
         </div>
@@ -3813,7 +3813,7 @@
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -3831,7 +3831,7 @@
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -3879,10 +3879,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-pick-a-color-space-optional" class="md-nav__link">
+  <a href="#3-select-a-filter-method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Pick a Color Space (optional)
+        3. Select a Filter Method
       
     </span>
   </a>
@@ -3890,140 +3890,133 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-tune-the-channel-coefficients" class="md-nav__link">
+  <a href="#4-linear-method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Tune the Channel Coefficients
+        4. Linear Method
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-set-the-threshold-range" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Set the Threshold Range
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-iterate-until-satisfied" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Iterate Until Satisfied
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-record-the-final-parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Record the Final Parameters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quick-reference-cheatsheet" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Quick Reference (cheat‑sheet)
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
+    <nav class="md-nav" aria-label="4. Linear Method">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#41-pick-a-color-space-optional" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        4.1 Pick a Color Space (optional)
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
+    </span>
+  </a>
   
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+</li>
         
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          <li class="md-nav__item">
+  <a href="#42-tune-the-channel-coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
       
+        4.2 Tune the Channel Coefficients
+      
+    </span>
+  </a>
+  
+</li>
         
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+      </ul>
+    </nav>
   
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+</li>
       
         <li class="md-nav__item">
-  <a href="#1-launch-the-gui" class="md-nav__link">
+  <a href="#5-excess-green-method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Launch the GUI
+        5. Excess Green Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Excess Green Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-bright-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Bright Threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-green-fraction-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Green Fraction Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Green Fraction Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-bright-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Bright Threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-luminance-thin-lines-enhancement-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Luminance Thin Lines Enhancement Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Luminance Thin Lines Enhancement Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-half-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Half Length
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-set-the-threshold-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Set the Threshold Range
       
     </span>
   </a>
@@ -4031,10 +4024,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-load-an-image" class="md-nav__link">
+  <a href="#9-iterate-until-satisfied" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Load an Image
+        9. Iterate Until Satisfied
       
     </span>
   </a>
@@ -4042,54 +4035,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-pick-a-color-space-optional" class="md-nav__link">
+  <a href="#10-record-the-final-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Pick a Color Space (optional)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-tune-the-channel-coefficients" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Tune the Channel Coefficients
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-set-the-threshold-range" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Set the Threshold Range
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-iterate-until-satisfied" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Iterate Until Satisfied
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-record-the-final-parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Record the Final Parameters
+        10. Record the Final Parameters
       
     </span>
   </a>
@@ -6386,10 +6335,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-pick-a-color-space-optional" class="md-nav__link">
+  <a href="#3-select-a-filter-method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Pick a Color Space (optional)
+        3. Select a Filter Method
       
     </span>
   </a>
@@ -6397,10 +6346,133 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-tune-the-channel-coefficients" class="md-nav__link">
+  <a href="#4-linear-method" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Tune the Channel Coefficients
+        4. Linear Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Linear Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-pick-a-color-space-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Pick a Color Space (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-tune-the-channel-coefficients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Tune the Channel Coefficients
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-excess-green-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Excess Green Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Excess Green Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-bright-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Bright Threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-green-fraction-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Green Fraction Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Green Fraction Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-bright-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Bright Threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-luminance-thin-lines-enhancement-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Luminance Thin Lines Enhancement Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Luminance Thin Lines Enhancement Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-half-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Half Length
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-set-the-threshold-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Set the Threshold Range
       
     </span>
   </a>
@@ -6408,10 +6480,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-set-the-threshold-range" class="md-nav__link">
+  <a href="#9-iterate-until-satisfied" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Set the Threshold Range
+        9. Iterate Until Satisfied
       
     </span>
   </a>
@@ -6419,21 +6491,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-iterate-until-satisfied" class="md-nav__link">
+  <a href="#10-record-the-final-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Iterate Until Satisfied
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-record-the-final-parameters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Record the Final Parameters
+        10. Record the Final Parameters
       
     </span>
   </a>
@@ -6468,34 +6529,97 @@
 
 
 
-<h1 id="how-to-choose-linear-coefficients-and-threshold-parameters-for-plantmask-generation">How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation<a class="headerlink" href="#how-to-choose-linear-coefficients-and-threshold-parameters-for-plantmask-generation" title="Permanent link">Link</a></h1>
-<p><strong>Goal</strong>: Find a set of channel‑mix coefficients (<code>C₁</code>, <code>C₂</code>, <code>C₃</code>) and a
-<code>min_threshold</code> that isolate the plant in a binary mask for your specific imaging setup.</p>
-<p><img alt="linear_filter_mask_GUI.png" src="../../../assets/images/mask/linear_filter_mask_GUI.png" /></p>
+<h1 id="how-to-choose-filter-and-threshold-parameters-for-plantmask-generation">How to Choose Filter and Threshold Parameters for Plant‑Mask Generation<a class="headerlink" href="#how-to-choose-filter-and-threshold-parameters-for-plantmask-generation" title="Permanent link">Link</a></h1>
+<p><strong>Goal</strong>: Find a set of parameters (a filter method, its specific controls, and a
+<code>min_threshold</code>) that isolate the plant in a binary mask for your specific imaging setup.</p>
+<p>The GUI offers several grayscale transformation methods to turn a colour image into a
+single feature image; the parameters of the selected method, together with the mask
+thresholds, are then used to produce the plant binary mask.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linear</label><label for="__tabbed_1_2">Excess Green</label><label for="__tabbed_1_3">Green Fraction</label><label for="__tabbed_1_4">Thin Lines Enhancement</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><img alt="PlantMaskingApp_linear.png" src="../../../assets/images/mask/PlantMaskingApp_linear.png" /></p>
+</div>
+<div class="tabbed-block">
+<p><img alt="PlantMaskingApp_excess_green.png" src="../../../assets/images/mask/PlantMaskingApp_excess_green.png" /></p>
+</div>
+<div class="tabbed-block">
+<p><img alt="PlantMaskingApp_green_fraction.png" src="../../../assets/images/mask/PlantMaskingApp_green_fraction.png" /></p>
+</div>
+<div class="tabbed-block">
+<p><img alt="PlantMaskingApp_ltle.png" src="../../../assets/images/mask/PlantMaskingApp_ltle.png" /></p>
+</div>
+</div>
+</div>
 <hr />
 <h2 id="1-launch-the-gui">1. Launch the GUI<a class="headerlink" href="#1-launch-the-gui" title="Permanent link">Link</a></h2>
 <div class="highlight"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>plant3dvision
-linear_filter<span class="w">            </span><span class="c1"># starts the app</span>
+plant_masking<span class="w">            </span><span class="c1"># starts the app</span>
 </code></pre></div>
-<p>If you already have an image you want to test, you can also start the app with the path:</p>
-<div class="highlight"><pre><span></span><code>linear_filter<span class="w"> </span>path/to/image.jpg
+<p>If you already have a database to work on, you can also start the app with an explicit
+path and optionally open a specific scan:</p>
+<div class="highlight"><pre><span></span><code>plant_masking<span class="w"> </span>/path/to/FSDB<span class="w"> </span>--scan<span class="w"> </span>SCAN_ID
 </code></pre></div>
 <hr />
 <h2 id="2-load-an-image">2. Load an Image<a class="headerlink" href="#2-load-an-image" title="Permanent link">Link</a></h2>
 <ol>
-<li>Click <strong>Load Image</strong>.</li>
-<li>In the file‑dialog, navigate to the folder that contains one of the images from your dataset and select it.</li>
+<li>Use the <strong>Search</strong> box to filter the list of scans.</li>
+<li>Pick a <strong>Scan</strong> from the dropdown; the first image of the scan is loaded automatically.</li>
+<li>Use the <strong>Image</strong> slider (or the numeric index box) to browse the other images of the scan.</li>
 </ol>
 <p>The original picture appears on the left panel of the display area.</p>
 <hr />
-<h2 id="3-pick-a-color-space-optional">3. Pick a Color Space (optional)<a class="headerlink" href="#3-pick-a-color-space-optional" title="Permanent link">Link</a></h2>
+<h2 id="3-select-a-filter-method">3. Select a Filter Method<a class="headerlink" href="#3-select-a-filter-method" title="Permanent link">Link</a></h2>
+<p>The <strong>Method</strong> dropdown at the top of the controls panel chooses which grayscale
+transformation is applied. Only the controls relevant to the selected method are shown:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Controls shown</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linear</code></td>
+<td>Color Space + 3 channel coefficients</td>
+<td>Default; generic channel mixing</td>
+</tr>
+<tr>
+<td><code>excess_green</code></td>
+<td>Bright Threshold</td>
+<td>Green vegetation on soil/brown bg</td>
+</tr>
+<tr>
+<td><code>green_fraction</code></td>
+<td>Bright Threshold</td>
+<td>Green vegetation (normalized)</td>
+</tr>
+<tr>
+<td><code>luminance_thin_lines_enhancement</code></td>
+<td>Half Length</td>
+<td>Thin bright structures (stems)</td>
+</tr>
+</tbody>
+</table>
+<p>When you switch method, the method‑specific controls are reset to their defaults.</p>
+<hr />
+<h2 id="4-linear-method">4. Linear Method<a class="headerlink" href="#4-linear-method" title="Permanent link">Link</a></h2>
+<p>The <em>linear</em> filter computes a weighted sum of the three colour channels, optionally after
+converting the image to another colour space:</p>
+<div class="arithmatex">
+<div class="MathJax_Preview"> LF = \frac{c_1 \cdot p_1 + c_2 \cdot p_2 + c_3 \cdot p_3}{c_1 + c_2 + c_3} </div>
+<script type="math/tex; mode=display"> LF = \frac{c_1 \cdot p_1 + c_2 \cdot p_2 + c_3 \cdot p_3}{c_1 + c_2 + c_3} </script>
+</div>
+<p>where <span class="arithmatex"><span class="MathJax_Preview">p_1, p_2, p_3</span><script type="math/tex">p_1, p_2, p_3</script></span> are the three channels (e.g. R, G, B) and <span class="arithmatex"><span class="MathJax_Preview">c_1, c_2, c_3</span><script type="math/tex">c_1, c_2, c_3</script></span> their weights.</p>
+<h3 id="41-pick-a-color-space-optional">4.1 Pick a Color Space (optional)<a class="headerlink" href="#41-pick-a-color-space-optional" title="Permanent link">Link</a></h3>
 <p>The dropdown <strong>Color Space</strong> lets you work in <strong>RGB</strong> (default), <strong>HSV</strong>, or <strong>YCbCr</strong>.</p>
 <ul>
 <li>Use <strong>RGB</strong> for most plant‑imaging cases.</li>
 <li>Switch to <strong>HSV</strong> or <strong>YCbCr</strong> only if the plant colors are not well separated in RGB (e.g., strong hue shifts).</li>
 </ul>
-<hr />
-<h2 id="4-tune-the-channel-coefficients">4. Tune the Channel Coefficients<a class="headerlink" href="#4-tune-the-channel-coefficients" title="Permanent link">Link</a></h2>
+<h3 id="42-tune-the-channel-coefficients">4.2 Tune the Channel Coefficients<a class="headerlink" href="#42-tune-the-channel-coefficients" title="Permanent link">Link</a></h3>
 <p>Three horizontal sliders control the contribution of each color channel (values = 0 – 1).</p>
 <table>
 <thead>
@@ -6532,19 +6656,59 @@ linear_filter<span class="w">            </span><span class="c1"># starts the ap
 <p>This is an additive RGB color model, see <a href="https://en.wikipedia.org/wiki/RGB_color_model#Additive_colors">Wikipedia</a> for detailed explanations.</p>
 </div>
 <hr />
-<h2 id="5-set-the-threshold-range">5. Set the Threshold Range<a class="headerlink" href="#5-set-the-threshold-range" title="Permanent link">Link</a></h2>
-<p>Two spin boxes control the binary mask:</p>
+<h2 id="5-excess-green-method">5. Excess Green Method<a class="headerlink" href="#5-excess-green-method" title="Permanent link">Link</a></h2>
+<p>The <em>excess green</em> index measures how "green" a pixel is relative to its total brightness:</p>
+<div class="arithmatex">
+<div class="MathJax_Preview"> EG = 2 \cdot g - r - b </div>
+<script type="math/tex; mode=display"> EG = 2 \cdot g - r - b </script>
+</div>
+<p>where <span class="arithmatex"><span class="MathJax_Preview">r = R/(R+G+B)</span><script type="math/tex">r = R/(R+G+B)</script></span>, <span class="arithmatex"><span class="MathJax_Preview">g = G/(R+G+B)</span><script type="math/tex">g = G/(R+G+B)</script></span> and <span class="arithmatex"><span class="MathJax_Preview">b = B/(R+G+B)</span><script type="math/tex">b = B/(R+G+B)</script></span> are the normalized channels.</p>
+<p>It is well suited to segment green plants from soil, mulch or other brownish backgrounds.</p>
+<h3 id="51-bright-threshold">5.1 Bright Threshold<a class="headerlink" href="#51-bright-threshold" title="Permanent link">Link</a></h3>
+<p>The <strong>Bright Threshold</strong> slider (values = 0 – 1) zeroes out dark pixels before computing
+the index. Pixels whose total intensity <span class="arithmatex"><span class="MathJax_Preview">R+G+B</span><script type="math/tex">R+G+B</script></span> falls below this value are ignored, which
+guards against noisy dark pixels. Increase it if dark background noise appears in the mask.</p>
+<hr />
+<h2 id="6-green-fraction-method">6. Green Fraction Method<a class="headerlink" href="#6-green-fraction-method" title="Permanent link">Link</a></h2>
+<p>The <em>green fraction</em> index is the green channel normalized by the total intensity:</p>
+<div class="arithmatex">
+<div class="MathJax_Preview"> GF = \frac{G}{R+G+B} </div>
+<script type="math/tex; mode=display"> GF = \frac{G}{R+G+B} </script>
+</div>
+<p>Like excess green it highlights vegetation, but it is bounded in <span class="arithmatex"><span class="MathJax_Preview">[0, 1]</span><script type="math/tex">[0, 1]</script></span> which can make
+the threshold choice more intuitive.</p>
+<h3 id="61-bright-threshold">6.1 Bright Threshold<a class="headerlink" href="#61-bright-threshold" title="Permanent link">Link</a></h3>
+<p>As for <em>excess green</em>, the <strong>Bright Threshold</strong> slider (values = 0 – 1) sets to zero the
+pixels whose total intensity <span class="arithmatex"><span class="MathJax_Preview">R+G+B</span><script type="math/tex">R+G+B</script></span> falls below the chosen value. Use it to suppress
+noisy dark pixels.</p>
+<hr />
+<h2 id="7-luminance-thin-lines-enhancement-method">7. Luminance Thin Lines Enhancement Method<a class="headerlink" href="#7-luminance-thin-lines-enhancement-method" title="Permanent link">Link</a></h2>
+<p>This method enhances <strong>thin bright lines</strong> (e.g. stems, petioles) in the luminance of the
+image. It keeps bright structures thinner than a reference size while removing flat or
+thicker regions, using the difference between morphological <em>line</em> openings and a <em>box</em>
+opening of matching size.</p>
+<h3 id="71-half-length">7.1 Half Length<a class="headerlink" href="#71-half-length" title="Permanent link">Link</a></h3>
+<p>The <strong>Half Length</strong> slider (values = 1 – 10, integer) controls the half‑length of the line
+structuring element: a value of <code>2</code> yields a 5‑pixel line. Increase it to detect thicker
+structures, decrease it to isolate only the thinnest lines.</p>
+<hr />
+<h2 id="8-set-the-threshold-range">8. Set the Threshold Range<a class="headerlink" href="#8-set-the-threshold-range" title="Permanent link">Link</a></h2>
+<p>Whatever the method, two spin boxes plus a slider control the final binary mask:</p>
 <ul>
 <li><strong>Min Threshold</strong>: lower bound (default 0.30).</li>
 <li><strong>Max Threshold</strong>: upper bound (default 1.00).</li>
+<li><strong>Min Size</strong>: minimum connected‑component size in pixels (default 0, keeps every component).</li>
 </ul>
-<p>Start by leaving <strong>Max Threshold</strong> at 1.00 and move <strong>Min Threshold</strong> downward until the plant silhouette is fully visible but background noise is minimized.
+<p>Start by leaving <strong>Max Threshold</strong> at 1.00 and move <strong>Min Threshold</strong> downward until the
+plant silhouette is fully visible but background noise is minimized.
 Inversely, if the mask becomes too sparse, lower the value slightly.</p>
+<p>If isolated specks of noise survive, increase <strong>Min Size</strong> to remove small connected
+components (0 – 25 pixels).</p>
 <p>The <strong>Mask</strong> panel on the right shows the resulting binary image in real time.</p>
 <hr />
-<h2 id="6-iterate-until-satisfied">6. Iterate Until Satisfied<a class="headerlink" href="#6-iterate-until-satisfied" title="Permanent link">Link</a></h2>
+<h2 id="9-iterate-until-satisfied">9. Iterate Until Satisfied<a class="headerlink" href="#9-iterate-until-satisfied" title="Permanent link">Link</a></h2>
 <ol>
-<li>Adjust the three coefficients <strong>and</strong> the <code>min_threshold</code> as described above.</li>
+<li>Choose the method that best matches your scene, then adjust its specific controls <strong>and</strong> the <code>min_threshold</code> as described above.</li>
 <li>Observe the three panels (Original | Filtered | Mask).</li>
 <li>
 <p>Confirm that:</p>
@@ -6555,12 +6719,15 @@ Inversely, if the mask becomes too sparse, lower the value slightly.</p>
 </li>
 <li>
 <p>When the result looks good on the first image, repeat the same parameter set on a second image from the same dataset to verify robustness.
-   Small illumination changes may require a modest tweak of the**Min Threshold**.</p>
+   Small illumination changes may require a modest tweak of the <strong>Min Threshold</strong>.</p>
 </li>
 </ol>
 <hr />
-<h2 id="7-record-the-final-parameters">7. Record the Final Parameters<a class="headerlink" href="#7-record-the-final-parameters" title="Permanent link">Link</a></h2>
-<p>Write down the three channel coefficients and the chosen <code>min_threshold</code> (and <code>max_threshold</code> if you changed it).
+<h2 id="10-record-the-final-parameters">10. Record the Final Parameters<a class="headerlink" href="#10-record-the-final-parameters" title="Permanent link">Link</a></h2>
+<p>Click <strong>Export Parameters</strong> to save the current configuration (method, its controls, the
+thresholds, <code>min_size</code> and dilation) to the scan's <code>local_config.toml</code> file.</p>
+<p>Alternatively, write down the selected method, its specific parameters and the chosen
+<code>min_threshold</code> (and <code>max_threshold</code> if you changed it).
 Use these values in your reconstruction TOML configuration file.</p>
 <hr />
 <h2 id="quick-reference-cheatsheet">Quick Reference (cheat‑sheet)<a class="headerlink" href="#quick-reference-cheatsheet" title="Permanent link">Link</a></h2>
@@ -6568,44 +6735,75 @@ Use these values in your reconstruction TOML configuration file.</p>
 <thead>
 <tr>
 <th>Control</th>
+<th>Applies to method</th>
 <th>How to adjust</th>
 <th>When to change</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Color Space</strong></td>
+<td><strong>Method</strong></td>
+<td>All</td>
 <td>Drop‑down menu</td>
-<td>Plant  color not well separated in RGB</td>
+<td>Pick the transformation that best separates the plant</td>
+</tr>
+<tr>
+<td><strong>Color Space</strong></td>
+<td><code>linear</code></td>
+<td>Drop‑down menu</td>
+<td>Plant colour not well separated in RGB</td>
 </tr>
 <tr>
 <td><strong>Red / Hue / Y</strong></td>
+<td><code>linear</code></td>
 <td>Slider (0–1)</td>
 <td>Plant has significant red/yellow component</td>
 </tr>
 <tr>
 <td><strong>Green / Sat / Cb</strong></td>
+<td><code>linear</code></td>
 <td>Slider (0–1)</td>
 <td>Keep at <strong>1.0</strong> for typical green foliage</td>
 </tr>
 <tr>
 <td><strong>Blue / Val / Cr</strong></td>
+<td><code>linear</code></td>
 <td>Slider (0–1)</td>
 <td>Reduce to suppress background blues</td>
 </tr>
 <tr>
+<td><strong>Bright Threshold</strong></td>
+<td><code>excess_green</code>, <code>green_fraction</code></td>
+<td>Slider (0–1)</td>
+<td>Increase to cut dark background noise</td>
+</tr>
+<tr>
+<td><strong>Half Length</strong></td>
+<td><code>luminance_thin_lines_enhancement</code></td>
+<td>Slider (1–10)</td>
+<td>Increase to detect thicker structures, decrease for thin lines</td>
+</tr>
+<tr>
 <td><strong>Min Threshold</strong></td>
+<td>All</td>
 <td>Spin box (0.0–1.0, step 0.01)</td>
 <td>Increase to cut background, decrease to fill gaps</td>
 </tr>
 <tr>
 <td><strong>Max Threshold</strong></td>
+<td>All</td>
 <td>Spin box (0.0–1.0, step 0.01)</td>
-<td>Rarely needed; keep at 1.0 unless you want to clip bright outliers</td>
+<td>Rarely needed; keep at 1.0 unless you clip bright outliers</td>
+</tr>
+<tr>
+<td><strong>Min Size</strong></td>
+<td>All</td>
+<td>Slider (0–25, step 1)</td>
+<td>Increase to remove small isolated noise components</td>
 </tr>
 </tbody>
 </table>
-<p>By following these focused steps, you’ll quickly arrive at a reliable linear‑mix and threshold configuration that isolates your plant for downstream analysis.
+<p>By following these focused steps, you’ll quickly arrive at a reliable filter and threshold configuration that isolates your plant for downstream analysis.
 Happy masking!</p>
 
 

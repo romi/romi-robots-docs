@@ -3997,42 +3997,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6537,9 +6509,9 @@ Enter the desired hostname, <em>e.g.</em> <code>picamera</code>, and hit <code>&
 </div>
 <div class="tabbed-block">
 <p>It is possible to set the <code>hostname</code> manually by changing <code>/etc/hostname</code> &amp; <code>/etc/hosts</code> with:
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NEW_HNAME</span><span class="o">=</span><span class="s2">&quot;picamera&quot;</span>
-sudo<span class="w"> </span>sed<span class="w"> </span><span class="s2">&quot;s/raspberrypi/</span><span class="nv">$NEW_HNAME</span><span class="s2">/&quot;</span><span class="w"> </span>/etc/hostname
-sudo<span class="w"> </span>sed<span class="w"> </span><span class="s2">&quot;s/raspberrypi/</span><span class="nv">$NEW_HNAME</span><span class="s2">/&quot;</span><span class="w"> </span>/etc/hosts
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">NEW_HNAME</span><span class="o">=</span><span class="s2">"picamera"</span>
+sudo<span class="w"> </span>sed<span class="w"> </span><span class="s2">"s/raspberrypi/</span><span class="nv">$NEW_HNAME</span><span class="s2">/"</span><span class="w"> </span>/etc/hostname
+sudo<span class="w"> </span>sed<span class="w"> </span><span class="s2">"s/raspberrypi/</span><span class="nv">$NEW_HNAME</span><span class="s2">/"</span><span class="w"> </span>/etc/hosts
 </code></pre></div></p>
 </div>
 </div>
@@ -6601,8 +6573,8 @@ Then move to <code>1 System options &gt; S2 Wireless LAN</code>, then enter your
 Copy/paste the next lines in your favorite editor, change the <code>psk</code>, then copy/paste this in the terminal:
 <div class="highlight"><pre><span></span><code>cat<span class="w"> </span><span class="s">&lt;&lt; EOF &gt;&gt; /etc/wpa_supplicant/wpa_supplicant.conf</span>
 <span class="s">network={</span>
-<span class="s">  ssid=&quot;Plant Imager&quot;</span>
-<span class="s">  psk=&quot;my_secret_password!&quot;</span>
+<span class="s">  ssid="Plant Imager"</span>
+<span class="s">  psk="my_secret_password!"</span>
 <span class="s">}</span>
 <span class="s">EOF</span>
 </code></pre></div>

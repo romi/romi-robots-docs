@@ -3953,42 +3953,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6380,7 +6352,7 @@
 <h1 id="make-an-acquisition-with-the-plant-imager">Make an acquisition with the Plant Imager<a class="headerlink" href="#make-an-acquisition-with-the-plant-imager" title="Permanent link">Link</a></h1>
 <h2 id="objective">Objective<a class="headerlink" href="#objective" title="Permanent link">Link</a></h2>
 <p>This tutorial will guide through the steps of acquiring images of a plant using the <code>plant imager</code> robot<br />
-<img alt="Dense Colmap reconstruction" loading="lazy" src="../../../assets/images/plant_imager.jpg" width="800" /><br />
+<img alt="Dense Colmap reconstruction" loading="lazy" src="../../../assets/images/plant_imager_v2/plant_imager.jpg" width="800" /><br />
 In order to collect data in the process of plant phenotyping, the plant imager robot takes RGB images of an object following a particular path with precise camera poses.</p>
 <h2 id="prerequisite">Prerequisite<a class="headerlink" href="#prerequisite" title="Permanent link">Link</a></h2>
 <p>To run an acquisition, you should previously have:</p>
@@ -6419,7 +6391,7 @@ If you pick a number of acquisition in the following range of values, it will re
 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, <strong>20</strong>, <strong>24</strong>, <strong>30</strong>, <strong>36</strong>, <strong>40</strong>, <strong>45</strong>, 60, 72, 90, 120, 180, 360.</p>
 <p>The truly recommended values are in <strong>bold</strong>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">[ScanPath]</span><span class="w"> </span><span class="c1"># Example, circular path with 60 points:</span>
-<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Circle&quot;</span>
+<span class="n">class_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Circle"</span>
 
 <span class="k">[ScanPath.kwargs]</span>
 <span class="n">center_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">375</span>
@@ -6430,51 +6402,51 @@ If you pick a number of acquisition in the following range of values, it will re
 <span class="n">n_points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
 
 <span class="k">[Scan.scanner.cnc]</span><span class="w"> </span><span class="c1"># module and kwargs linked to the CNC</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.grbl&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.grbl"</span>
 
 <span class="k">[Scan.scanner.cnc.kwargs]</span>
 <span class="n">homing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM0&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyACM0"</span>
 
 <span class="k">[Scan.scanner.gimbal]</span><span class="w"> </span><span class="c1"># module and kwargs linked to the gimbal</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.blgimbal&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.blgimbal"</span>
 
 <span class="k">[Scan.scanner.gimbal.kwargs]</span>
-<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/dev/ttyACM1&quot;</span>
+<span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/dev/ttyACM1"</span>
 <span class="n">has_tilt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">zero_pan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 <span class="n">invert_rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 
 <span class="k">[Scan.scanner.camera]</span><span class="w"> </span><span class="c1"># camera related parameters</span>
-<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;plantimager.sony&quot;</span>
+<span class="n">module</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"plantimager.sony"</span>
 
 <span class="k">[Scan.scanner.camera.kwargs]</span>
-<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;192.168.122.1&quot;</span>
-<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10000&quot;</span>
+<span class="n">device_ip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"192.168.122.1"</span>
+<span class="n">api_port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"10000"</span>
 <span class="n">postview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">use_flashair</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">270</span>
 
 <span class="k">[Scan.metadata.object]</span><span class="w"> </span><span class="c1"># object related metadata</span>
-<span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;chenopodium album&quot;</span>
-<span class="n">seed_stock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Col-0&quot;</span>
-<span class="n">plant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3dt_chenoA&quot;</span>
-<span class="n">growth_environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Lyon-indoor&quot;</span>
-<span class="n">growth_conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SD+LD&quot;</span>
-<span class="n">treatment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span>
+<span class="n">species</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"chenopodium album"</span>
+<span class="n">seed_stock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Col-0"</span>
+<span class="n">plant_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3dt_chenoA"</span>
+<span class="n">growth_environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Lyon-indoor"</span>
+<span class="n">growth_conditions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SD+LD"</span>
+<span class="n">treatment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"None"</span>
 <span class="n">DAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span>
-<span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;main_stem&quot;</span>
-<span class="n">experiment_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3dt_26-01-2021&quot;</span>
-<span class="n">dataset_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;3dt&quot;</span>
+<span class="n">sample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"main_stem"</span>
+<span class="n">experiment_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3dt_26-01-2021"</span>
+<span class="n">dataset_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3dt"</span>
 
 <span class="k">[Scan.metadata.hardware]</span><span class="w"> </span><span class="c1"># hardware related metadata</span>
-<span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;30profile v1&quot;</span>
-<span class="n">X_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">Y_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">Z_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;X-Carve NEMA23&quot;</span>
-<span class="n">pan_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;iPower Motor GM4108H-120T Brushless Gimbal Motor&quot;</span>
-<span class="n">tilt_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;None&quot;</span>
-<span class="n">sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;RX0&quot;</span>
+<span class="n">frame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"30profile v1"</span>
+<span class="n">X_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">Y_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">Z_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"X-Carve NEMA23"</span>
+<span class="n">pan_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"iPower Motor GM4108H-120T Brushless Gimbal Motor"</span>
+<span class="n">tilt_motor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"None"</span>
+<span class="n">sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"RX0"</span>
 
 <span class="k">[Scan.metadata.workspace]</span><span class="w"> </span><span class="c1"># A volume containing the target imaged object</span>
 <span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,]</span>
@@ -6532,9 +6504,9 @@ If it's not the case, try to look at the Troubleshooting section at the end of t
 <li>Message to Gimbal still transiting :</li>
 </ul>
 <div class="highlight"><pre><span></span><code>Traceback<span class="w"> </span><span class="o">(</span>most<span class="w"> </span>recent<span class="w"> </span>call<span class="w"> </span>last<span class="o">)</span>:
-<span class="w">  </span>File<span class="w"> </span><span class="s2">&quot;/home/romi/miniconda3/envs/scan_0.8/lib/python3.8/site-packages/serial/serialposix.py&quot;</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">265</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>open
+<span class="w">  </span>File<span class="w"> </span><span class="s2">"/home/romi/miniconda3/envs/scan_0.8/lib/python3.8/site-packages/serial/serialposix.py"</span>,<span class="w"> </span>line<span class="w"> </span><span class="m">265</span>,<span class="w"> </span><span class="k">in</span><span class="w"> </span>open
 <span class="w">    </span>self.fd<span class="w"> </span><span class="o">=</span><span class="w"> </span>os.open<span class="o">(</span>self.portstr,<span class="w"> </span>os.O_RDWR<span class="w"> </span><span class="p">|</span><span class="w"> </span>os.O_NOCTTY<span class="w"> </span><span class="p">|</span><span class="w"> </span>os.O_NONBLOCK<span class="o">)</span>
-OSError:<span class="w"> </span><span class="o">[</span>Errno<span class="w"> </span><span class="m">16</span><span class="o">]</span><span class="w"> </span>Device<span class="w"> </span>or<span class="w"> </span>resource<span class="w"> </span>busy:<span class="w"> </span><span class="s1">&#39;/dev/ttyACM0&#39;</span>
+OSError:<span class="w"> </span><span class="o">[</span>Errno<span class="w"> </span><span class="m">16</span><span class="o">]</span><span class="w"> </span>Device<span class="w"> </span>or<span class="w"> </span>resource<span class="w"> </span>busy:<span class="w"> </span><span class="s1">'/dev/ttyACM0'</span>
 </code></pre></div>
 <p>Try disconnect and reconnect the USB link and rerun an acquisition</p>
 

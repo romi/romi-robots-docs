@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -7544,7 +7516,7 @@ Visualization.json
 <p>To configure this task, we use the <code>[AnglesAndInternodes]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[AnglesAndInternodes]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;TreeGraph&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TreeGraph"</span>
 <span class="n">characteristic_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
 <span class="n">stem_axis_inverted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div>
@@ -7553,16 +7525,16 @@ For example:</p>
 <h3 id="json-example">JSON example<a class="headerlink" href="#json-example" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/AnglesAndInternodes_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;characteristic_length&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;min_elongation_ratio&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;min_fruit_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;number_nn&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;stem_axis&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;stem_axis_inverted&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;False&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ClusteredMesh&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"characteristic_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min_elongation_ratio"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min_fruit_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"number_nn"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"stem_axis"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"stem_axis_inverted"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ClusteredMesh"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7571,7 +7543,7 @@ For example:</p>
 <p>To configure this task, we use the <code>[Colmap]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[ClusteredMesh]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SegmentedPointCloud&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SegmentedPointCloud"</span>
 <span class="n">min_vol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
 <span class="n">min_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0</span>
 </code></pre></div>
@@ -7580,12 +7552,12 @@ For example:</p>
 <h3 id="json-example_1">JSON example<a class="headerlink" href="#json-example_1" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/ClusteredMesh_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;min_length&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;min_vol&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SegmentedPointCloud&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"min_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min_vol"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SegmentedPointCloud"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7594,18 +7566,18 @@ For example:</p>
 <p>To configure this task, we use the <code>[Colmap]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Colmap]</span>
-<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;exhaustive&quot;</span>
+<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"exhaustive"</span>
 <span class="n">compute_dense</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 
 <span class="k">[Colmap.cli_args.feature_extractor]</span>
-<span class="s2">&quot;--ImageReader.single_camera&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
-<span class="s2">&quot;--SiftExtraction.use_gpu&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="s2">"--ImageReader.single_camera"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="s2">"--SiftExtraction.use_gpu"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
 
 <span class="k">[Colmap.cli_args.exhaustive_matcher]</span>
-<span class="s2">&quot;--SiftMatching.use_gpu&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="s2">"--SiftMatching.use_gpu"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
 
 <span class="k">[Colmap.cli_args.model_aligner]</span>
-<span class="s2">&quot;--robust_alignment_max_error&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10&quot;</span>
+<span class="s2">"--robust_alignment_max_error"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"10"</span>
 
 <span class="k">[Colmap.bounding_box]</span><span class="w"> </span><span class="c1"># default to None</span>
 <span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">650</span><span class="p">]</span>
@@ -7617,40 +7589,40 @@ For example:</p>
 <h3 id="json-example_2">JSON example<a class="headerlink" href="#json-example_2" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/Colmap_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;bounding_box&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;x&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"bounding_box"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">            </span><span class="mf">282.3466418101626</span><span class="p">,</span>
 <span class="w">            </span><span class="mf">590.7798175997629</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;y&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">            </span><span class="mf">386.77943280470265</span><span class="p">,</span>
 <span class="w">            </span><span class="mf">589.1307313142569</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;z&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">            </span><span class="mf">22.820168903922998</span><span class="p">,</span>
 <span class="w">            </span><span class="mf">259.7594718279537</span>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;align_pcd&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;True&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;calibration_scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;cli_args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;exhaustive_matcher&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;--SiftMatching.use_gpu&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"align_pcd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"calibration_scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"cli_args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"exhaustive_matcher"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"--SiftMatching.use_gpu"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
 <span class="w">            </span><span class="p">},</span>
-<span class="w">            </span><span class="nt">&quot;feature_extractor&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;--ImageReader.single_camera&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="p">,</span>
-<span class="w">                </span><span class="nt">&quot;--SiftExtraction.use_gpu&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="w">            </span><span class="nt">"feature_extractor"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"--ImageReader.single_camera"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"--SiftExtraction.use_gpu"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
 <span class="w">            </span><span class="p">},</span>
-<span class="w">            </span><span class="nt">&quot;model_aligner&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">&quot;--robust_alignment_max_error&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;10&quot;</span>
+<span class="w">            </span><span class="nt">"model_aligner"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"--robust_alignment_max_error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10"</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;compute_dense&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;False&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;matcher&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;exhaustive&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
+<span class="w">        </span><span class="nt">"compute_dense"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"matcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exhaustive"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7659,17 +7631,17 @@ For example:</p>
 <p>To configure this task, we use the <code>[CurveSkeleton]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[CurveSkeleton]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;TriangleMesh&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TriangleMesh"</span>
 </code></pre></div>
 <h3 id="database-location_4">Database location<a class="headerlink" href="#database-location_4" title="Permanent link">Link</a></h3>
 <p>Found under <code>metadata/CurveSkeleton_*.json</code>.</p>
 <h3 id="json-example_3">JSON example<a class="headerlink" href="#json-example_3" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/CurveSkeleton_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TriangleMesh&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TriangleMesh"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7679,9 +7651,9 @@ For example:</p>
 Default parametrization based on linear masking.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Masks]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Undistorted&quot;</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;linear&quot;</span>
-<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[0,1,0]&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Undistorted"</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"linear"</span>
+<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[0,1,0]"</span>
 <span class="n">dilation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
 <span class="n">binarize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.3</span>
@@ -7691,20 +7663,20 @@ For example:</p>
 <h3 id="json-example_4">JSON example<a class="headerlink" href="#json-example_4" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/Masks_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;binarize&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;True&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;dilation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"binarize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"dilation"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"parameters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">            </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">            </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">            </span><span class="mi">0</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;query&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;threshold&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;linear&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
+<span class="w">        </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linear"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7713,7 +7685,7 @@ For example:</p>
 <p>To configure this task, we use the <code>[PointCloud]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[PointCloud]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Voxels&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Voxels"</span>
 <span class="n">level_set_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
 <span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">background_prior</span><span class="o">=</span><span class="w"> </span><span class="mi">-200</span>
@@ -7725,15 +7697,15 @@ For example:</p>
 <h3 id="json-example_5">JSON example<a class="headerlink" href="#json-example_5" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/PointCloud_*.json</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;background_prior&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;level_set_value&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;log&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;False&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;min_contrast&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;min_score&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Voxels&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"background_prior"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"level_set_value"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"log"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min_contrast"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min_score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Voxels"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7742,10 +7714,10 @@ For example:</p>
 <p>To configure this task, we use the <code>[Segmentation2D]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Segmentation2D]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Undistorted&quot;</span>
-<span class="n">model_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ModelFileset&quot;</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">}&quot;</span>
-<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Resnetdataset_gl_png_896_896_epoch50&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Undistorted"</span>
+<span class="n">model_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ModelFileset"</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">}"</span>
+<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Resnetdataset_gl_png_896_896_epoch50"</span>
 <span class="n">resize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">binarize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">dilation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
@@ -7757,32 +7729,32 @@ For example:</p>
 <span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0035</span>
 
 <span class="k">[ModelFileset]</span>
-<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;models&quot;</span>
+<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"models"</span>
 </code></pre></div>
 <h3 id="database-location_7">Database location<a class="headerlink" href="#database-location_7" title="Permanent link">Link</a></h3>
 <p>Found under <code>metadata/Segmentation2D_*.json</code>.</p>
 <h3 id="json-example_6">JSON example<a class="headerlink" href="#json-example_6" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/Segmentation2D_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;Sx&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;Sy&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;binarize&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;True&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;dilation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;inverted_labels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;background&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Sx"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"Sy"</span><span class="p">:</span><span class="w"> </span><span class="mi">896</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"binarize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"dilation"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"inverted_labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"background"</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;labels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<span class="w">        </span><span class="nt">&quot;model_fileset&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ModelFileset&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;model_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Resnetdataset_gl_png_896_896_epoch50&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;query&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;channel&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rgb&quot;</span>
+<span class="w">        </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">        </span><span class="nt">"model_fileset"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ModelFileset"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"model_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Resnetdataset_gl_png_896_896_epoch50"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rgb"</span>
 <span class="w">        </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">&quot;resize&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;True&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;threshold&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0035</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Undistorted&quot;</span>
+<span class="w">        </span><span class="nt">"resize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0035</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Undistorted"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7791,8 +7763,8 @@ For example:</p>
 <p>To configure this task, we use the <code>[SegmentedPointCloud]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[SegmentedPointCloud]</span>
-<span class="n">upstream_segmentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Segmentation2D&quot;</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span>
+<span class="n">upstream_segmentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Segmentation2D"</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloud"</span>
 <span class="n">use_colmap_poses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </code></pre></div>
 <h3 id="database-location_8">Database location<a class="headerlink" href="#database-location_8" title="Permanent link">Link</a></h3>
@@ -7800,12 +7772,12 @@ For example:</p>
 <h3 id="json-example_7">JSON example<a class="headerlink" href="#json-example_7" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/SegmentedPointCloud_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_segmentation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Segmentation2D&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;use_colmap_poses&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;True&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_segmentation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Segmentation2D"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PointCloud"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"use_colmap_poses"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7814,7 +7786,7 @@ For example:</p>
 <p>To configure this task, we use the <code>[TreeGraph]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[TreeGraph]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CurveSkeleton&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CurveSkeleton"</span>
 <span class="n">z_axis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 <span class="n">stem_axis_inverted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div>
@@ -7823,12 +7795,12 @@ For example:</p>
 <h3 id="json-example_8">JSON example<a class="headerlink" href="#json-example_8" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/TreeGraph_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CurveSkeleton&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;z_axis&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;z_orientation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CurveSkeleton"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z_axis"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z_orientation"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7837,17 +7809,17 @@ For example:</p>
 <p>To configure this task, we use the <code>[TriangleMesh]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[TriangleMesh]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloud"</span>
 </code></pre></div>
 <h3 id="database-location_10">Database location<a class="headerlink" href="#database-location_10" title="Permanent link">Link</a></h3>
 <p>Found under <code>metadata/TriangleMesh_*.json</code>.</p>
 <h3 id="json-example_9">JSON example<a class="headerlink" href="#json-example_9" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/TriangleMesh_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PointCloud"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7856,18 +7828,18 @@ For example:</p>
 <p>To configure this task, we use the <code>[Undistorted]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Undistorted]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
 </code></pre></div>
 <h3 id="database-location_11">Database location<a class="headerlink" href="#database-location_11" title="Permanent link">Link</a></h3>
 <p>Found under <code>metadata/Undistorted_*.json</code>.</p>
 <h3 id="json-example_10">JSON example<a class="headerlink" href="#json-example_10" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/Undistorted_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;query&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_task&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"query"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -7876,12 +7848,12 @@ For example:</p>
 <p>To configure this task, we use the <code>[Visualization]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Visualization]</span>
-<span class="n">upstream_point_cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span>
-<span class="n">upstream_mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;TriangleMesh&quot;</span>
-<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Colmap&quot;</span>
-<span class="n">upstream_angles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;AnglesAndInternodes&quot;</span>
-<span class="n">upstream_skeleton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;CurveSkeleton&quot;</span>
-<span class="n">upstream_images</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
+<span class="n">upstream_point_cloud</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloud"</span>
+<span class="n">upstream_mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"TriangleMesh"</span>
+<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Colmap"</span>
+<span class="n">upstream_angles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AnglesAndInternodes"</span>
+<span class="n">upstream_skeleton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"CurveSkeleton"</span>
+<span class="n">upstream_images</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
 <span class="n">max_image_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span>
 <span class="n">max_point_cloud_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span>
 <span class="n">thumbnail_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">150</span>
@@ -7891,152 +7863,152 @@ For example:</p>
 <h3 id="json-example_11">JSON example<a class="headerlink" href="#json-example_11" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/Visualization.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;files&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;angles&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AnglesAndInternodes&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;camera&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cameras&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;images&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;image_00000_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00001_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00002_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00003_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00004_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00005_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00006_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00007_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00008_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00009_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00010_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00011_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00012_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00013_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00014_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00015_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00016_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00017_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00018_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00019_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00020_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00021_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00022_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00023_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00024_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00025_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00026_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00027_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00028_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00029_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00030_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00031_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00032_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00033_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00034_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00035_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00036_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00037_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00038_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00039_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00040_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00041_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00042_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00043_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00044_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00045_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00046_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00047_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00048_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00049_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00050_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00051_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00052_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00053_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00054_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00055_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00056_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00057_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00058_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;image_00059_rgb&quot;</span>
+<span class="w">    </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"angles"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AnglesAndInternodes"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"camera"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cameras"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"images"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"image_00000_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00001_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00002_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00003_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00004_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00005_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00006_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00007_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00008_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00009_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00010_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00011_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00012_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00013_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00014_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00015_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00016_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00017_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00018_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00019_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00020_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00021_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00022_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00023_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00024_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00025_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00026_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00027_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00028_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00029_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00030_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00031_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00032_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00033_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00034_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00035_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00036_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00037_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00038_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00039_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00040_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00041_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00042_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00043_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00044_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00045_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00046_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00047_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00048_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00049_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00050_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00051_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00052_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00053_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00054_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00055_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00056_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00057_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00058_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"image_00059_rgb"</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;measures&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;measures&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TriangleMesh&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;point_cloud&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;poses&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;images&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CurveSkeleton&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;thumbnails&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00000_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00001_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00002_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00003_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00004_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00005_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00006_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00007_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00008_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00009_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00010_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00011_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00012_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00013_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00014_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00015_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00016_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00017_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00018_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00019_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00020_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00021_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00022_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00023_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00024_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00025_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00026_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00027_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00028_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00029_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00030_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00031_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00032_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00033_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00034_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00035_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00036_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00037_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00038_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00039_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00040_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00041_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00042_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00043_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00044_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00045_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00046_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00047_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00048_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00049_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00050_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00051_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00052_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00053_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00054_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00055_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00056_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00057_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00058_rgb&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="s2">&quot;thumbnail_00059_rgb&quot;</span>
+<span class="w">        </span><span class="nt">"measures"</span><span class="p">:</span><span class="w"> </span><span class="s2">"measures"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mesh"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TriangleMesh"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"point_cloud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PointCloud"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"poses"</span><span class="p">:</span><span class="w"> </span><span class="s2">"images"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"skeleton"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CurveSkeleton"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"thumbnails"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"thumbnail_00000_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00001_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00002_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00003_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00004_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00005_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00006_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00007_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00008_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00009_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00010_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00011_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00012_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00013_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00014_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00015_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00016_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00017_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00018_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00019_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00020_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00021_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00022_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00023_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00024_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00025_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00026_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00027_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00028_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00029_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00030_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00031_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00032_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00033_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00034_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00035_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00036_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00037_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00038_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00039_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00040_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00041_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00042_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00043_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00044_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00045_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00046_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00047_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00048_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00049_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00050_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00051_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00052_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00053_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00054_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00055_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00056_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00057_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00058_rgb"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"thumbnail_00059_rgb"</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;zip&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;scan&quot;</span>
+<span class="w">        </span><span class="nt">"zip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"scan"</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;max_image_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1500</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;max_point_cloud_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;thumbnail_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_angles&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AnglesAndInternodes&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_colmap&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Colmap&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_images&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Undistorted&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_mesh&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TriangleMesh&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_point_cloud&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_skeleton&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CurveSkeleton&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"max_image_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">1500</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"max_point_cloud_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"thumbnail_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_angles"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AnglesAndInternodes"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_colmap"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Colmap"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_images"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Undistorted"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_mesh"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TriangleMesh"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_point_cloud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PointCloud"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_skeleton"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CurveSkeleton"</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -8045,33 +8017,33 @@ For example:</p>
 <p>To configure this task, we use the <code>[Voxels]</code> section in the TOML configuration file.
 For example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Voxels]</span>
-<span class="n">upstream_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Masks&quot;</span>
-<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Colmap&quot;</span>
+<span class="n">upstream_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Masks"</span>
+<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Colmap"</span>
 <span class="n">use_colmap_poses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">voxel_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;carving&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"carving"</span>
 <span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">invert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[]&quot;</span>
+<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[]"</span>
 </code></pre></div>
 <h3 id="database-location_13">Database location<a class="headerlink" href="#database-location_13" title="Permanent link">Link</a></h3>
 <p>Found under <code>metadata/Voxels_*.json</code>.</p>
 <h3 id="json-example_12">JSON example<a class="headerlink" href="#json-example_12" title="Permanent link">Link</a></h3>
 <p>Example of <code>metadata/Voxels_*.json</code> corresponding to the example TOML configuration file:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;task_params&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;invert&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;False&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;labels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">            </span><span class="s2">&quot;background&quot;</span>
+<span class="w">    </span><span class="nt">"task_params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"invert"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"background"</span>
 <span class="w">        </span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;log&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;False&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;output_file_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;out&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;scan_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;averaging&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_colmap&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Colmap&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;upstream_mask&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Segmentation2D&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;use_colmap_poses&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;True&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;voxel_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span>
+<span class="w">        </span><span class="nt">"log"</span><span class="p">:</span><span class="w"> </span><span class="s2">"False"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"output_file_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"out"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"scan_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"averaging"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_colmap"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Colmap"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"upstream_mask"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Segmentation2D"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"use_colmap_poses"</span><span class="p">:</span><span class="w"> </span><span class="s2">"True"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"voxel_size"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>

@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6464,7 +6436,7 @@ You can choose to use this script OR to "manually" call the <code>docker build</
 <p>You can also pass some options, use <code>./build.sh -h</code> to get more details about usage, options and default values.</p>
 <h3 id="manually-call-the-docker-build-command">Manually call the <code>docker build</code> command<a class="headerlink" href="#manually-call-the-docker-build-command" title="Permanent link">Link</a></h3>
 <p>To build the image, from the <code>plantdb</code> root directory:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">&quot;latest&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">"latest"</span>
 docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>roboticsmicrofarms/plantdb:<span class="nv">$VTAG</span><span class="w"> </span>.
 </code></pre></div>
 <p>You can use the following optional arguments:</p>
@@ -6492,7 +6464,7 @@ docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </
 </code></pre></div>
 <p>In both cases, you should see something like:</p>
 <div class="highlight"><pre><span></span><code>n scans = 2
- * Serving Flask app &quot;romi_scanner_rest_api&quot; (lazy loading)
+ * Serving Flask app "romi_scanner_rest_api" (lazy loading)
  * Environment: production
    WARNING: This is a development server. Do not use it in a production deployment.
    Use a production WSGI server instead.

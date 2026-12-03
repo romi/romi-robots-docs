@@ -4101,42 +4101,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../plant_imager/how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6747,7 +6719,7 @@ $<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </sp
 </code></pre></div></p>
 <p>You should see a bunch of messages, and also the path of the log file:
 <div class="highlight"><pre><span></span><code>...
-Changing<span class="w"> </span>log<span class="w"> </span>to<span class="w"> </span><span class="s1">&#39;/tmp/romi/log.txt&#39;</span>
+Changing<span class="w"> </span>log<span class="w"> </span>to<span class="w"> </span><span class="s1">'/tmp/romi/log.txt'</span>
 ...
 </code></pre></div></p>
 <p>Finally, in a fourth terminal and start the Cablebot app:
@@ -6791,13 +6763,13 @@ $<span class="w"> </span>make<span class="w"> </span>romi-camera
 </code></pre></div></p>
 <p>You should see a bunch of messages, and also the path of the log file:
 <div class="highlight"><pre><span></span><code>...
-Changing<span class="w"> </span>log<span class="w"> </span>to<span class="w"> </span><span class="s1">&#39;/tmp/romi/log.txt&#39;</span>
+Changing<span class="w"> </span>log<span class="w"> </span>to<span class="w"> </span><span class="s1">'/tmp/romi/log.txt'</span>
 ...
 </code></pre></div></p>
 <p>You can always check that log file for more info.</p>
 <p>In the terminal that runs rcom-registry, you should see (IP and port numbers will differ):</p>
-<div class="highlight"><pre><span></span><code>INFO:<span class="w"> </span>RegistryServer:<span class="w"> </span>Received<span class="w"> </span>message:<span class="w"> </span><span class="o">{</span><span class="s2">&quot;request&quot;</span>:<span class="w"> </span><span class="s2">&quot;register&quot;</span>,<span class="w"> </span><span class="s2">&quot;topic&quot;</span>:<span class="w"> </span><span class="s2">&quot;camera&quot;</span>,<span class="w"> </span><span class="s2">&quot;address&quot;</span>:<span class="w"> </span><span class="s2">&quot;172.20.10.3:55229&quot;</span><span class="o">}</span>
-INFO:<span class="w"> </span>RegistryServer:<span class="w"> </span>Register<span class="w"> </span>topic<span class="w"> </span><span class="s1">&#39;camera&#39;</span><span class="w"> </span>at<span class="w"> </span><span class="m">172</span>.20.10.3:55229
+<div class="highlight"><pre><span></span><code>INFO:<span class="w"> </span>RegistryServer:<span class="w"> </span>Received<span class="w"> </span>message:<span class="w"> </span><span class="o">{</span><span class="s2">"request"</span>:<span class="w"> </span><span class="s2">"register"</span>,<span class="w"> </span><span class="s2">"topic"</span>:<span class="w"> </span><span class="s2">"camera"</span>,<span class="w"> </span><span class="s2">"address"</span>:<span class="w"> </span><span class="s2">"172.20.10.3:55229"</span><span class="o">}</span>
+INFO:<span class="w"> </span>RegistryServer:<span class="w"> </span>Register<span class="w"> </span>topic<span class="w"> </span><span class="s1">'camera'</span><span class="w"> </span>at<span class="w"> </span><span class="m">172</span>.20.10.3:55229
 </code></pre></div>
 <h4 id="run-the-tests_1">Run the tests<a class="headerlink" href="#run-the-tests_1" title="Permanent link">Link</a></h4>
 <p>On the base station, you can test the camera interface through the Python API:
@@ -6830,8 +6802,8 @@ $<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </sp
 a "fake" camera. In the config file, change the camera type to
 "fake-camera". Don't change anything else:</p>
 <div class="highlight"><pre><span></span><code>{
-    &quot;camera&quot;: {
-        &quot;type&quot;: &quot;fake-camera&quot;
+    "camera": {
+        "type": "fake-camera"
     }
 }
 </code></pre></div>
@@ -6840,8 +6812,8 @@ a "fake" camera. In the config file, change the camera type to
 CNC in the config file. Change the "controller-classname" parameter to
 "fake-cnc-controller". Keep everything else unchanged.</p>
 <div class="highlight"><pre><span></span><code>{
-    &quot;cnc&quot;: {
-        &quot;controller-classname&quot;: &quot;fake-cnc-controller&quot;
+    "cnc": {
+        "controller-classname": "fake-cnc-controller"
     }
 }
 </code></pre></div>
@@ -6881,8 +6853,8 @@ own scanning script. Below is an example that may be helpful.</p>
         <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">image</span> <span class="o">=</span> <span class="n">camera</span><span class="o">.</span><span class="n">grab</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">image</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;cablebot-</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">05d</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="mi">1000</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">05d</span><span class="si">}</span><span class="s2">.jpg&quot;</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Saving </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"cablebot-</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">05d</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="mi">1000</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">05d</span><span class="si">}</span><span class="s2">.jpg"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saving </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">image</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
 
 
@@ -6899,20 +6871,20 @@ own scanning script. Below is an example that may be helpful.</p>
     <span class="n">cnc</span><span class="o">.</span><span class="n">set_relay</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
-    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--start&#39;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">&#39;?&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-                    <span class="n">help</span><span class="o">=</span><span class="s1">&#39;The start position&#39;</span><span class="p">)</span>
-    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--interval&#39;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">&#39;?&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-                    <span class="n">help</span><span class="o">=</span><span class="s1">&#39;The distance between camera positions&#39;</span><span class="p">)</span>
-    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--count&#39;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">&#39;?&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;1&quot;</span><span class="p">,</span>
-                    <span class="n">help</span><span class="o">=</span><span class="s1">&#39;The number of images&#39;</span><span class="p">)</span>
-    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">&#39;--no-homing&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">BooleanOptionalAction</span><span class="p">,</span>
-                        <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Go back to zero without the homing procedure&#39;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--start'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">'?'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="s1">'The start position'</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--interval'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">'?'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="s1">'The distance between camera positions'</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--count'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s1">'?'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"1"</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="s1">'The number of images'</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--no-homing'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">BooleanOptionalAction</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s1">'Go back to zero without the homing procedure'</span><span class="p">)</span>
     <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
 
-    <span class="n">cnc</span> <span class="o">=</span> <span class="n">CNC</span><span class="p">(</span><span class="s2">&quot;cnc&quot;</span><span class="p">,</span> <span class="s2">&quot;cnc&quot;</span><span class="p">)</span>
-    <span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">(</span><span class="s2">&quot;camera&quot;</span><span class="p">,</span> <span class="s2">&quot;camera&quot;</span><span class="p">)</span>
+    <span class="n">cnc</span> <span class="o">=</span> <span class="n">CNC</span><span class="p">(</span><span class="s2">"cnc"</span><span class="p">,</span> <span class="s2">"cnc"</span><span class="p">)</span>
+    <span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">(</span><span class="s2">"camera"</span><span class="p">,</span> <span class="s2">"camera"</span><span class="p">)</span>
 
     <span class="n">startup_cnc</span><span class="p">(</span><span class="n">cnc</span><span class="p">)</span>
     <span class="n">scan</span><span class="p">(</span><span class="n">cnc</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">interval</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>

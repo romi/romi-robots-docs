@@ -3803,42 +3803,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../plant_imager/how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6177,14 +6149,14 @@ such as the <code>HappyMonster</code> below.</p>
 
 <span class="kt">void</span><span class="w"> </span><span class="n">HappyMonster</span><span class="o">::</span><span class="n">jump_around</span><span class="p">()</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Jump around!&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Jump around!"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="n">HappyMonster</span><span class="o">::</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">person_id</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hey &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">person_id</span>
-<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;, don&#39;t watch that. Watch this. &quot;</span><span class="w"> </span>
-<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;This is the happy happy monster show.&quot;</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hey "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">person_id</span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", don't watch that. Watch this. "</span><span class="w"> </span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"This is the happy happy monster show."</span>
 <span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span>
 
@@ -6197,8 +6169,8 @@ such as the <code>HappyMonster</code> below.</p>
 do things.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="n">HappyMonster</span><span class="w"> </span><span class="n">monster</span><span class="p">(</span><span class="s">&quot;Elmo&quot;</span><span class="p">);</span>
-<span class="w">        </span><span class="n">monster</span><span class="p">.</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="s">&quot;you&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">HappyMonster</span><span class="w"> </span><span class="n">monster</span><span class="p">(</span><span class="s">"Elmo"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">monster</span><span class="p">.</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="s">"you"</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6208,8 +6180,8 @@ do things.</p>
 application, either on the same machine but in a different process, or
 on a remote machine on the local network. We will write a new type of
 monster, called <code>RemoteMonster</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rcom/RemoteStub.h&quot;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;rcom/RcomClient.h&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"rcom/RemoteStub.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"rcom/RcomClient.h"</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">RemoteMonster</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IMonster</span><span class="p">,</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RemoteStub</span>
 <span class="p">{</span>
@@ -6240,20 +6212,20 @@ requests to the real implementation that lives in a remote process.</p>
 shown below. </p>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">RemoteMonster::jump_around</span><span class="p">()</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute_simple_request</span><span class="p">(</span><span class="s">&quot;jump-around&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute_simple_request</span><span class="p">(</span><span class="s">"jump-around"</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">success</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;jump_around failed&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"jump_around failed"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">RemoteMonster::gently_scare_someone</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">person_id</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="w"> </span><span class="n">params</span><span class="p">;</span>
-<span class="w">        </span><span class="n">params</span><span class="p">[</span><span class="s">&quot;person-in&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">person_id</span><span class="p">;</span>
+<span class="w">        </span><span class="n">params</span><span class="p">[</span><span class="s">"person-in"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">person_id</span><span class="p">;</span>
 
-<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute_with_params</span><span class="p">(</span><span class="s">&quot;gently-scare-someone&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute_with_params</span><span class="p">(</span><span class="s">"gently-scare-someone"</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">success</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;gently_scare_someone failed&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"gently_scare_someone failed"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="p">}</span>
 
@@ -6262,11 +6234,11 @@ shown below. </p>
 <span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">energy_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">;</span>
 <span class="w">        </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
 
-<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute_with_result</span><span class="p">(</span><span class="s">&quot;get-energy-level&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">execute_with_result</span><span class="p">(</span><span class="s">"get-energy-level"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">success</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">energy_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">[</span><span class="s">&quot;energy-level&quot;</span><span class="p">];</span>
+<span class="w">                </span><span class="n">energy_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">[</span><span class="s">"energy-level"</span><span class="p">];</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;get_energy_level failed&quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"get_energy_level failed"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">energy_level</span><span class="p">;</span>
@@ -6304,11 +6276,11 @@ monster:</p>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="k">auto</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RcomClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">&quot;elmo&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0</span><span class="p">);</span>
+<span class="w">                </span><span class="k">auto</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RcomClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"elmo"</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0</span><span class="p">);</span>
 <span class="w">                </span><span class="n">RemoteMonster</span><span class="w"> </span><span class="n">monster</span><span class="p">(</span><span class="n">client</span><span class="p">);</span><span class="w">        </span>
-<span class="w">                </span><span class="n">monster</span><span class="p">.</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="s">&quot;you&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">monster</span><span class="p">.</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="s">"you"</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">exception</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">log_error</span><span class="p">(</span><span class="s">&quot;main: &#39;%s&#39;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
+<span class="w">                </span><span class="n">log_error</span><span class="p">(</span><span class="s">"main: '%s'"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
@@ -6327,7 +6299,7 @@ remote monster was a normal, local object.</p>
 following error message:</p>
 <div class="highlight"><pre><span></span><code>ERROR:<span class="w"> </span>Socket::connect:<span class="w"> </span>failed<span class="w"> </span>to<span class="w"> </span><span class="nb">bind</span><span class="w"> </span>the<span class="w"> </span>socket
 ERROR:<span class="w"> </span>Socket::Socket:<span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>connect<span class="w"> </span>to<span class="w"> </span>address<span class="w"> </span><span class="m">192</span>.168.1.100:10101
-ERROR:<span class="w"> </span>main:<span class="w"> </span><span class="s1">&#39;Socket: Failed to connect&#39;</span>
+ERROR:<span class="w"> </span>main:<span class="w"> </span><span class="s1">'Socket: Failed to connect'</span>
 </code></pre></div>
 <p>In order for the example above to find the "elmo" object, <code>rcom</code> uses
 another service called the <code>rcom-registry</code>. It is basically a
@@ -6338,9 +6310,9 @@ INFO:<span class="w"> </span>Registry<span class="w"> </span>server<span class="
 </code></pre></div>
 <p>If you run the example application again, it will still quit. This
 time, after 10 seconds, it will show the error message below:</p>
-<div class="highlight"><pre><span></span><code>WARNING:<span class="w"> </span>MessageLink::connect:<span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>obtain<span class="w"> </span>address<span class="w"> </span><span class="k">for</span><span class="w"> </span>topic<span class="w"> </span><span class="s1">&#39;elmo&#39;</span>
+<div class="highlight"><pre><span></span><code>WARNING:<span class="w"> </span>MessageLink::connect:<span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>obtain<span class="w"> </span>address<span class="w"> </span><span class="k">for</span><span class="w"> </span>topic<span class="w"> </span><span class="s1">'elmo'</span>
 ERROR:<span class="w"> </span>MessageLink:<span class="w"> </span>Failed<span class="w"> </span>to<span class="w"> </span>connect:<span class="w"> </span>elmo
-ERROR:<span class="w"> </span>main:<span class="w"> </span><span class="s1">&#39;MessageLink: Failed to connect&#39;</span>
+ERROR:<span class="w"> </span>main:<span class="w"> </span><span class="s1">'MessageLink: Failed to connect'</span>
 </code></pre></div>
 <p>This is normal: we didn't implement and start the remote process,
 yet. We will look into that in the next session.</p>
@@ -6353,7 +6325,7 @@ we will use an adaptor, as follows:</p>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;elmo&quot;</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"elmo"</span><span class="p">;</span>
 <span class="w">                </span><span class="n">HappyMonster</span><span class="w"> </span><span class="n">monster</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
 <span class="w">                </span><span class="n">MonsterAdaptor</span><span class="w"> </span><span class="n">adaptor</span><span class="p">(</span><span class="n">monster</span><span class="p">);</span>
 <span class="w">                </span><span class="k">auto</span><span class="w"> </span><span class="n">monster_server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RcomServer</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">adaptor</span><span class="p">);</span>
@@ -6364,7 +6336,7 @@ we will use an adaptor, as follows:</p>
 <span class="w">                </span><span class="p">}</span>
 
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">exception</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">log_error</span><span class="p">(</span><span class="s">&quot;main: &#39;%s&#39;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
+<span class="w">                </span><span class="n">log_error</span><span class="p">(</span><span class="s">"main: '%s'"</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
@@ -6401,19 +6373,19 @@ the "real" C++ object:</p>
 <span class="w">                             </span><span class="n">nlohmann</span><span class="o">::</span><span class="n">json</span><span class="o">&amp;</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RPCError</span><span class="o">&amp;</span><span class="w"> </span><span class="n">error</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="n">error</span><span class="p">.</span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;jump-around&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"jump-around"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">monster_</span><span class="p">.</span><span class="n">jump_around</span><span class="p">();</span>
 
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;gently-scare-someone&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">params</span><span class="p">[</span><span class="s">&quot;person-id&quot;</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"gently-scare-someone"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">params</span><span class="p">[</span><span class="s">"person-id"</span><span class="p">];</span>
 <span class="w">                </span><span class="n">monster_</span><span class="p">.</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
 
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;get-energy-level&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">result</span><span class="p">[</span><span class="s">&quot;energy-level&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">monster_</span><span class="p">.</span><span class="n">get_energy_level</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"get-energy-level"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">result</span><span class="p">[</span><span class="s">"energy-level"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">monster_</span><span class="p">.</span><span class="n">get_energy_level</span><span class="p">();</span>
 
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">error</span><span class="p">.</span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RPCError</span><span class="o">::</span><span class="n">kMethodNotFound</span><span class="p">;</span>
-<span class="w">                </span><span class="n">error</span><span class="p">.</span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Unknown method&quot;</span><span class="p">;</span>
+<span class="w">                </span><span class="n">error</span><span class="p">.</span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Unknown method"</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6431,8 +6403,8 @@ runs the remote object:</p>
 <p>The rcom-registry console should display something like the message
 below. It shows that the remote server successfully registered with
 the "elmo" identifier.</p>
-<div class="highlight"><pre><span></span><code>INFO: RegistryServer: Received message: {&quot;request&quot;: &quot;register&quot;, &quot;topic&quot;: &quot;elmo&quot;, &quot;address&quot;: &quot;192.168.1.100:45175&quot;}
-INFO: RegistryServer: Register topic &#39;elmo&#39; at 192.168.1.100:45175
+<div class="highlight"><pre><span></span><code>INFO: RegistryServer: Received message: {"request": "register", "topic": "elmo", "address": "192.168.1.100:45175"}
+INFO: RegistryServer: Register topic 'elmo' at 192.168.1.100:45175
 </code></pre></div>
 <p>In a third shell, you can now start the client application:</p>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>build/bin/monster_client
@@ -6440,7 +6412,7 @@ INFO: RegistryServer: Register topic &#39;elmo&#39; at 192.168.1.100:45175
 <p>This example application will quit almost immediately because it
 doesn't do anything other than send a simple message. The console of
 <code>monster_server</code> should show the following, though:</p>
-<div class="highlight"><pre><span></span><code>Hey you, don&#39;t watch that. Watch this. This is the happy happy monster show.
+<div class="highlight"><pre><span></span><code>Hey you, don't watch that. Watch this. This is the happy happy monster show.
 </code></pre></div>
 <h2 id="returning-binary-data">Returning binary data<a class="headerlink" href="#returning-binary-data" title="Permanent link">Link</a></h2>
 <p>To send binary data in the textual JSON format, it has to be encoded,
@@ -6458,7 +6430,7 @@ adapter class discussed above.</p>
 <span class="w">        </span><span class="n">RPCError</span><span class="w"> </span><span class="n">error</span><span class="p">;</span>
 
 <span class="w">        </span><span class="n">buffer</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span>
-<span class="w">        </span><span class="n">client_</span><span class="o">-&gt;</span><span class="n">execute</span><span class="p">(</span><span class="s">&quot;method-id&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
+<span class="w">        </span><span class="n">client_</span><span class="o">-&gt;</span><span class="n">execute</span><span class="p">(</span><span class="s">"method-id"</span><span class="p">,</span><span class="w"> </span><span class="n">params</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">);</span>
 
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">.</span><span class="n">code</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="c1">// ...</span>
@@ -6504,18 +6476,18 @@ remote object as follows:</p>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="c1">// ...</span>
-<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RcomClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">&quot;elmo&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0</span><span class="p">);</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RcomClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"elmo"</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0</span><span class="p">);</span>
 <span class="w">        </span><span class="c1">// ...</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>This can be adapted as follows:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MyLog.h&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"MyLog.h"</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="c1">// ...</span>
 <span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MyLog</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RcomClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">&quot;elmo&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">);</span>
+<span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rcom</span><span class="o">::</span><span class="n">RcomClient</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"elmo"</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">);</span>
 <span class="w">        </span><span class="c1">// ...</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6532,24 +6504,24 @@ follows:</p>
 <span class="w">        </span><span class="o">~</span><span class="n">MyLog</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
 
 <span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;MyErr: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"MyErr: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">warn</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;MyWarn: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"MyWarn: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;MyInfo: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"MyInfo: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">debug</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;MyDebug: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"MyDebug: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="p">};</span>
 </code></pre></div>
 <p>Similarly, for the server-side, you can pass your own the <code>ILog</code> object:</p>
-<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MyLog.h&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"MyLog.h"</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
 <span class="p">{</span>
@@ -6574,10 +6546,10 @@ requested object.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">createRemoteMonster</span><span class="p">(</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">registry</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">registrySocket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span><span class="s1">&#39;ws://&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">registry</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">&#39;:10101&#39;</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nx">registrySocket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span><span class="s1">'ws://'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">registry</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">':10101'</span><span class="p">);</span>
 
 <span class="w">    </span><span class="nx">registrySocket</span><span class="p">.</span><span class="nx">onopen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">&#39;request&#39;</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;get&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;topic&#39;</span><span class="o">:</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'request'</span><span class="o">:</span><span class="w"> </span><span class="s1">'get'</span><span class="p">,</span><span class="w"> </span><span class="s1">'topic'</span><span class="o">:</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">};</span>
 <span class="w">        </span><span class="nx">registrySocket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">request</span><span class="p">));</span>
 <span class="w">    </span><span class="p">};</span>
 
@@ -6597,7 +6569,7 @@ requested object.</li>
 <div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nx">RemoteMonster</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kr">constructor</span><span class="p">(</span><span class="nx">address</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span><span class="s1">&#39;ws://&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">address</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebSocket</span><span class="p">(</span><span class="s1">'ws://'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">address</span><span class="p">);</span>
 <span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">socket</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="nx">handleMessage</span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
 <span class="w">        </span><span class="p">};</span>
@@ -6610,32 +6582,32 @@ requested object.</li>
 <span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">buffer</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="nx">handleErrorMessage</span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">error</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;get-energy-level&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">               </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;RemoteMonster: Energy level &#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">[</span><span class="s1">&#39;energy-level&#39;</span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">method</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'get-energy-level'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">               </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'RemoteMonster: Energy level '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">[</span><span class="s1">'energy-level'</span><span class="p">]</span>
 <span class="w">        </span><span class="p">}</span><span class="w">   </span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="nx">handleErrorMessage</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;RemoteMonster: Method: &#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">method</span>
-<span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="s1">&#39;, Error: &#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'RemoteMonster: Method: '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">method</span>
+<span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="s1">', Error: '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">error</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w">  </span>
 
 <span class="w">    </span><span class="nx">execute</span><span class="p">(</span><span class="nx">method</span><span class="p">,</span><span class="w"> </span><span class="nx">params</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">&#39;method&#39;</span><span class="o">:</span><span class="w"> </span><span class="nx">method</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;params&#39;</span><span class="o">:</span><span class="w"> </span><span class="nx">params</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'method'</span><span class="o">:</span><span class="w"> </span><span class="nx">method</span><span class="p">,</span><span class="w"> </span><span class="s1">'params'</span><span class="o">:</span><span class="w"> </span><span class="nx">params</span><span class="w"> </span><span class="p">};</span>
 <span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">request</span><span class="p">);</span>
 <span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">socket</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nx">s</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w">  </span>
 
 <span class="w">    </span><span class="nx">jumpAround</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s1">&#39;jump-around&#39;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s1">'jump-around'</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w">  </span>
 
 <span class="w">    </span><span class="nx">gentlyScareSomeone</span><span class="p">(</span><span class="nx">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s1">&#39;gently-scare-someone&#39;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s1">&#39;person-id&#39;</span><span class="o">:</span><span class="w"> </span><span class="nx">id</span><span class="p">}};</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s1">'gently-scare-someone'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s1">'person-id'</span><span class="o">:</span><span class="w"> </span><span class="nx">id</span><span class="p">}};</span>
 <span class="w">    </span><span class="p">}</span><span class="w">  </span>
 
 <span class="w">    </span><span class="nx">getEnergyLevel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s1">&#39;get-energy-level&#39;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="s1">'get-energy-level'</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w">  </span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6674,14 +6646,14 @@ above:</p>
             <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">registry</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">jump_around</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">&#39;jump-around&#39;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">'jump-around'</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">gently_scare_someone</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">person_id</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">&#39;gently-scare-someone&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;person-id&#39;</span><span class="p">:</span> <span class="n">person_id</span><span class="p">})</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">'gently-scare-someone'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'person-id'</span><span class="p">:</span> <span class="n">person_id</span><span class="p">})</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">get_energy_level</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="n">answer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">&#39;get-energy-level&#39;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">answer</span><span class="p">[</span><span class="s1">&#39;energy-level&#39;</span><span class="p">]</span>
+            <span class="n">answer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s1">'get-energy-level'</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">answer</span><span class="p">[</span><span class="s1">'energy-level'</span><span class="p">]</span>
 </code></pre></div>
 <p>TODO: The implementation still requires that you pass the IP address
 to the registry to the <code>RcomClient</code> instance. You can find the local
@@ -6690,17 +6662,17 @@ IP address using this code snippet:</p>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_local_ip</span><span class="p">():</span>
     <span class="n">s</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">socket</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">AF_INET</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">SOCK_DGRAM</span><span class="p">)</span>
-    <span class="n">s</span><span class="o">.</span><span class="n">connect</span><span class="p">((</span><span class="s2">&quot;8.8.8.8&quot;</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span>
+    <span class="n">s</span><span class="o">.</span><span class="n">connect</span><span class="p">((</span><span class="s2">"8.8.8.8"</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span>
     <span class="n">ip</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">getsockname</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">s</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">ip</span>
 </code></pre></div>
 <p>Calling the remote C++ object is now very straightforward:</p>
-<div class="highlight"><pre><span></span><code><span class="n">monster</span> <span class="o">=</span> <span class="n">RemoteMonster</span><span class="p">(</span><span class="s1">&#39;elmo&#39;</span><span class="p">,</span> <span class="n">get_local_ip</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><code><span class="n">monster</span> <span class="o">=</span> <span class="n">RemoteMonster</span><span class="p">(</span><span class="s1">'elmo'</span><span class="p">,</span> <span class="n">get_local_ip</span><span class="p">())</span>
 <span class="n">monster</span><span class="o">.</span><span class="n">jump_around</span><span class="p">()</span>
-<span class="n">monster</span><span class="o">.</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="s1">&#39;you&#39;</span><span class="p">)</span>
+<span class="n">monster</span><span class="o">.</span><span class="n">gently_scare_someone</span><span class="p">(</span><span class="s1">'you'</span><span class="p">)</span>
 <span class="n">energy</span> <span class="o">=</span> <span class="n">monster</span><span class="o">.</span><span class="n">get_energy_level</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;energy level is </span><span class="si">{</span><span class="n">energy</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'energy level is </span><span class="si">{</span><span class="n">energy</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 </code></pre></div>
 <h1 id="overview-of-the-classes-and-code">Overview of the classes and code<a class="headerlink" href="#overview-of-the-classes-and-code" title="Permanent link">Link</a></h1>
 <p><code>ILinux</code>, <code>Linux</code>, <code>MockLinux</code>: To facilitate unit testing, the system

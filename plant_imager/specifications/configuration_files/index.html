@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6788,7 +6760,7 @@ They are often related to task defined in the <code>plantdb</code> library.</p>
 </ul>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[ModelFileset]</span>
-<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;models&quot;</span>
+<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"models"</span>
 </code></pre></div>
 <p>Defines the location of the trained ML models in a dataset named <code>'models'</code>.</p>
 <h2 id="database-tasks">Database tasks<a class="headerlink" href="#database-tasks" title="Permanent link">Link</a></h2>
@@ -6822,19 +6794,19 @@ It can also be used to compute a sparse and/or dense point cloud.</p>
 </ul>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Colmap]</span>
-<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;exhaustive&quot;</span>
+<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"exhaustive"</span>
 <span class="n">compute_dense</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
-<span class="n">calibration_scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;calib_scan_shortpath&quot;</span>
+<span class="n">calibration_scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"calib_scan_shortpath"</span>
 
 <span class="k">[Colmap.cli_args.feature_extractor]</span>
-<span class="s2">&quot;--ImageReader.single_camera&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
-<span class="s2">&quot;--SiftExtraction.use_gpu&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="s2">"--ImageReader.single_camera"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="s2">"--SiftExtraction.use_gpu"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
 
 <span class="k">[Colmap.cli_args.exhaustive_matcher]</span>
-<span class="s2">&quot;--SiftMatching.use_gpu&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1&quot;</span>
+<span class="s2">"--SiftMatching.use_gpu"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
 
 <span class="k">[Colmap.cli_args.model_aligner]</span>
-<span class="s2">&quot;--robust_alignment_max_error&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10&quot;</span>
+<span class="s2">"--robust_alignment_max_error"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"10"</span>
 </code></pre></div>
 <div class="admonition todo">
 <p class="admonition-title">Todo</p>
@@ -6868,10 +6840,10 @@ It can also be used to compute a sparse and/or dense point cloud.</p>
 </ul>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Voxels]</span>
-<span class="n">upstream_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Segmentation2D&quot;</span>
-<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[</span><span class="se">\&quot;</span><span class="s2">background</span><span class="se">\&quot;</span><span class="s2">]&quot;</span>
+<span class="n">upstream_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Segmentation2D"</span>
+<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[</span><span class="se">\"</span><span class="s2">background</span><span class="se">\"</span><span class="s2">]"</span>
 <span class="n">voxel_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.3</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;averaging&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"averaging"</span>
 <span class="n">invert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">use_colmap_poses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
@@ -6890,16 +6862,16 @@ It can also be used to compute a sparse and/or dense point cloud.</p>
 <h3 id="segmentedpointcloud-task">SegmentedPointCloud task<a class="headerlink" href="#segmentedpointcloud-task" title="Permanent link">Link</a></h3>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[SegmentedPointCloud]</span>
-<span class="n">upstream_segmentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Segmentation2D&quot;</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span>
+<span class="n">upstream_segmentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Segmentation2D"</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloud"</span>
 <span class="n">use_colmap_poses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 </code></pre></div>
 <h3 id="segmentation2d-task">Segmentation2D task<a class="headerlink" href="#segmentation2d-task" title="Permanent link">Link</a></h3>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Segmentation2D]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Undistorted&quot;</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">}&quot;</span>
-<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Resnetdataset_gl_png_896_896_epoch50&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Undistorted"</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">}"</span>
+<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Resnetdataset_gl_png_896_896_epoch50"</span>
 <span class="n">resize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">binarize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">dilation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
@@ -6916,18 +6888,18 @@ It can also be used to compute a sparse and/or dense point cloud.</p>
 <span class="n">max_image_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span>
 <span class="n">max_point_cloud_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span>
 <span class="n">thumbnail_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">150</span>
-<span class="n">pcd_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;vox2pcd&quot;</span>
-<span class="n">mesh_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;delaunay&quot;</span>
+<span class="n">pcd_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"vox2pcd"</span>
+<span class="n">mesh_source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"delaunay"</span>
 </code></pre></div>
 <h3 id="clusteredmesh-task">ClusteredMesh task<a class="headerlink" href="#clusteredmesh-task" title="Permanent link">Link</a></h3>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[ClusteredMesh]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;SegmentedPointCloud&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"SegmentedPointCloud"</span>
 </code></pre></div>
 <h3 id="anglesandinternodes-task">AnglesAndInternodes task<a class="headerlink" href="#anglesandinternodes-task" title="Permanent link">Link</a></h3>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[AnglesAndInternodes]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ClusteredMesh&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ClusteredMesh"</span>
 </code></pre></div>
 <h2 id="evaluation-tasks">Evaluation tasks<a class="headerlink" href="#evaluation-tasks" title="Permanent link">Link</a></h2>
 <h3 id="voxelgroundtruth">VoxelGroundTruth<a class="headerlink" href="#voxelgroundtruth" title="Permanent link">Link</a></h3>

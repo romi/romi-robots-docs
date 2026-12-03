@@ -3797,42 +3797,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
+      <a href="../select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6361,12 +6333,12 @@ bash<span class="w"> </span><span class="si">${</span><span class="nv">HOME</spa
 </ol>
 <div class="highlight"><pre><span></span><code><span class="k">[Colmap]</span>
 <span class="c1"># Upstream task that provides the input files</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;ImagesFilesetExists&quot;</span>
-<span class="c1"># Colmap &quot;executable&quot; to use</span>
-<span class="n">colmap_exe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;roboticsmicrofarms/colmap:3.8&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span><span class="w">  </span><span class="c1"># Default: "ImagesFilesetExists"</span>
+<span class="c1"># Colmap "executable" to use</span>
+<span class="n">colmap_exe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"roboticsmicrofarms/colmap:3.8"</span>
 <span class="c1"># Type of matcher to use with COLMAP</span>
-<span class="c1"># Options: &quot;exhaustive&quot; (matches every image against every other) or &quot;sequential&quot; (matches successive images)</span>
-<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;exhaustive&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;exhaustive&quot;</span>
+<span class="c1"># Options: "exhaustive" (matches every image against every other) or "sequential" (matches successive images)</span>
+<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"exhaustive"</span><span class="w">  </span><span class="c1"># Default: "exhaustive"</span>
 <span class="c1"># Use GPU for feature extraction and matching when available</span>
 <span class="n">use_gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">  </span><span class="c1"># Default: true</span>
 <span class="c1"># Whether images were taken with a single camera (shared intrinsics)</span>
@@ -6378,7 +6350,7 @@ bash<span class="w"> </span><span class="si">${</span><span class="nv">HOME</spa
 <span class="c1"># Median absolute deviation factor to detect outlier camera pose</span>
 <span class="n">mad_factor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.0</span><span class="w">  </span><span class="c1"># Default: 3.</span>
 <span class="c1"># List of metrics to use to detect the outliers using the MAD method.</span>
-<span class="n">metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;[&quot;xy&quot;, &quot;z&quot;, &quot;pan&quot;, &quot;roll&quot;]&#39;</span>
+<span class="n">metrics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'["xy", "z", "pan", "roll"]'</span>
 <span class="c1"># Maximum distance to CNC pose to validate COLMAP pose estimation</span>
 <span class="n">distance_threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.0</span><span class="w">  </span><span class="c1"># Default: 3.0mm</span>
 <span class="c1"># Maximum distance to fixed CNC pose to validate COLMAP pose estimation</span>
@@ -6394,26 +6366,26 @@ bash<span class="w"> </span><span class="si">${</span><span class="nv">HOME</spa
 
 <span class="k">[Undistort]</span>
 <span class="c1"># Upstream task that provides the input files</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;ImagesFilesetExists&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span><span class="w">  </span><span class="c1"># Default: "ImagesFilesetExists"</span>
 <span class="c1"># Query to filter files from upstream task by metadata</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">, </span><span class="se">\&quot;</span><span class="s2">pose_estimation</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">correct</span><span class="se">\&quot;</span><span class="s2">}&quot;</span><span class="w">  </span><span class="c1"># RGB images with a valid COLMAP pose</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">, </span><span class="se">\"</span><span class="s2">pose_estimation</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">correct</span><span class="se">\"</span><span class="s2">}"</span><span class="w">  </span><span class="c1"># RGB images with a valid COLMAP pose</span>
 
 <span class="k">[ModelFilesetExists]</span>
-<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;models&quot;</span>
+<span class="n">scan_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"models"</span>
 
 <span class="k">[Segmentation2D]</span>
 <span class="c1"># Upstream task that provides the input images</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Undistort&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;Undistort&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Undistort"</span><span class="w">  </span><span class="c1"># Default: "Undistort"</span>
 <span class="c1"># Upstream model training task</span>
-<span class="n">model_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ModelFilesetExists&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;ModelFilesetExists&quot;</span>
-<span class="c1"># Name of the trained model to use from the &#39;model&#39; Fileset</span>
-<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Resnet_896_896_epoch50&quot;</span><span class="w">  </span><span class="c1"># no default value</span>
+<span class="n">model_fileset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ModelFilesetExists"</span><span class="w">  </span><span class="c1"># Default: "ModelFilesetExists"</span>
+<span class="c1"># Name of the trained model to use from the 'model' Fileset</span>
+<span class="n">model_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Resnet_896_896_epoch50"</span><span class="w">  </span><span class="c1"># no default value</span>
 <span class="c1"># Query to filter files from upstream task by metadata</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">}&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;{}&quot; (empty dictionary, no filtering)</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">}"</span><span class="w">  </span><span class="c1"># Default: "{}" (empty dictionary, no filtering)</span>
 <span class="c1"># List of labels identifiers produced by the neural network to use to generate (binary) mask files</span>
-<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[]&quot;</span><span class="w">  </span><span class="c1"># Default: [] (use all labels identifiers from model)</span>
+<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[]"</span><span class="w">  </span><span class="c1"># Default: [] (use all labels identifiers from model)</span>
 <span class="c1"># List of labels identifiers that requires inversion of their predicted mask</span>
-<span class="n">inverted_labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[</span><span class="se">\&quot;</span><span class="s2">background</span><span class="se">\&quot;</span><span class="s2">]&quot;</span><span class="w">  </span><span class="c1"># Default: [&quot;background&quot;]</span>
+<span class="n">inverted_labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[</span><span class="se">\"</span><span class="s2">background</span><span class="se">\"</span><span class="s2">]"</span><span class="w">  </span><span class="c1"># Default: ["background"]</span>
 <span class="c1"># Boolean flag to binarize predictions</span>
 <span class="n">binarize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">  </span><span class="c1"># Default: true</span>
 <span class="c1"># Threshold to binarize predictions, required if binarize=True</span>
@@ -6423,18 +6395,18 @@ bash<span class="w"> </span><span class="si">${</span><span class="nv">HOME</spa
 
 <span class="k">[Voxels]</span>
 <span class="c1"># Task that provides the masked images as input</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Segmentation2D&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;Masks&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Segmentation2D"</span><span class="w">  </span><span class="c1"># Default: "Masks"</span>
 <span class="c1"># Metadata entry to use to access camera poses</span>
-<span class="n">camera_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;colmap_camera&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;colmap_camera&quot;</span>
+<span class="n">camera_metadata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"colmap_camera"</span><span class="w">  </span><span class="c1"># Default: "colmap_camera"</span>
 <span class="c1"># Size of the voxel to reconstruct, defines the resolution of the 3D array</span>
 <span class="n">voxel_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.6</span><span class="w">  </span><span class="c1"># Default: 1.0</span>
 <span class="c1"># Type of backprojection algorithm to use</span>
-<span class="c1"># Options: &quot;carving&quot;, &quot;averaging&quot;</span>
-<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;averaging&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;averaging&quot;</span>
+<span class="c1"># Options: "carving", "averaging"</span>
+<span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"averaging"</span><span class="w">  </span><span class="c1"># Default: "averaging"</span>
 <span class="c1"># Whether to invert the mask values</span>
 <span class="n">invert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">  </span><span class="c1"># Default: false</span>
 <span class="c1"># List of labels to use for multi-class voxel reconstruction (requires a labeled mask dataset)</span>
-<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[</span><span class="se">\&quot;</span><span class="s2">background</span><span class="se">\&quot;</span><span class="s2">]&quot;</span><span class="w">  </span><span class="c1"># Default: [] (empty list)</span>
+<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[</span><span class="se">\"</span><span class="s2">background</span><span class="se">\"</span><span class="s2">]"</span><span class="w">  </span><span class="c1"># Default: [] (empty list)</span>
 <span class="k">[Voxels.bounding_box]</span>
 <span class="c1"># 3D bounding box defining the region of interest for reconstruction</span>
 <span class="c1"># Default: None (uses the entire volume)</span>
@@ -6444,11 +6416,11 @@ bash<span class="w"> </span><span class="si">${</span><span class="nv">HOME</spa
 
 <span class="k">[PointCloud]</span>
 <span class="c1"># Task that provides the voxel array as input</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Voxels&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;Voxels&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Voxels"</span><span class="w">  </span><span class="c1"># Default: "Voxels"</span>
 <span class="c1"># List of labels to use for multi-class point cloud generation</span>
-<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[</span><span class="se">\&quot;</span><span class="s2">background</span><span class="se">\&quot;</span><span class="s2">]&quot;</span><span class="w">  </span><span class="c1"># Default: [] (empty list)</span>
+<span class="n">labels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[</span><span class="se">\"</span><span class="s2">background</span><span class="se">\"</span><span class="s2">]"</span><span class="w">  </span><span class="c1"># Default: [] (empty list)</span>
 <span class="c1"># Algorithm to use to compute the pointcloud</span>
-<span class="n">algorithm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;marching-cubes&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;marching-cubes&quot;</span>
+<span class="n">algorithm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"marching-cubes"</span><span class="w">  </span><span class="c1"># Default: "marching-cubes"</span>
 <span class="c1"># Distance of the level set on which the points are sampled</span>
 <span class="n">level_set_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w">  </span><span class="c1"># Default: 1.0</span>
 <span class="c1"># Threshold for the number of missing images allowed in the reconstructed volume</span>
@@ -6460,9 +6432,9 @@ bash<span class="w"> </span><span class="si">${</span><span class="nv">HOME</spa
 
 <span class="k">[SegmentedPointCloud]</span>
 <span class="c1"># Upstream task that provides a point cloud</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;PointCloud&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;PointCloud&quot;</span>
-<span class="c1"># Upstream task that provides 2D semantic segmentation of the &#39;images&#39;</span>
-<span class="n">upstream_segmentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Segmentation2D&quot;</span><span class="w">  </span><span class="c1"># Default: &quot;Segmentation2D&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"PointCloud"</span><span class="w">  </span><span class="c1"># Default: "PointCloud"</span>
+<span class="c1"># Upstream task that provides 2D semantic segmentation of the 'images'</span>
+<span class="n">upstream_segmentation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Segmentation2D"</span><span class="w">  </span><span class="c1"># Default: "Segmentation2D"</span>
 <span class="c1"># Whether to use COLMAP poses for back-projection</span>
 <span class="n">use_colmap_poses</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">  </span><span class="c1"># Default: true</span>
 </code></pre></div>
@@ -6499,7 +6471,7 @@ bash<span class="w"> </span><span class="si">${</span><span class="nv">HOME</spa
 <li>the <code>bounding_box</code> in <code>[Voxels]</code>, increase the box height (z-axis) if the whole plant is not reconstructed</li>
 <li>the <code>bounding_box</code> in <code>[Voxels]</code>, decrease the box height (z-axis) if extra stuff is present (above or below)</li>
 <li>the <code>parameters</code> and <code>min_threshold</code> in <code>[Mask]</code>, if there are gaps in the plant, maybe the binary masks are not optimals.
-   See <a href="../select_linear_params/">How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation</a>, to fine-tune these values.</li>
+   See <a href="../select_mask_params/">How to Choose Filter and Threshold Parameters for Plant‑Mask Generation</a>, to fine-tune these values.</li>
 <li>set the <code>mad_factor</code> to <code>2.5</code> in <code>[Colmap]</code> for a strictier <em>quality check</em> of the estimated pose, if there are gaps in the main stem. 
    Note that this only works if a low number of images is already detected as incorrectly estimated (less than 10%).</li>
 </ol>

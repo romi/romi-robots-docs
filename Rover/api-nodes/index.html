@@ -3782,42 +3782,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../plant_imager/how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6516,12 +6488,12 @@ accepts to commands: start and stop.</p>
 <h3 id="start">start<a class="headerlink" href="#start" title="Permanent link">Link</a></h3>
 <p>Start recording the images to disk.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;start&quot;}
+<div class="highlight"><pre><span></span><code>{"command": "start"}
 </code></pre></div>
 <h3 id="stop">stop<a class="headerlink" href="#stop" title="Permanent link">Link</a></h3>
 <p>Stop the recording.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;stop&quot;}
+<div class="highlight"><pre><span></span><code>{"command": "stop"}
 </code></pre></div>
 <h2 id="configuration">configuration<a class="headerlink" href="#configuration" title="Permanent link">Link</a></h2>
 <p>The <code>configuration</code> service allows nodes to obtain the settings of the
@@ -6529,10 +6501,10 @@ rover. A simple HTML request with the name of the settings will return
 its associated value as a JSON-formatted object.</p>
 <p>Suppose the configuration file contains the following:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;menu&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">&quot;starters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;velouté de champignons&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;tomato &amp; mozarella&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;mains&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;eggplant lasagna&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;meatloaf with mashed potatoes&quot;</span><span class="p">],</span>
-<span class="w">        </span><span class="nt">&quot;deserts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;chocolate mousse&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;panna cotta&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;crème brulée&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"menu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"starters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"velouté de champignons"</span><span class="p">,</span><span class="w"> </span><span class="s2">"tomato &amp; mozarella"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"mains"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"eggplant lasagna"</span><span class="p">,</span><span class="w"> </span><span class="s2">"meatloaf with mashed potatoes"</span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"deserts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"chocolate mousse"</span><span class="p">,</span><span class="w"> </span><span class="s2">"panna cotta"</span><span class="p">,</span><span class="w"> </span><span class="s2">"crème brulée"</span><span class="p">],</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -6540,7 +6512,7 @@ its associated value as a JSON-formatted object.</p>
 <code>["velouté de champignons", "tomato &amp; mozarella"]</code> in the body of the
 response.</p>
 <p>Implementation note: You can use the function <code>client_get</code> in the <code>rcom</code> API to obtain the value directly as a <code>json_object_t</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="n">json_object_t</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client_get</span><span class="p">(</span><span class="s">&quot;configuration&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;menu/starters&quot;</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="n">json_object_t</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client_get</span><span class="p">(</span><span class="s">"configuration"</span><span class="p">,</span><span class="w"> </span><span class="s">"menu/starters"</span><span class="p">);</span>
 </code></pre></div>
 <h2 id="control_panel">control_panel<a class="headerlink" href="#control_panel" title="Permanent link">Link</a></h2>
 <p>The control_panel is the controller that interfaces with the physical
@@ -6553,7 +6525,7 @@ initiates the shutdown of the on-board computer, and requests the
 control panel to cut the power of the logical circuit (with a 5
 seconds delay).</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;shutdown&quot;}
+<div class="highlight"><pre><span></span><code>{"command": "shutdown"}
 </code></pre></div>
 <h3 id="display">display<a class="headerlink" href="#display" title="Permanent link">Link</a></h3>
 <p>Asks the control panel to display a message. The length of the message
@@ -6561,7 +6533,7 @@ is currently limited to 16 characters. The message may not be
 displayed immediately, or may be skipped, if too many messages are
 sent.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;display&quot;, &quot;message&quot;: &quot;No network&quot;}
+<div class="highlight"><pre><span></span><code>{"command": "display", "message": "No network"}
 </code></pre></div>
 <h2 id="cnc">cnc<a class="headerlink" href="#cnc" title="Permanent link">Link</a></h2>
 <p>Existing implementations: <code>grbl</code>, <code>oquam</code>, and <code>fake_cnc</code>.</p>
@@ -6570,23 +6542,23 @@ the commands documented below.  </p>
 <h3 id="moveto">moveto<a class="headerlink" href="#moveto" title="Permanent link">Link</a></h3>
 <p>Move to a specified absolute position in meters.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;moveto&quot;, &quot;x&quot;: 0.4, &quot;y&quot;: 0.4}
-{&quot;command&quot;: &quot;moveto&quot;, &quot;z&quot;: -0.1}
+<div class="highlight"><pre><span></span><code>{"command": "moveto", "x": 0.4, "y": 0.4}
+{"command": "moveto", "z": -0.1}
 </code></pre></div>
 <h3 id="homing">homing<a class="headerlink" href="#homing" title="Permanent link">Link</a></h3>
 <p>Move to the home position, if the CNC has limit switches.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;homing&quot;}
+<div class="highlight"><pre><span></span><code>{"command": "homing"}
 </code></pre></div>
 <h3 id="travel">travel<a class="headerlink" href="#travel" title="Permanent link">Link</a></h3>
 <p>The <code>travel</code> command serves to make the CNC travel a given path, defined by a list of points in absolute coordinates in meter.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;travel&quot;, &quot;path&quot;: [[0,0,0], [0.5,0,0], [0.5,0.5,0], [0,0.5,0], [0,0,0]]}
+<div class="highlight"><pre><span></span><code>{"command": "travel", "path": [[0,0,0], [0.5,0,0], [0.5,0.5,0], [0,0.5,0], [0,0,0]]}
 </code></pre></div>
 <h3 id="spindle">spindle<a class="headerlink" href="#spindle" title="Permanent link">Link</a></h3>
 <p>Starts or stops the spindle. A speed can be specified with a value between 0 (stopped) and 1 (maximum speed).</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>{&quot;command&quot;: &quot;spindle&quot;, &quot;speed&quot;: 1}
+<div class="highlight"><pre><span></span><code>{"command": "spindle", "speed": 1}
 </code></pre></div>
 <h2 id="encoders">encoders<a class="headerlink" href="#encoders" title="Permanent link">Link</a></h2>
 <h2 id="fsdb">fsdb<a class="headerlink" href="#fsdb" title="Permanent link">Link</a></h2>

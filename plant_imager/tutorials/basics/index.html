@@ -3897,42 +3897,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6326,8 +6298,8 @@ For example, in a DB with the following scan dataset: <code>test_1</code> <code>
 </code></pre></div>
 <p>An example TOML configuration file for the <em>geometric reconstruction pipeline</em> of a point-cloud is:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Colmap]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
-<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;exhaustive&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
+<span class="n">matcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"exhaustive"</span>
 <span class="n">compute_dense</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 <span class="n">align_pcd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">use_gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
@@ -6335,25 +6307,25 @@ For example, in a DB with the following scan dataset: <code>test_1</code> <code>
 <span class="n">robust_alignment_max_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
 
 <span class="k">[Undistorted]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ImagesFilesetExists&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ImagesFilesetExists"</span>
 
 <span class="k">[Masks]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Undistorted&quot;</span>
-<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;{</span><span class="se">\&quot;</span><span class="s2">channel</span><span class="se">\&quot;</span><span class="s2">:</span><span class="se">\&quot;</span><span class="s2">rgb</span><span class="se">\&quot;</span><span class="s2">}&quot;</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;linear&quot;</span>
-<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;[0, 1, 0]&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Undistorted"</span>
+<span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"{</span><span class="se">\"</span><span class="s2">channel</span><span class="se">\"</span><span class="s2">:</span><span class="se">\"</span><span class="s2">rgb</span><span class="se">\"</span><span class="s2">}"</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"linear"</span>
+<span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[0, 1, 0]"</span>
 <span class="n">dilation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 <span class="n">binarize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span>
 
 <span class="k">[Voxels]</span>
-<span class="n">upstream_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Masks&quot;</span>
-<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Colmap&quot;</span>
+<span class="n">upstream_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Masks"</span>
+<span class="n">upstream_colmap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Colmap"</span>
 <span class="n">voxel_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
-<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;carving&quot;</span>
+<span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"carving"</span>
 
 <span class="k">[PointCloud]</span>
-<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Voxels&quot;</span>
+<span class="n">upstream_task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Voxels"</span>
 <span class="n">level_set_value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
 </code></pre></div>
 <p>To run the <em>full reconstruction pipeline</em> use this configuration file with <code>romi_run_task</code>:</p>
@@ -6368,48 +6340,48 @@ Already computed tasks will be left untouched.</p>
 <h2 id="default-task-reference">Default task reference<a class="headerlink" href="#default-task-reference" title="Permanent link">Link</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">MODULES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="c1"># Scanning module:</span>
-    <span class="s2">&quot;Scan&quot;</span><span class="p">:</span> <span class="s2">&quot;plantimager.tasks.scan&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ScannerToCenter&quot;</span><span class="p">:</span> <span class="s2">&quot;plantimager.tasks.scan&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;VirtualPlant&quot;</span><span class="p">:</span> <span class="s2">&quot;plantimager.tasks.lpy&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;VirtualScan&quot;</span><span class="p">:</span> <span class="s2">&quot;plantimager.tasks.scan&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CalibrationScan&quot;</span><span class="p">:</span> <span class="s2">&quot;plantimager.tasks.scan&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IntrinsicCalibrationScan&quot;</span><span class="p">:</span> <span class="s2">&quot;plantimager.tasks.scan&quot;</span><span class="p">,</span>
+    <span class="s2">"Scan"</span><span class="p">:</span> <span class="s2">"plantimager.tasks.scan"</span><span class="p">,</span>
+    <span class="s2">"ScannerToCenter"</span><span class="p">:</span> <span class="s2">"plantimager.tasks.scan"</span><span class="p">,</span>
+    <span class="s2">"VirtualPlant"</span><span class="p">:</span> <span class="s2">"plantimager.tasks.lpy"</span><span class="p">,</span>
+    <span class="s2">"VirtualScan"</span><span class="p">:</span> <span class="s2">"plantimager.tasks.scan"</span><span class="p">,</span>
+    <span class="s2">"CalibrationScan"</span><span class="p">:</span> <span class="s2">"plantimager.tasks.scan"</span><span class="p">,</span>
+    <span class="s2">"IntrinsicCalibrationScan"</span><span class="p">:</span> <span class="s2">"plantimager.tasks.scan"</span><span class="p">,</span>
     <span class="c1"># Calibration module:</span>
-    <span class="s2">&quot;CreateCharucoBoard&quot;</span> <span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.calibration&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;DetectCharuco&quot;</span> <span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.calibration&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ExtrinsicCalibration&quot;</span> <span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.calibration&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IntrinsicCalibration&quot;</span> <span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.calibration&quot;</span><span class="p">,</span>
+    <span class="s2">"CreateCharucoBoard"</span> <span class="p">:</span> <span class="s2">"plant3dvision.tasks.calibration"</span><span class="p">,</span>
+    <span class="s2">"DetectCharuco"</span> <span class="p">:</span> <span class="s2">"plant3dvision.tasks.calibration"</span><span class="p">,</span>
+    <span class="s2">"ExtrinsicCalibration"</span> <span class="p">:</span> <span class="s2">"plant3dvision.tasks.calibration"</span><span class="p">,</span>
+    <span class="s2">"IntrinsicCalibration"</span> <span class="p">:</span> <span class="s2">"plant3dvision.tasks.calibration"</span><span class="p">,</span>
     <span class="c1"># Geometric reconstruction module:</span>
-    <span class="s2">&quot;Colmap&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.colmap&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Undistorted&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc2d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Masks&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc2d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Voxels&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.cl&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;PointCloud&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc3d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;TriangleMesh&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc3d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CurveSkeleton&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc3d&quot;</span><span class="p">,</span>
+    <span class="s2">"Colmap"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.colmap"</span><span class="p">,</span>
+    <span class="s2">"Undistorted"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc2d"</span><span class="p">,</span>
+    <span class="s2">"Masks"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc2d"</span><span class="p">,</span>
+    <span class="s2">"Voxels"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.cl"</span><span class="p">,</span>
+    <span class="s2">"PointCloud"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc3d"</span><span class="p">,</span>
+    <span class="s2">"TriangleMesh"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc3d"</span><span class="p">,</span>
+    <span class="s2">"CurveSkeleton"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc3d"</span><span class="p">,</span>
     <span class="c1"># Machine learning reconstruction module:</span>
-    <span class="s2">&quot;Segmentation2D&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc2d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;SegmentedPointCloud&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc3d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ClusteredMesh&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc3d&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;OrganSegmentation&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.proc3d&quot;</span><span class="p">,</span>
+    <span class="s2">"Segmentation2D"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc2d"</span><span class="p">,</span>
+    <span class="s2">"SegmentedPointCloud"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc3d"</span><span class="p">,</span>
+    <span class="s2">"ClusteredMesh"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc3d"</span><span class="p">,</span>
+    <span class="s2">"OrganSegmentation"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.proc3d"</span><span class="p">,</span>
     <span class="c1"># Quantification module:</span>
-    <span class="s2">&quot;TreeGraph&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.arabidopsis&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;AnglesAndInternodes&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.arabidopsis&quot;</span><span class="p">,</span>
+    <span class="s2">"TreeGraph"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.arabidopsis"</span><span class="p">,</span>
+    <span class="s2">"AnglesAndInternodes"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.arabidopsis"</span><span class="p">,</span>
     <span class="c1"># Evaluation module:</span>
-    <span class="s2">&quot;VoxelsGroundTruth&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;VoxelsEvaluation&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;PointCloudGroundTruth&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;PointCloudEvaluation&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ClusteredMeshGroundTruth&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;SegmentedPointCloudEvaluation&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Segmentation2DEvaluation&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;AnglesAndInternodesEvaluation&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CylinderRadiusGroundTruth&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;CylinderRadiusEstimation&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.evaluation&quot;</span><span class="p">,</span>
+    <span class="s2">"VoxelsGroundTruth"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"VoxelsEvaluation"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"PointCloudGroundTruth"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"PointCloudEvaluation"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"ClusteredMeshGroundTruth"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"SegmentedPointCloudEvaluation"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"Segmentation2DEvaluation"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"AnglesAndInternodesEvaluation"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"CylinderRadiusGroundTruth"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
+    <span class="s2">"CylinderRadiusEstimation"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.evaluation"</span><span class="p">,</span>
     <span class="c1"># Visualization module:</span>
-    <span class="s2">&quot;Visualization&quot;</span><span class="p">:</span> <span class="s2">&quot;plant3dvision.tasks.visualization&quot;</span><span class="p">,</span>
+    <span class="s2">"Visualization"</span><span class="p">:</span> <span class="s2">"plant3dvision.tasks.visualization"</span><span class="p">,</span>
     <span class="c1"># Database module:</span>
-    <span class="s2">&quot;Clean&quot;</span><span class="p">:</span> <span class="s2">&quot;romitask.task&quot;</span>
+    <span class="s2">"Clean"</span><span class="p">:</span> <span class="s2">"romitask.task"</span>
 <span class="p">}</span>
 </code></pre></div>
 <div class="admonition warning">

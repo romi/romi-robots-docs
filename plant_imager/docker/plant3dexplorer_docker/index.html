@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6269,11 +6241,11 @@ tar<span class="w"> </span>-xf<span class="w"> </span>test_db.tar.gz
 </code></pre></div>
 <p>By default, the docker image will create a container pointing toward the official ROMI database <a href="https://db.romi-project.eu">https://db.romi-project.eu</a>.</p>
 <p>To change that, <em>e.g.</em> to a local running database at '0.0.0.0', do <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--env<span class="w"> </span><span class="nv">REACT_APP_API_URL</span><span class="o">=</span><span class="s1">&#39;0.0.0.0&#39;</span><span class="w"> </span>-p<span class="w"> </span><span class="m">3000</span>:3000<span class="w"> </span>roboticsmicrofarms/plant-3d-explorer:<span class="nv">$VTAG</span>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--env<span class="w"> </span><span class="nv">REACT_APP_API_URL</span><span class="o">=</span><span class="s1">'0.0.0.0'</span><span class="w"> </span>-p<span class="w"> </span><span class="m">3000</span>:3000<span class="w"> </span>roboticsmicrofarms/plant-3d-explorer:<span class="nv">$VTAG</span>
 </code></pre></div>
 <h2 id="build-docker-image">Build docker image<a class="headerlink" href="#build-docker-image" title="Permanent link">Link</a></h2>
 <p>To build the image, from the <code>plant-3d-explorer</code> root directory, run:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">&quot;latest&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">VTAG</span><span class="o">=</span><span class="s2">"latest"</span>
 docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>roboticsmicrofarms/plant-3d-explorer:<span class="nv">$VTAG</span><span class="w"> </span>.
 </code></pre></div>
 <p>To start the container using the built image:</p>

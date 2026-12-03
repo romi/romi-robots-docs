@@ -3964,42 +3964,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../plant_imager/how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../plant_imager/how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6718,25 +6690,25 @@
 <p><div class="highlight"><pre><span></span><code>$<span class="w"> </span>ubuntu@ubiquityrobot.local:~<span class="nv">$sudo</span><span class="w"> </span>nano<span class="w"> </span>~/catkin_ws/src/grlbl_serial/src/path_planning_action_client.py
 </code></pre></div>
 * Edit the path_planning_action_client.py by changing the variable <strong>movement_goal.xyz_position</strong> that is under the function <strong>def path_planning_client()</strong>. Here is an example of a Path planning that takes pictures of every 500mm in a distance of 10mts:
-<div class="highlight"><pre><span></span><code>    movement_goal.xyz_position = [&quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:1000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:1500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:2000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:2500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:3000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:3500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:4000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:4500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:5000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:5500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:6000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:6500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:7000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:7500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:8000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:8500, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:9000, &#39;delay&#39;:20}&quot;,
-                                  &quot;{&#39;x&#39;:0, &#39;y&#39;:0, &#39;z&#39;:9500, &#39;delay&#39;:20}&quot;]
+<div class="highlight"><pre><span></span><code>    movement_goal.xyz_position = ["{'x':0, 'y':0, 'z':500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':1000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':1500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':2000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':2500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':3000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':3500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':4000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':4500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':5000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':5500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':6000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':6500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':7000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':7500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':8000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':8500, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':9000, 'delay':20}",
+                                  "{'x':0, 'y':0, 'z':9500, 'delay':20}"]
 </code></pre></div></p>
 <ul>
 <li>Start up the nodes and the ROS master by launching the path_planning_action_server_node node under the raspberry PI:</li>

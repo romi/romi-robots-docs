@@ -3999,42 +3999,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
+      <a href="../select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6529,7 +6501,7 @@ Repair old <code>pipeline.toml</code> files so that reconstruction pipelines run
 </code></pre></div>
 <h4 id="c-fix-scans-in-an-fsdb-database-limiting-to-a-date-pattern">c. Fix scans in an FSDB database, limiting to a date pattern<a class="headerlink" href="#c-fix-scans-in-an-fsdb-database-limiting-to-a-date-pattern" title="Permanent link">Link</a></h4>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>fix_pipeline_toml.py<span class="w"> </span>/data/FSDB<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--scan<span class="w"> </span><span class="s2">&quot;2023-03-*&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--scan<span class="w"> </span><span class="s2">"2023-03-*"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--user<span class="w"> </span>admin<span class="w"> </span>--password<span class="w"> </span>secret
 </code></pre></div>
 <h4 id="d-test-against-a-database-that-does-not-require-authentication">d. Test against a database that does <strong>not</strong> require authentication<a class="headerlink" href="#d-test-against-a-database-that-does-not-require-authentication" title="Permanent link">Link</a></h4>

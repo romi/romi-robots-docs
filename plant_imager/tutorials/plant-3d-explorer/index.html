@@ -4019,42 +4019,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6560,11 +6532,11 @@ You can also download an example database <a href="https://db.romi-project.eu/mo
   for romi commands (or <a href="../../install/create_env/">read this procedure</a>)</li>
 <li>process all datasets for display by the <code>plant-3d-explorer</code> by running the following code</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="nv">dataset_list</span><span class="o">=(</span><span class="s1">&#39;plant1&#39;</span>,<span class="s1">&#39;plant2&#39;</span>,<span class="s1">&#39;plant3&#39;</span><span class="o">)</span>
+<div class="highlight"><pre><span></span><code><span class="nv">dataset_list</span><span class="o">=(</span><span class="s1">'plant1'</span>,<span class="s1">'plant2'</span>,<span class="s1">'plant3'</span><span class="o">)</span>
 
-<span class="k">for</span><span class="w"> </span>ds<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">dataset_list</span><span class="p">[@]</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="k">for</span><span class="w"> </span>ds<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">dataset_list</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span>
 <span class="k">do</span><span class="w"> </span>
-<span class="w">    </span>romi_run_task<span class="w"> </span>Visualization<span class="w"> </span>path_to/my_experiment/<span class="s2">&quot;</span><span class="nv">$ds</span><span class="s2">&quot;</span>/<span class="w"> </span>--config<span class="w"> </span>~/configs/ml_pipe_real.toml
+<span class="w">    </span>romi_run_task<span class="w"> </span>Visualization<span class="w"> </span>path_to/my_experiment/<span class="s2">"</span><span class="nv">$ds</span><span class="s2">"</span>/<span class="w"> </span>--config<span class="w"> </span>~/configs/ml_pipe_real.toml
 <span class="k">done</span>
 </code></pre></div>
 <div class="admonition note">

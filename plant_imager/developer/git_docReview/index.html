@@ -3793,42 +3793,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
+      <a href="../../how_to/select_mask_params/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../how_to/select_linear_params/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation
+    How to Choose Filter and Threshold Parameters for Plant‑Mask Generation
   
 
     
@@ -6670,7 +6642,7 @@ Since the refresh is very rapid upon changes, you can then see in live the effec
 <li>store the image files in assets/. You can also directly provide html address for third party images if you are sure that the link will be stable over time.</li>
 <li>To have more flexibility and options for images layout, use the html command in your markdown file:</li>
 </ul>
-<div class="highlight"><pre><span></span><code>&lt;img src=&quot;/assets/images/my_image.png&quot; alt=&quot;name_displayed_if_error&quot; width=&quot;600&quot; style=&quot;display:block; margin-left: auto; margin-right: auto;&quot;&gt; # here the style centers the picture
+<div class="highlight"><pre><span></span><code>&lt;img src="/assets/images/my_image.png" alt="name_displayed_if_error" width="600" style="display:block; margin-left: auto; margin-right: auto;"&gt; # here the style centers the picture
 </code></pre></div>
 <h3 id="4-modify-the-navigation-in-mkdocsyml">4. Modify the navigation in mkdocs.yml<a class="headerlink" href="#4-modify-the-navigation-in-mkdocsyml" title="Permanent link">Link</a></h3>
 <p>Open <code>mkdocs.yml</code> at the root of <code>romi-robots-docs</code> repo.</p>
@@ -6682,7 +6654,7 @@ existing file.md/directory.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>status<span class="w">  </span><span class="c1">#list all files affected by changes</span>
 git<span class="w"> </span>add/restore/rm<span class="w"> </span>&lt;file&gt;<span class="w">  </span><span class="c1">#do as many action as listed in red by the previous command</span>
 <span class="o">(</span>git<span class="w"> </span>status<span class="o">)</span><span class="w">  </span><span class="c1">#optional: verify that all changes are staged and ready for commit)</span>
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;my awesome commit&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"my awesome commit"</span>
 git<span class="w"> </span>push<span class="w">  </span><span class="c1"># push modification to `origin/my_branch`</span>
 <span class="o">(</span>git<span class="w"> </span>log<span class="o">)</span><span class="w">  </span><span class="c1">#optional: verify that your commit is recorded</span>
 </code></pre></div>
@@ -6716,7 +6688,7 @@ For each files listed by git:</p>
   of the page), and press the green button 'create pull request'.</li>
 </ul>
 <h3 id="8-test-a-distant-branch-eg-for-a-pull-request-review-from-your-colleagues">8. test a distant branch (e.g. for a pull request review from your colleagues)<a class="headerlink" href="#8-test-a-distant-branch-eg-for-a-pull-request-review-from-your-colleagues" title="Permanent link">Link</a></h3>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>test_branch<span class="w">  </span><span class="c1">#switch to &#39;test_branch&#39;. /!\ do not switch to origin/test_branch since your working locally</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>test_branch<span class="w">  </span><span class="c1">#switch to 'test_branch'. /!\ do not switch to origin/test_branch since your working locally</span>
 git<span class="w"> </span>fetch<span class="w">  </span><span class="c1">#Download objects and refs from the remote branch on /origin</span>
 git<span class="w"> </span>pull<span class="w">  </span><span class="c1">#Incorporates changes from the remote repository into the current local `test_branch`</span>
 mkdocs<span class="w"> </span>serve<span class="w">  </span><span class="c1">#serve the docs website on the local server</span>
