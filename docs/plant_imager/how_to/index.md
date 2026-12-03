@@ -14,7 +14,7 @@ To get detailed instructions on how to perform tasks like data _acquisition_, _r
 
 - [How to Fix Outdated Reconstruction Pipeline Configuration](fix_reconstruction_pipeline.md)
 - [How to Fix World Frame for Older Scan Datasets](fix_world_frame.md)
-- [How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation](select_linear_params.md)
+- [How to Choose Filter and Threshold Parameters for Plant‑Mask Generation](select_mask_params.md)
 - [How to Reconstruct Plants with the _Geometric Pipeline_](reconstruct_plant_geom.md)
 - [How to Reconstruct Plants with the _ML Pipeline_](reconstruct_plant_ml.md)
 - [How to Reconstruct Virtual Plants with the _Geometric Pipeline_](reconstruct_vplant_geom.md)

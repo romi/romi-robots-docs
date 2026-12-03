@@ -221,6 +221,6 @@ Replace `my_awesome_plant_007` with the identifier you want for the output plant
     1. the `bounding_box` in `[Voxels]`, increase the box height (z-axis) if the whole plant is not reconstructed
     2. the `bounding_box` in `[Voxels]`, decrease the box height (z-axis) if extra stuff is present (above or below)
     3. the `parameters` and `min_threshold` in `[Mask]`, if there are gaps in the plant, maybe the binary masks are not optimals.
-       See [How to Choose Linear Coefficients and Threshold Parameters for Plant‑Mask Generation](select_linear_params.md), to fine-tune these values.
+       See [How to Choose Filter and Threshold Parameters for Plant‑Mask Generation](select_mask_params.md), to fine-tune these values.
     3. set the `mad_factor` to `2.5` in `[Colmap]` for a strictier _quality check_ of the estimated pose, if there are gaps in the main stem. 
        Note that this only works if a low number of images is already detected as incorrectly estimated (less than 10%).
