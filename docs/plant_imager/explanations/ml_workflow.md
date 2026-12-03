@@ -19,7 +19,7 @@ There is thus no need for manual definition of the scene bounding-box.
 ### Overview
 
 <figure>
-  <img src="/assets/images/ml_reconstruct_pipeline.svg" width="800" />
+  <img src="/assets/images/p3dv_pipeline/ml_reconstruct_pipeline.svg" width="800" />
   <figcaption>
     Reconstruction part of the machine-learning based workflow as defined in <samp>ml_pipe_real.toml</samp> configuration & default parameters.
   </figcaption>
@@ -45,7 +45,7 @@ From there we could **estimate the fruit directions**, thanks to oriented boundi
 ### Overview
 
 <figure>
-  <img src="/assets/images/ml_quantif_pipeline.svg" width="800" />
+  <img src="/assets/images/p3dv_pipeline/ml_quantif_pipeline.svg" width="800" />
   <figcaption>
     Quantification part of the machine-learning based workflow as defined in <samp>ml_pipe_real.toml</samp> configuration & default parameters.
   </figcaption>

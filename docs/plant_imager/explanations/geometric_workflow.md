@@ -23,7 +23,7 @@ However, without a precise and repeatable acquisition procedure with the _Plant 
 ### Overview
 
 <figure>
-  <img src="/assets/images/geom_reconstruct_pipeline.svg" width="800" />
+  <img src="/assets/images/p3dv_pipeline/geom_reconstruct_pipeline.svg" width="800" />
   <figcaption>
     Reconstruction part of the geometry based workflow as defined in <samp>geom_pipe_real.toml</samp> configuration & default parameters.
   </figcaption>
@@ -48,7 +48,7 @@ We sought at extracting the **skeleton** of the plant to be able to **estimate t
 ### Overview
 
 <figure>
-  <img src="/assets/images/geom_quantif_pipeline.svg" width="800" />
+  <img src="/assets/images/p3dv_pipeline/geom_quantif_pipeline.svg" width="800" />
   <figcaption>
     Quantification part of the geometry based workflow as defined in <samp>geom_pipe_real.toml</samp> configuration & default parameters.
   </figcaption>

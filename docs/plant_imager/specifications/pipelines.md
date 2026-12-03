@@ -14,36 +14,36 @@ Let's start with a description of the used symbols:
 
 ### Acquisition of real plant datasets
 
-![Acquisition - Scan task](../../assets/images/pipeline-acquisition-real_plants.svg)
+![Acquisition - Scan task](../../assets/images/p3dv_pipeline/pipeline-acquisition-real_plants.svg)
 
 ### Acquisition of virtual plant datasets
 
-![Acquisition - VirtualScan task](../../assets/images/pipeline-acquisition-virtual_plants.svg)
+![Acquisition - VirtualScan task](../../assets/images/p3dv_pipeline/pipeline-acquisition-virtual_plants.svg)
 
 ## Plant Reconstruction from RGB images
 
-![Reconstruction - AnglesAndInternodes task](../../assets/images/geom_reconstruct_pipeline.svg)
+![Reconstruction - AnglesAndInternodes task](../../assets/images/p3dv_pipeline/geom_reconstruct_pipeline.svg)
 
 ## 3D Plant Phenotyping
 
 ### Geometric approach
 
-![Quantification - AnglesAndInternodes task](../../assets/images/geom_quantif_pipeline.svg)
+![Quantification - AnglesAndInternodes task](../../assets/images/p3dv_pipeline/geom_quantif_pipeline.svg)
 
 ### Machine Learning approach
 
-![Quantification - AnglesAndInternodes task](../../assets/images/ml_full_pipeline.svg)
+![Quantification - AnglesAndInternodes task](../../assets/images/p3dv_pipeline/ml_full_pipeline.svg)
 
 ## Evaluation
 
 ### Mask task evaluation
 
-![Evaluation - Masks task](../../assets/images/pipeline-evaluation-masks.svg)
+![Evaluation - Masks task](../../assets/images/p3dv_pipeline/pipeline-evaluation-masks.svg)
 
 ### Voxel task evaluation
 
-![Evaluation - Voxels task](../../assets/images/pipeline-evaluation-voxels.svg)
+![Evaluation - Voxels task](../../assets/images/p3dv_pipeline/pipeline-evaluation-voxels.svg)
 
 ### PointCloud task evaluation
 
-![Evaluation - PointCloud task](../../assets/images/pipeline-evaluation-pointcloud.svg)
+![Evaluation - PointCloud task](../../assets/images/p3dv_pipeline/pipeline-evaluation-pointcloud.svg)

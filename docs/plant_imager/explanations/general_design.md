@@ -2,7 +2,7 @@
 
 The following figure shows a use case of the ROMI modules, and the way they interact, to design an efficient plant phenotyping platform used in research.
 
-![Plant Phenotyping platform](../../assets/images/interact_plan_landscape.png)
+![Plant Phenotyping platform](../../assets/images/p3dv_pipeline/interact_plan_landscape.png)
 
 ## PlantDB
 It implements our _database system_ and is totally **independent** of the rest since it could be uses in other parts of the ROMI project (Rover, Cable bot, ...) through the abstract class `DB` or even the local database class `FSDB`.
