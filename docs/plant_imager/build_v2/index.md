@@ -42,7 +42,7 @@ The plant imager electronics can be divided in two functional groups:
 Note that the CNC group has 3 axis movement (X, Y & Z), the gimbal add a forth one.
 
 <figure>
-    <img src="/assets/images/scanner_electronics-overview.png" alt="Plant imager electronics overview" width="1200" />
+    <img src="/assets/images/plant_imager_v2/plantimager_electronics-overview.png" alt="Plant imager electronics overview" width="1200" />
   <figcaption>Overview of the plant imager's electronics. Note that the PiCamera act as a Wi-Fi hotspot to which the controller computer is registered. </figcaption>
 </figure>
 

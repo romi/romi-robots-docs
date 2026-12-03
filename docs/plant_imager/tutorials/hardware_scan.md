@@ -4,7 +4,7 @@
 ## Objective
 
 This tutorial will guide through the steps of acquiring images of a plant using the `plant imager` robot  
-![Dense Colmap reconstruction](../../assets/images/plant_imager.jpg){width=800 loading=lazy}  
+![Dense Colmap reconstruction](../../assets/images/plant_imager_v2/plant_imager.jpg){width=800 loading=lazy}  
 In order to collect data in the process of plant phenotyping, the plant imager robot takes RGB images of an object following a particular path with precise camera poses.
 
 ## Prerequisite
