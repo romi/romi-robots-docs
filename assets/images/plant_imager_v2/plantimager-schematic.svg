@@ -1,0 +1,1393 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  ROMI Plant Imager - phenotyping station: industrial system schematic.
+  Hand-written SVG: every block is a <g> with an id, styles are in the <style> block below,
+  so it can be edited with any text editor or with Inkscape / draw.io (import).
+  Layout: electronics cabinet (left) | machine (centre) | controller computer (right).
+-->
+
+<svg
+   width="1000"
+   height="1050"
+   viewBox="0 0 999.99966 1049.9996"
+   version="1.1"
+   id="svg127"
+   sodipodi:docname="plantimager-schematic.svg"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25)"
+   inkscape:export-filename="plantimager-schematic.pdf"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview127"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="true"
+     inkscape:zoom="0.70710678"
+     inkscape:cx="642.05296"
+     inkscape:cy="507.70267"
+     inkscape:window-width="2560"
+     inkscape:window-height="1403"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg127"
+     inkscape:export-bgcolor="#ffffffff">
+    <inkscape:grid
+       id="grid127"
+       units="px"
+       originx="-28.75"
+       originy="-18.058594"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14902"
+       empspacing="5"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <style
+       id="style1">
+      text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+      .t  { font-size: 12px; }
+      .s  { font-size: 10.5px; }
+      .b  { font-weight: bold; }
+      .h  { font-size: 14px; font-weight: bold; }
+      .m  { text-anchor: middle; }
+      .zone { fill: none; stroke: #607d8b; stroke-width: 1.5; stroke-dasharray: 10 5; }
+      .box  { fill: #fff; stroke: #333; stroke-width: 1.5; }
+      .alu  { fill: #cfd4d8; stroke: #555; stroke-width: 1.5; }
+      .dark { fill: #37474f; stroke: #1c262b; stroke-width: 1.2; }
+      .motor { fill: #78909c; stroke: #37474f; stroke-width: 1.2; }
+      .wire { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      .mains { stroke: #5d4037; }
+      .p24   { stroke: #d32f2f; }
+      .step  { stroke: #f57c00; }
+      .lim   { stroke: #2e7d32; }
+      .usb   { stroke: #1565c0; }
+      .wifi  { stroke: #7b1fa2; stroke-dasharray: 2 6; stroke-width: 3; }
+      .phase { stroke: #424242; stroke-width: 2; }
+      .leader { stroke: #222; stroke-width: 1; fill: none; }
+      .balloon circle { fill: #fff; stroke: #222; stroke-width: 1.5; }
+      .balloon text { font-size: 12px; font-weight: bold; text-anchor: middle; }
+      .tag circle { fill: #fff; stroke: #222; stroke-width: 1.5; }
+      .tag text { font-size: 11px; font-weight: bold; text-anchor: middle; }
+      .limsw { fill: #2e7d32; stroke: #1b5e20; }
+      .limtxt { font-size: 9px; font-weight: bold; fill: #fff; text-anchor: middle; }
+      .leaf { fill: #66bb6a; stroke: #2e7d32; stroke-width: 1; }
+    </style>
+    <marker
+       id="arrow"
+       viewBox="0 0 10 10"
+       refX="1"
+       refY="5"
+       markerWidth="7"
+       markerHeight="7"
+       orient="auto-start-reverse">
+      <path
+         d="M 0,0 10,5 0,10 Z"
+         fill="#333333"
+         id="path1" />
+    </marker>
+  </defs>
+  <rect
+     style="fill:#ffffff;stroke:none;stroke-width:1.2;stroke-linecap:round"
+     id="rect1"
+     width="1000"
+     height="1050"
+     x="0"
+     y="0" />
+  <!-- ===================== TITLE ===================== -->
+  <g
+     id="title"
+     transform="translate(-13.749884,-3.0584748)">
+    <text
+       x="30"
+       y="34"
+       style="font-weight:bold;font-size:22px"
+       id="text1">ROMI Plant Imager - Phenotyping station</text>
+    <text
+       x="30"
+       y="56"
+       class="t"
+       id="text2">System schematic: mechanics, electronics and control (front view, not to scale)</text>
+  </g>
+  <!-- ===================== ELECTRONICS CABINET ===================== -->
+  <g
+     id="electronics-cabinet"
+     transform="translate(-13.749884,-23.058475)">
+    <rect
+       class="zone"
+       x="30.084761"
+       y="95.084755"
+       width="359.83047"
+       height="669.12683"
+       id="rect2" />
+    <text
+       class="h"
+       x="45"
+       y="118.19971"
+       id="text3">ELECTRONICS</text>
+    <!-- E1 mains -->
+    <!-- E2 power supply -->
+    <g
+       id="E2-psu"
+       transform="translate(0.62612915,-65.477295)"
+       style="stroke-width:1.2;stroke-dasharray:none">
+      <rect
+         class="box"
+         x="59.896576"
+         y="217.52269"
+         width="298.95459"
+         height="48.954613"
+         id="rect6"
+         style="stroke-width:1.2;stroke-dasharray:none" />
+      <g
+         id="g142"
+         style="stroke-width:1.2;stroke-dasharray:none">
+        <g
+           class="tag"
+           transform="translate(80,242)"
+           id="g7"
+           style="stroke-width:1.2;stroke-dasharray:none">
+          <circle
+             r="13"
+             id="circle6"
+             cx="0"
+             cy="0"
+             style="stroke-width:1.2;stroke-dasharray:none" />
+          <text
+             y="4"
+             id="text7"
+             style="stroke-width:1.2;stroke-dasharray:none">E1</text>
+        </g>
+        <g
+           id="g139"
+           transform="translate(0,-1.9371338)"
+           style="stroke-width:1.2;stroke-dasharray:none">
+          <text
+             class="t b"
+             x="104.19727"
+             y="238.69531"
+             id="text8"
+             style="stroke-width:1.2;stroke-dasharray:none">Power supply 220 V AC to 24 V DC</text>
+          <text
+             class="s"
+             x="104.19727"
+             y="255.69531"
+             id="text9"
+             style="stroke-width:1.2;stroke-dasharray:none">350 W (e.g. Mean Well UHP-350R-24)</text>
+        </g>
+      </g>
+    </g>
+    <!-- E3 emergency stop -->
+    <g
+       id="E3-estop"
+       transform="translate(1.9073486e-6,-91.256561)"
+       style="stroke-width:1.2;stroke-dasharray:none">
+      <rect
+         class="box"
+         x="59.988888"
+         y="330.73071"
+         width="300.02222"
+         height="48.525856"
+         id="rect10"
+         style="stroke-width:1.2;stroke-dasharray:none" />
+      <g
+         id="g141"
+         style="stroke-width:1.2;stroke-dasharray:none">
+        <g
+           class="tag"
+           transform="translate(80,355.74182)"
+           id="g11"
+           style="stroke-width:1.2;stroke-dasharray:none">
+          <circle
+             r="13"
+             id="circle10"
+             cx="0"
+             cy="0"
+             style="stroke-width:1.2;stroke-dasharray:none" />
+          <text
+             y="4"
+             id="text11"
+             style="stroke-width:1.2;stroke-dasharray:none">E2</text>
+        </g>
+        <g
+           id="g140"
+           style="stroke-width:1.2;stroke-dasharray:none">
+          <text
+             class="t b"
+             x="105"
+             y="351"
+             id="text12"
+             style="stroke-width:1.2;stroke-dasharray:none">Emergency stop button</text>
+          <text
+             class="s"
+             x="105"
+             y="367"
+             id="text13"
+             style="stroke-width:1.2;stroke-dasharray:none">Normally-closed contact in the 24 V line</text>
+        </g>
+      </g>
+    </g>
+    <!-- E4 CNC shield stacked on E5 Arduino UNO -->
+    <g
+       id="E4-cnc-shield"
+       style="stroke-width:1;stroke-dasharray:none"
+       transform="matrix(1.0005609,0,0,1.0034385,0.29235618,-139.9751)">
+      <rect
+         class="box"
+         x="59.675171"
+         y="466.16779"
+         width="298.83038"
+         height="48.830383"
+         style="fill:#e8f5e9;stroke-width:1;stroke-dasharray:none"
+         id="rect13" />
+      <g
+         class="tag"
+         transform="translate(80,490.58298)"
+         id="g14"
+         style="stroke-width:1;stroke-dasharray:none">
+        <circle
+           r="13"
+           id="circle13"
+           style="stroke-width:1;stroke-dasharray:none"
+           cx="0"
+           cy="0" />
+        <text
+           y="4"
+           id="text14"
+           style="stroke-width:1;stroke-dasharray:none">E3</text>
+      </g>
+      <g
+         id="g143"
+         transform="translate(0,24.341156)">
+        <text
+           class="t b"
+           x="105"
+           y="461"
+           id="text15"
+           style="stroke-width:1;stroke-dasharray:none">CNC shield (gShield)</text>
+        <text
+           class="s"
+           x="105"
+           y="478"
+           id="text16"
+           style="stroke-width:1;stroke-dasharray:none">3 stepper drivers: X, Y, Z</text>
+      </g>
+    </g>
+    <rect
+       class="box"
+       x="60.004585"
+       y="376.79388"
+       width="298.99442"
+       height="48.994438"
+       style="fill:#e0f2f1;stroke-width:1.2;stroke-dasharray:none"
+       id="rect17" />
+    <path
+       d="M 81.000001,376.625 H 351"
+       style="stroke:#333333;stroke-width:8;stroke-dasharray:5.33333, 10.6667;stroke-dashoffset:0"
+       id="path17" />
+    <g
+       class="tag"
+       transform="translate(80,400.87687)"
+       id="g18"
+       style="stroke-width:1.2;stroke-dasharray:none">
+      <circle
+         r="13"
+         id="circle17"
+         cx="0"
+         cy="0"
+         style="stroke-width:1.2;stroke-dasharray:none" />
+      <text
+         y="4"
+         id="text18"
+         style="stroke-width:1.2;stroke-dasharray:none">E4</text>
+    </g>
+    <g
+       id="g144"
+       transform="translate(0,-147.32675)">
+      <text
+         class="t b"
+         x="105"
+         y="544"
+         id="text19">Arduino UNO</text>
+      <text
+         class="s"
+         x="105"
+         y="561"
+         id="text20">Firmware: Grbl</text>
+    </g>
+    <text
+       class="s"
+       x="105"
+       y="577"
+       id="text21" />
+    <g
+       id="g127"
+       transform="translate(9.8568573,-120.80139)">
+      <rect
+         x="45.143143"
+         y="475.80139"
+         width="10"
+         height="15.000002"
+         style="fill:#bdbdbd;stroke:#333333;stroke-width:1;stroke-dasharray:none"
+         id="rect22" />
+    </g>
+    <!-- internal power wiring -->
+    <path
+       class="wire mains"
+       d="m 210,128.51597 v 23.52942"
+       id="path23" />
+    <text
+       class="s"
+       x="220"
+       y="143.89519"
+       id="text24">220 V AC</text>
+    <path
+       class="wire p24"
+       d="M 210,288.00001 V 327.7956"
+       id="path25" />
+    <text
+       class="s"
+       x="220"
+       y="311.58209"
+       id="text26">24 V DC</text>
+    <path
+       class="wire p24"
+       d="m 210,201.00001 v 38.47414"
+       id="path25-6"
+       style="fill:none;stroke:#d32f2f;stroke-width:2.09095;stroke-linecap:round;stroke-linejoin:round" />
+    <text
+       class="s"
+       x="220"
+       y="224.25766"
+       id="text26-0"
+       style="font-size:10.5px;font-family:Arial, Helvetica, sans-serif;fill:#222222">24 V DC</text>
+  </g>
+  <!-- ===================== PHENOTYPING STATION ===================== -->
+  <rect
+     class="zone"
+     x="466.25012"
+     y="71.941528"
+     width="520"
+     height="735"
+     id="rect26" />
+  <text
+     class="h"
+     x="481.25012"
+     y="93.941521"
+     id="text27">PHENOTYPING STATION</text>
+  <rect
+     class="alu"
+     x="506.25012"
+     y="116.94151"
+     width="20"
+     height="660"
+     id="rect27"
+     style="stroke-width:1;stroke-dasharray:none" />
+  <rect
+     class="alu"
+     x="926.25012"
+     y="116.94151"
+     width="20"
+     height="660"
+     id="rect28"
+     style="stroke-width:1;stroke-dasharray:none" />
+  <rect
+     class="alu"
+     x="526.25012"
+     y="281.92429"
+     width="400"
+     height="20.034475"
+     id="rect30"
+     style="stroke-width:1;stroke-dasharray:none" />
+  <rect
+     class="dark"
+     x="531.49359"
+     y="231.85483"
+     width="29.17341"
+     height="50.173412"
+     id="rect32"
+     style="stroke-width:1;stroke-dasharray:none" />
+  <rect
+     class="motor"
+     x="536.26825"
+     y="211.8295"
+     width="19.624037"
+     height="20.224035"
+     id="rect34"
+     style="stroke-width:1;stroke-dasharray:none" />
+  <rect
+     class="dark"
+     x="891.76349"
+     y="230.48608"
+     width="29.17341"
+     height="50.173412"
+     id="rect32-6"
+     style="fill:#37474f;stroke:#1c262b;stroke-width:1;stroke-dasharray:none" />
+  <rect
+     class="motor"
+     x="896.53815"
+     y="210.46075"
+     width="19.624037"
+     height="20.224035"
+     id="rect34-7"
+     style="fill:#78909c;stroke:#37474f;stroke-width:1;stroke-dasharray:none" />
+  <rect
+     x="560.66705"
+     y="246.9599"
+     width="331.08295"
+     height="19.963295"
+     style="fill:#1f3a6e;stroke:#0d1f45;stroke-width:1.00017;stroke-dasharray:none"
+     id="rect36" />
+  <g
+     class="balloon"
+     transform="translate(481.25012,151.94153)"
+     id="g57">
+    <circle
+       r="11"
+       id="circle57"
+       cx="0"
+       cy="0" />
+    <text
+       y="4"
+       id="text57">1</text>
+  </g>
+  <path
+     class="leader"
+     d="m 492.25012,151.94153 h 14"
+     id="path57" />
+  <g
+     id="g130"
+     transform="translate(-12.919774,-23.058475)">
+    <g
+       class="balloon"
+       transform="translate(559,212)"
+       id="g58">
+      <circle
+         r="11"
+         id="circle58"
+         cx="0"
+         cy="0" />
+      <text
+         y="4"
+         id="text58">2</text>
+    </g>
+    <path
+       class="leader"
+       d="m 559,223 v 12"
+       id="path58" />
+  </g>
+  <g
+     id="g134"
+     style="stroke-width:1;stroke-dasharray:none"
+     transform="translate(-13.749884,-23.058475)">
+    <rect
+       class="dark"
+       x="620"
+       y="250"
+       width="60"
+       height="60"
+       id="rect37"
+       style="stroke-width:1;stroke-dasharray:none" />
+    <rect
+       x="643.77679"
+       y="310"
+       width="12.446418"
+       height="59.999989"
+       style="fill:#b0bec5;stroke:#455a64;stroke-width:0.866858;stroke-dasharray:none"
+       id="rect40" />
+    <g
+       id="gimbal-and-camera"
+       transform="translate(-80,-130)"
+       style="stroke-width:1;stroke-dasharray:none">
+      <rect
+         x="725.00018"
+         y="550.34723"
+         width="9.9996405"
+         height="14.652545"
+         style="fill:#90a4ae;stroke:#37474f;stroke-width:1.00036;stroke-dasharray:none"
+         id="rect45" />
+      <rect
+         x="913.66803"
+         y="91.19207"
+         width="19.053875"
+         height="41.042259"
+         rx="3"
+         style="fill:#263238;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         id="rect46"
+         transform="rotate(31.687078)" />
+      <rect
+         x="932.72192"
+         y="104.72027"
+         width="4.2394452"
+         height="13.985867"
+         style="fill:#90a4ae;stroke:#37474f;stroke-width:1;stroke-dasharray:none"
+         id="rect47"
+         transform="rotate(31.687078)" />
+      <!-- field of view -->
+      <g
+         id="g146"
+         style="stroke-width:1;stroke-dasharray:none">
+        <rect
+           x="705"
+           y="535.35852"
+           width="50"
+           height="15"
+           rx="5"
+           style="fill:#ffcc80;stroke:#e65100;stroke-width:1;stroke-dasharray:none"
+           id="rect44" />
+        <text
+           class="s m"
+           x="729.76929"
+           y="546.47302"
+           id="text45"
+           style="stroke-width:1;stroke-dasharray:none">BLDC</text>
+      </g>
+      <g
+         id="g146-1"
+         style="stroke-width:1;stroke-dasharray:none"
+         transform="matrix(1.0016594,0,0,0.99997676,-1.211362,-14.987624)">
+        <g
+           id="g149"
+           transform="translate(-2.2500253)">
+          <rect
+             x="705.29517"
+             y="514.88092"
+             width="53.909725"
+             height="35.182491"
+             rx="5.3909721"
+             style="fill:#e8f5e9;stroke:#333333;stroke-width:1;stroke-dasharray:none"
+             id="rect44-8" />
+          <text
+             class="s m"
+             x="732.12439"
+             y="529.6626"
+             id="text45-7"
+             style="font-size:10.5px;font-family:Arial, Helvetica, sans-serif;text-anchor:middle;fill:#222222;stroke-width:1;stroke-dasharray:none"><tspan
+               sodipodi:role="line"
+               id="tspan147"
+               x="732.12439"
+               y="529.6626"><tspan
+                 style="font-weight:bold"
+                 id="tspan146">Gimbal</tspan></tspan><tspan
+               sodipodi:role="line"
+               id="tspan148"
+               x="732.12439"
+               y="542.7876"><tspan
+                 style="font-weight:bold"
+                 id="tspan149">controller</tspan></tspan></text>
+        </g>
+      </g>
+      <g
+         id="g145"
+         transform="translate(0,58)">
+        <path
+           d="m 695.49256,489.20297 c 1.0144,3.11905 15.44145,9.93102 34.48945,9.93102 19.04799,0 32.46065,-6.81197 34.48944,-9.93102"
+           fill="none"
+           stroke="#333333"
+           stroke-width="1.5"
+           marker-end="url(#arrow)"
+           id="path43"
+           style="stroke-width:0.795481;stroke-dasharray:6.36385, 0.795481;stroke-dashoffset:0"
+           sodipodi:nodetypes="csc" />
+        <text
+           class="s"
+           x="772"
+           y="491"
+           id="text44"
+           style="stroke-width:1;stroke-dasharray:none">pan</text>
+      </g>
+    </g>
+    <g
+       id="g135"
+       style="stroke-width:1;stroke-dasharray:none">
+      <g
+         class="balloon"
+         transform="translate(715.25296,225)"
+         id="g60"
+         style="stroke-width:1;stroke-dasharray:none">
+        <circle
+           r="11"
+           id="circle60"
+           cx="0"
+           cy="0"
+           style="stroke-width:1;stroke-dasharray:none" />
+        <text
+           y="4"
+           id="text60"
+           style="stroke-width:1;stroke-dasharray:none">4</text>
+      </g>
+      <path
+         class="leader"
+         d="m 707.25296,232 -27,18"
+         id="path60"
+         style="stroke-width:1;stroke-dasharray:none" />
+    </g>
+    <g
+       id="g136"
+       style="stroke-width:1;stroke-dasharray:none">
+      <g
+         class="balloon"
+         transform="translate(599.76923,360)"
+         id="g61"
+         style="stroke-width:1;stroke-dasharray:none">
+        <circle
+           r="11"
+           id="circle61"
+           cx="0"
+           cy="0"
+           style="stroke-width:1;stroke-dasharray:none" />
+        <text
+           y="4"
+           id="text61"
+           style="stroke-width:1;stroke-dasharray:none">5</text>
+      </g>
+      <path
+         class="leader"
+         d="m 610.76923,360 h 33"
+         id="path61"
+         style="stroke-width:1;stroke-dasharray:none" />
+    </g>
+    <g
+       class="balloon"
+       transform="translate(588.00008,413.00003)"
+       id="g62"
+       style="stroke-width:1;stroke-dasharray:none">
+      <circle
+         r="11"
+         id="circle62"
+         cx="0"
+         cy="0"
+         style="stroke-width:1;stroke-dasharray:none" />
+      <text
+         y="4"
+         id="text62"
+         style="stroke-width:1;stroke-dasharray:none">7</text>
+    </g>
+    <path
+       class="leader"
+       d="m 599.00008,413.00003 26.00001,0"
+       id="path62"
+       sodipodi:nodetypes="cc"
+       style="stroke-width:1;stroke-dasharray:none" />
+    <g
+       id="g138"
+       transform="translate(0,4.0000045)">
+      <g
+         class="balloon"
+         transform="translate(585,455)"
+         id="g63"
+         style="stroke-width:1;stroke-dasharray:none">
+        <circle
+           r="11"
+           id="circle63"
+           cx="0"
+           cy="0"
+           style="stroke-width:1;stroke-dasharray:none" />
+        <text
+           y="4"
+           id="text63"
+           style="stroke-width:1;stroke-dasharray:none">8</text>
+      </g>
+    </g>
+    <path
+       class="leader"
+       d="m 596,459 h 34"
+       id="path63"
+       sodipodi:nodetypes="cc"
+       style="stroke-width:1;stroke-dasharray:none" />
+    <g
+       id="g133"
+       style="stroke-width:1;stroke-dasharray:none"
+       transform="translate(1.0032508e-4,-25.000014)">
+      <rect
+         class="limsw"
+         x="644"
+         y="322"
+         width="12"
+         height="12"
+         id="rect43"
+         style="stroke-width:1;stroke-dasharray:none" />
+      <text
+         class="limtxt"
+         x="649.99561"
+         y="331.09595"
+         id="text43"
+         style="stroke-width:1;stroke-dasharray:none">Z</text>
+    </g>
+  </g>
+  <path
+     style="fill:none;stroke:#2e7d32;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0"
+     d="m 536.25628,257.22669 -0.006,-12.28519 99.99994,0 6e-5,29.00001"
+     id="path161-3"
+     sodipodi:nodetypes="cccc" />
+  <g
+     class="balloon"
+     transform="translate(486.25012,306.94153)"
+     id="g66">
+    <circle
+       r="11"
+       id="circle66"
+       cx="0"
+       cy="0" />
+    <text
+       y="4"
+       id="text66">10</text>
+  </g>
+  <path
+     class="leader"
+     d="m 495.25012,301.94153 53,-26"
+     id="path66" />
+  <!-- ===================== CONTROLLER COMPUTER ===================== -->
+  <rect
+     class="box"
+     x="45.299992"
+     y="471.80353"
+     width="300.4519"
+     height="239.81284"
+     style="fill:#fafafa;stroke-width:1.2;stroke-dasharray:none"
+     id="rect66" />
+  <g
+     class="tag"
+     transform="translate(70.360903,496.86451)"
+     id="g67"
+     style="stroke-width:1.2;stroke-dasharray:none">
+    <circle
+       r="13"
+       id="circle67"
+       cx="0"
+       cy="0"
+       style="stroke-width:1.2;stroke-dasharray:none" />
+    <text
+       y="4"
+       id="text67"
+       style="stroke-width:1.2;stroke-dasharray:none">C1</text>
+  </g>
+  <text
+     class="t b"
+     x="95.360901"
+     y="495.8645"
+     id="text68">Controller computer</text>
+  <text
+     class="s"
+     x="95.360901"
+     y="511.8645"
+     id="text69">Linux PC</text>
+  <g
+     id="g128"
+     transform="translate(-1039.7499,167.94153)">
+    <rect
+       x="1110"
+       y="360"
+       width="110"
+       height="75"
+       rx="3"
+       style="fill:#263238;stroke:#000000;stroke-width:1.5"
+       id="rect69" />
+    <rect
+       x="1116"
+       y="366"
+       width="98"
+       height="63"
+       style="fill:#cfe8fc"
+       id="rect70" />
+    <path
+       d="m 1122,376 h 68 m -68,12 h 53 m -53,12 h 78 m -78,12 h 38"
+       stroke="#1565c0"
+       stroke-width="2"
+       id="path70" />
+    <path
+       d="m 1165,435 v 12 m -20,0 h 40"
+       stroke="#000000"
+       stroke-width="3"
+       id="path71" />
+  </g>
+  <text
+     class="s b"
+     x="69.289421"
+     y="630.13318"
+     id="text71">Plant imager software</text>
+  <text
+     class="s"
+     x="69.289421"
+     y="648.13318"
+     id="text72">- CNC trajectory (Grbl)</text>
+  <text
+     class="s"
+     x="69.289421"
+     y="664.13318"
+     id="text73">- Gimbal pan control</text>
+  <text
+     class="s"
+     x="69.289421"
+     y="680.13318"
+     id="text74">- Camera trigger and image grab</text>
+  <text
+     class="s"
+     x="69.289421"
+     y="696.13318"
+     id="text75">- Image storage / reconstruction</text>
+  <text
+     class="s"
+     x="266.37006"
+     y="621.69446"
+     id="text77">Wi-Fi - camera</text>
+  <text
+     class="s m"
+     x="308.76483"
+     y="535.65625"
+     id="text78">USB - CNC</text>
+  <!-- ===================== INTER-BLOCK WIRING ===================== -->
+  <path
+     class="wire step"
+     d="m 345.25012,321.94153 h 56 v -80 h 140 v -25"
+     id="path78"
+     sodipodi:nodetypes="ccccc" />
+  <path
+     class="wire step"
+     d="m 631.25012,241.94153 h 270 v -25"
+     id="path79-6"
+     sodipodi:nodetypes="ccc"
+     style="fill:none;stroke:#f57c00;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" />
+  <path
+     class="wire lim"
+     d="m 345.25012,336.94153 h 71 v -80 l 123.75,0.28516"
+     id="path80"
+     sodipodi:nodetypes="cccc" />
+  <path
+     class="wire usb"
+     d="M 41.250116,339.44153 H 26.260629 l -0.01062,97.50004 H 366.25012 v 100.00004 l -15,-8e-5"
+     id="path81"
+     sodipodi:nodetypes="cccccc" />
+  <path
+     class="wire usb"
+     d="m 609.25012,352.94153 -207.9294,0.2911 -0.30871,228.46173 -49.76189,0.24717"
+     id="path81-2"
+     sodipodi:nodetypes="cccc"
+     style="fill:none;stroke:#1565c0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round" />
+  <g
+     class="balloon"
+     transform="translate(696.51406,364.41369)"
+     id="g64">
+    <circle
+       r="11"
+       id="circle64"
+       cx="0"
+       cy="0" />
+    <text
+       y="4"
+       id="text64">6</text>
+  </g>
+  <path
+     class="leader"
+     d="m 685.51406,364.41369 -22.26435,0"
+     id="path64"
+     sodipodi:nodetypes="cc" />
+  <text
+     class="s"
+     x="274.05023"
+     y="580.40906"
+     id="text76">USB - gimbal</text>
+  <rect
+     x="341.25012"
+     y="567.94153"
+     width="9.75"
+     height="19.505653"
+     style="fill:#1565c0;stroke:#0d47a1"
+     id="rect75" />
+  <path
+     class="wire wifi"
+     d="m 351.25012,621.94153 h 80 v -205 h 200"
+     id="path83"
+     sodipodi:nodetypes="cccc" />
+  <!-- ===================== LEGEND ===================== -->
+  <g
+     id="legend"
+     transform="translate(-13.749884,-87.058475)">
+    <text
+       class="h"
+       x="30"
+       y="905"
+       id="text84">Legend</text>
+    <g
+       transform="translate(0,930)"
+       id="g91">
+      <g
+         id="g155">
+        <path
+           class="wire mains"
+           d="M 30,0 H 70"
+           id="path84" />
+        <text
+           class="s"
+           x="78"
+           y="4"
+           id="text85">Mains 220 V AC</text>
+      </g>
+      <g
+         id="g154"
+         transform="translate(12.484131)">
+        <path
+           class="wire p24"
+           d="m 180,0 h 40"
+           id="path85" />
+        <text
+           class="s"
+           x="228"
+           y="4"
+           id="text86">24 V DC power</text>
+      </g>
+      <g
+         id="g153"
+         transform="translate(21.102539)">
+        <path
+           class="wire step"
+           d="m 330,0 h 40"
+           id="path86" />
+        <text
+           class="s"
+           x="378"
+           y="4"
+           id="text87">Stepper motor cables</text>
+      </g>
+      <g
+         id="g152"
+         transform="translate(38.119141)">
+        <path
+           class="wire lim"
+           d="m 500,0 h 40"
+           id="path87" />
+        <text
+           class="s"
+           x="548"
+           y="4"
+           id="text88">Limit switch cables</text>
+      </g>
+      <g
+         id="g151"
+         transform="translate(42.861816)">
+        <path
+           class="wire usb"
+           d="m 670,0 h 40"
+           id="path88" />
+        <text
+           class="s"
+           x="718"
+           y="4"
+           id="text89">USB data (serial)</text>
+      </g>
+      <g
+         id="g150">
+        <path
+           class="wire wifi"
+           d="m 880,0 h 40"
+           id="path89" />
+        <text
+           class="s"
+           x="928"
+           y="4"
+           id="text90">Wireless link</text>
+      </g>
+    </g>
+  </g>
+  <!-- ===================== PARTS LIST ===================== -->
+  <g
+     id="parts-list"
+     transform="translate(-13.749884,-23.058475)">
+    <text
+       class="h"
+       x="30"
+       y="911"
+       id="text92">Parts list</text>
+    <path
+       d="M 29.99989,920.00022 H 1005.0001"
+       stroke="#333333"
+       stroke-width="1.49237"
+       id="path92"
+       style="stroke-width:1.3;stroke-dasharray:none" />
+    <g
+       id="parts-mechanical"
+       transform="translate(0,-64)">
+      <text
+         class="s b"
+         x="30"
+         y="1002"
+         id="text93">Mechanics</text>
+      <text
+         class="s"
+         x="30"
+         y="1022"
+         id="text94">1 Aluminium profile frame</text>
+      <text
+         class="s"
+         x="30"
+         y="1042"
+         id="text95">2 Y-axis rails with 2 stepper motors</text>
+      <text
+         class="s"
+         x="30"
+         y="1062"
+         id="text96">3 X-axis gantry beam</text>
+      <text
+         class="s"
+         x="30"
+         y="1082"
+         id="text97">4 Carriage with X and Z stepper motors</text>
+      <text
+         class="s"
+         x="30"
+         y="1102"
+         id="text98">5 Z-axis arm</text>
+      <text
+         class="s b"
+         x="260"
+         y="1002"
+         id="text99">Sensing and actuation</text>
+      <text
+         class="s"
+         x="259.76416"
+         y="1042"
+         id="text100">7 Pan gimbal (BLDC motor, rotation around Z)</text>
+      <text
+         class="s"
+         x="259.84619"
+         y="1062"
+         id="text101">8 Camera (PiCamera, Sony RX0 or gPhoto2 camera)</text>
+      <text
+         class="s"
+         x="259.76929"
+         y="1022.0051"
+         id="text102">6 Gimbal controller (Feather M0 + BLDC hat)</text>
+      <text
+         class="s"
+         x="259.8103"
+         y="1082"
+         id="text103">9 Plant on adjustable-height stand</text>
+      <text
+         class="s"
+         x="259.50269"
+         y="1102"
+         id="text104">10 Limit switches X, Y, Z (homing)</text>
+    </g>
+    <g
+       id="parts-electrical"
+       transform="translate(-200,-64)">
+      <text
+         class="s b"
+         x="740"
+         y="1002"
+         id="text105">Electronics</text>
+      <text
+         class="s"
+         x="740"
+         y="1022"
+         id="text106">E1 220 V AC mains supply</text>
+      <text
+         class="s"
+         x="740"
+         y="1042"
+         id="text107">E2 Power supply 220 V AC to 24 V DC</text>
+      <text
+         class="s"
+         x="740"
+         y="1062"
+         id="text108">E3 Emergency stop button</text>
+      <text
+         class="s"
+         x="740"
+         y="1082"
+         id="text109">E4 CNC shield (gShield / CNC hat)</text>
+      <text
+         class="s"
+         x="740"
+         y="1102"
+         id="text110">E5 Arduino UNO</text>
+      <text
+         class="s"
+         x="740"
+         y="1122"
+         id="text111">C1 Controller computer</text>
+    </g>
+    <g
+       id="notes"
+       transform="translate(-300,-64)">
+      <text
+         class="s b"
+         x="1060"
+         y="1002"
+         id="text112">Notes</text>
+      <text
+         class="s"
+         x="1060"
+         y="1022"
+         id="text113"><tspan
+           sodipodi:role="line"
+           id="tspan158"
+           x="1060"
+           y="1022">- Gimbal and camera cables follow the CNC</tspan><tspan
+           sodipodi:role="line"
+           id="tspan159"
+           x="1060"
+           y="1035.125">cable chain</tspan></text>
+      <text
+         class="s"
+         x="1060"
+         y="1058"
+         id="text115"><tspan
+           sodipodi:role="line"
+           id="tspan160"
+           x="1060"
+           y="1058">- The aluminium frame height sets the maximum</tspan><tspan
+           sodipodi:role="line"
+           id="tspan161"
+           x="1060"
+           y="1071.125">observable plant height.</tspan></text>
+      <text
+         class="s"
+         x="1060"
+         y="1074"
+         id="text116" />
+      <text
+         class="s"
+         x="1060"
+         y="1094"
+         id="text117">- Stand height is adjusted to the plant size.</text>
+    </g>
+  </g>
+  <!-- ===================== TITLE BLOCK ===================== -->
+  <g
+     id="g131"
+     transform="translate(-13.999884,-36.773313)">
+    <rect
+       class="limsw"
+       x="554"
+       y="288"
+       width="12"
+       height="12"
+       id="rect41" />
+    <text
+       class="limtxt"
+       x="560"
+       y="297"
+       id="text41">Y</text>
+  </g>
+  <rect
+     class="alu"
+     x="526.25012"
+     y="686.94104"
+     width="399.99985"
+     height="20.000942"
+     id="rect31"
+     style="stroke-width:1.00088;stroke-dasharray:none" />
+  <rect
+     class="motor"
+     x="626.43811"
+     y="206.71748"
+     width="19.624037"
+     height="20.224035"
+     id="rect34-9"
+     style="fill:#78909c;stroke:#37474f;stroke-width:1;stroke-dasharray:none" />
+  <path
+     class="wire step"
+     d="m 541.25012,241.94153 h 90 l 0.002,-30"
+     id="path79"
+     sodipodi:nodetypes="ccc" />
+  <g
+     id="g158"
+     transform="translate(0,4.75)">
+    <g
+       id="g132"
+       transform="translate(-134.7499,-157.05847)">
+      <rect
+         x="840"
+         y="700"
+         width="40"
+         height="40"
+         style="fill:#8d6e63;stroke:#4e342e;stroke-width:1.2"
+         id="rect53" />
+      <path
+         d="m 860,700 c -2,-30 2,-60 0,-88"
+         fill="none"
+         stroke="#2e7d32"
+         stroke-width="3"
+         id="path53" />
+      <ellipse
+         class="leaf"
+         cx="-1077.8417"
+         cy="101.52251"
+         rx="20"
+         ry="8"
+         transform="rotate(-135.83971)"
+         id="ellipse53"
+         style="stroke-width:0.3;stroke-dasharray:none" />
+      <ellipse
+         class="leaf"
+         cx="529.5965"
+         cy="980.71442"
+         rx="20"
+         ry="8"
+         transform="rotate(-23.578242)"
+         id="ellipse54"
+         style="stroke-width:0.3;stroke-dasharray:none" />
+      <ellipse
+         class="leaf"
+         cx="177.17329"
+         cy="1073.2179"
+         rx="5.9978471"
+         ry="10.168116"
+         id="ellipse55"
+         style="stroke-width:0.207078;stroke-dasharray:none"
+         transform="matrix(0.52586976,-0.8505651,0.70897593,0.70523268,0,0)" />
+      <ellipse
+         class="leaf"
+         cx="1054.1019"
+         cy="-118.6243"
+         rx="16"
+         ry="6"
+         transform="rotate(43.432417)"
+         id="ellipse56"
+         style="stroke-width:0.3;stroke-dasharray:none" />
+      <ellipse
+         class="leaf"
+         cx="563.76062"
+         cy="938.78473"
+         rx="16"
+         ry="6"
+         transform="rotate(-22.024318)"
+         id="ellipse57"
+         style="stroke-width:0.3;stroke-dasharray:none" />
+      <ellipse
+         class="leaf"
+         cx="706.06378"
+         cy="1026.1044"
+         rx="13.297586"
+         ry="6.6027226"
+         transform="matrix(0.85599562,-0.51698307,0.2615126,0.96520006,0,0)"
+         id="ellipse57-3"
+         style="fill:#66bb6a;stroke:#2e7d32;stroke-width:0.286902;stroke-dasharray:none" />
+    </g>
+    <g
+       id="g157">
+      <path
+         d="m 726.25012,720.94153 v 26"
+         stroke="#333333"
+         stroke-width="1.5"
+         marker-start="url(#arrow)"
+         marker-end="url(#arrow)"
+         id="path52" />
+      <g
+         class="balloon"
+         transform="translate(827.25012,606.44153)"
+         id="g65">
+        <circle
+           r="11"
+           id="circle65"
+           cx="0"
+           cy="0" />
+        <text
+           y="4"
+           id="text65">9</text>
+      </g>
+      <path
+         class="leader"
+         d="m 816.25012,606.44153 h -45"
+         id="path65"
+         sodipodi:nodetypes="cc" />
+      <g
+         id="g156">
+        <rect
+           x="666.25012"
+           y="583.99152"
+           width="120"
+           height="10"
+           style="fill:#90a4ae;stroke:#37474f;stroke-width:1;stroke-dasharray:none"
+           id="rect50" />
+        <rect
+           x="666.25012"
+           y="761.94153"
+           width="120"
+           height="10"
+           style="fill:#90a4ae;stroke:#37474f;stroke-width:1;stroke-dasharray:none"
+           id="rect50-2" />
+        <path
+           style="fill:#90a4ae;stroke:#37474f;stroke-width:1.02608;stroke-dasharray:none;stroke-dashoffset:0"
+           d="m 776.23439,766.43294 h 4.99843 L 676.26585,589.50239 h -4.99842 c 33.68769,58.78739 69.91634,118.23343 104.96696,176.93055 z"
+           id="path144"
+           sodipodi:nodetypes="ccccc" />
+        <path
+           style="fill:#90a4ae;stroke:#37474f;stroke-width:1.02608;stroke-dasharray:none;stroke-dashoffset:0"
+           d="m 676.26585,766.43294 h -4.99842 L 776.23438,589.50022 h 4.99843 C 747.54512,648.28833 711.31647,707.7351 676.26585,766.43294 Z"
+           id="path144-0"
+           sodipodi:nodetypes="ccccc" />
+      </g>
+    </g>
+  </g>
+  <rect
+     x="341.25012"
+     y="607.94153"
+     width="10"
+     height="20"
+     style="fill:#7b1fa2;stroke:#4a148c"
+     id="rect76" />
+  <rect
+     x="341.25012"
+     y="522.94153"
+     width="10"
+     height="20"
+     style="fill:#1565c0;stroke:#0d47a1"
+     id="rect77" />
+  <path
+     style="fill:none;stroke:#2e7d32;stroke-width:2.5;stroke-dasharray:none;stroke-dashoffset:0;stroke-linecap:round"
+     d="m 536.25628,257.22669 -0.006,9.71482 35.49994,-0.10474 v -3.89524 0"
+     id="path161"
+     sodipodi:nodetypes="ccccc" />
+  <g
+     id="g137"
+     transform="translate(-312.24988,-21.058469)">
+    <rect
+       class="limsw"
+       x="878"
+       y="272"
+       width="12"
+       height="12"
+       id="rect42" />
+    <text
+       class="limtxt"
+       x="884"
+       y="281.3811"
+       id="text42">X</text>
+  </g>
+  <g
+     class="balloon"
+     transform="translate(810.25012,211.94153)"
+     id="g59">
+    <circle
+       r="11"
+       id="circle59"
+       cx="0"
+       cy="0" />
+    <text
+       y="4"
+       id="text59">3</text>
+  </g>
+  <path
+     class="leader"
+     d="m 810.25012,222.94153 v 24"
+     id="path59" />
+</svg>
