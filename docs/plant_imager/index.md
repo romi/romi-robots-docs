@@ -12,67 +12,8 @@ To achieve this goal, the team developed a suite of affordable open-source tools
 We aim at making our software architecture modular to ensure the required flexibility and adaptability to most of the robotic & research applications from the ROMI project when possible.
 
 The flowchart belows indicate how the various modules and parts of the ROMI software interact:
-<!-- Use https://mermaid.live to live edit -->
-```mermaid
-%%{
-  init: {
-  "theme": "base",
-  "flowchart": {
-    "htmlLabels": true,
-    "curve": "linear"
-  },
-  "themeVariables": {
-    "fontFamily": "Nunito Sans",
-    "primaryColor": "#00a960",
-    "background": "#ffffff",
-    "primaryTextColor": "#282828",
-    "secondaryColor": "#ffffff",
-    "tertiaryColor": "#ffffff"
-    }
-  }
-}%%
 
-flowchart LR
-    DB[(Database)]
-    P3DX(REACT API)
-    CLI(CLI)
-    Reconst>Reconstruction]
-    Quantif>Quantification]
-    LPy([LPy])
-    Blender([Blender])
-    Hardware[[Hardware]]
-
-    Terminal -.-> CLI
-    subgraph romitask
-        CLI
-    end
-    subgraph plantdb
-        DB
-    end
-    subgraph plant-imager
-        subgraph VirtualPlantImager
-            LPy
-            Blender
-        end
-        subgraph PlantImager
-            Hardware
-        end
-    end
-    CLI --> PlantImager
-    CLI --> VirtualPlantImager
-    PlantImager --> DB
-    VirtualPlantImager <--> DB
-    subgraph plant-3d-vision
-        Reconst
-        Quantif
-    end
-    plant-3d-vision <--> DB
-    CLI --> plant-3d-vision
-    subgraph plant-3d-explorer
-        DB --> P3DX
-    end
-    P3DX <-.-> Browser
-```
+![plant_imager-architecture.svg](../assets/images/plant_imager-architecture.svg)
 
 ## List of Python modules
 
