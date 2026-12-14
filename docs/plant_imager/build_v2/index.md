@@ -2,6 +2,8 @@
 
 This is the documentation for the second iteration of the plant imager hardware.
 
+![plantimager-schematic.svg](../../assets/images/plant_imager_v2/plantimager-schematic.svg)
+
 ## Assembly overview
 
 You will have to achieve the following steps:
