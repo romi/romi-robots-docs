@@ -248,7 +248,7 @@ plugins:
   - search
   - gitsnippet
   - mermaid2:
-      version: 10.2.3
+      version: 12.4.1
 
 extra_css:
   - assets/css/extra.css
